@@ -317,15 +317,11 @@ const ACTIONS = [
     prompt: `Résume cette infographie : une phrase d'accroche en gras avec l'idée principale, puis 3 à 6 puces avec les points clés. Markdown, 150 mots maximum.` },
   { key: "concept", label: "Expliquer le concept", emoji: "💡", hint: "En profondeur, avec exemples", tint: "--t-yellow", tier: "complex",
     prompt: `Identifie le ou les concepts principaux de cette infographie et explique-les en profondeur pour une professionnelle du product management qui monte en compétence sur l'IA. Markdown avec ces sections : ## Le concept en une phrase / ## Comment ça marche / ## Pourquoi c'est important (pour un produit, une équipe) / ## Exemple concret / ## Limites et pièges courants / ## Pour aller plus loin (notions liées, sans inventer de liens).` },
-  { key: "practice", label: "Mettre en pratique", emoji: "🛠️", hint: "L'appliquer en équipe produit", tint: "--t-violet", tier: "default",
-    prompt: `À partir de cette infographie, propose comment l'appliquer concrètement dans une équipe produit. Markdown avec : ## Quand l'utiliser / ## Plan d'action (3 à 6 étapes numérotées) / ## Questions à se poser en atelier / ## Erreurs à éviter.` },
-  { key: "quiz", label: "Quiz de révision", emoji: "🎯", hint: "5 questions pour vérifier", tint: "--t-pink", tier: "default",
-    prompt: `Crée un quiz de 5 questions pour vérifier qu'on a compris cette infographie. Pour chaque question : la question en gras, 3 propositions (A, B, C), puis la bonne réponse et une explication d'une phrase dans un bloc de citation (> ). Markdown.` },
   { key: "redesign", label: "Refaire en français", emoji: "🎨", hint: "Nouvelle infographie traduite", tint: "--t-teal", tier: "complex", html: true,
     prompt: `Recrée cette infographie en français sous forme d'une page HTML autonome : un seul document complet (<!doctype html>…), CSS dans une balise <style>, aucune ressource externe, aucun JavaScript. Tu peux utiliser du SVG inline pour schémas, icônes et flèches. Garde la structure et la hiérarchie de l'original mais traduis tout le texte. Design moderne et aéré, coins arrondis, palette douce et cohérente, bon contraste, police system-ui, largeur max 900px centrée, adapté au mobile. Réponds uniquement avec le code HTML.` },
 ];
 const ACTION = Object.fromEntries(ACTIONS.map((a) => [a.key, a]));
-const DEFAULT_ACTIONS = ["translate", "summary"];
+const DEFAULT_ACTIONS = ["redesign", "simplify"];
 const CATEGORIES = ["IA", "Product Management", "IA & Produit", "Data", "Autre"];
 // Outils proposés en filtres de premier niveau (les autres outils détectés s'ajoutent à la suite).
 const TOOLS = [
