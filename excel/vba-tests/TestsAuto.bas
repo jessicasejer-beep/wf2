@@ -218,6 +218,9 @@ Public Function TestDossier() As String
     Call Verif(A(3, 1, "missing", "Vouliez-vous dire « doc1.pdf »"), "nom absent + suggestion [nbIss=" & nbIss & " dossier=" & wd.Range("A2").Value & "/" & wd.Name & "/" & FeuilleDossier(False).Range("A3").Value & "]")
     Call Verif(A(4, 1, "missing", "majuscules"), "différence de majuscules")
     Call Verif(A(5, 14, "missing", "") And Not A(5, 13, "missing", ""), "fichiers compagnons")
+    etape = "RelireDossierMemorise (dossier inaccessible)"
+    RelireDossierMemorise
+    Call Verif(CStr(wd.Range("A2").Value) = "doc1.pdf" And CStr(wd.Range("A4").Value) = "audio_ch1.mp3", "dossier inaccessible : liste mémorisée conservée")
     etape = "wd.Cells.Clear"
     wd.Cells.Clear
     TestDossier = Fin()

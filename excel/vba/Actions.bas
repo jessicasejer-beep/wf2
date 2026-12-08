@@ -443,6 +443,7 @@ Public Sub Verifier(Optional ByVal afficher As Boolean = True)
     Set ws = FeuilleTravail()
     Application.ScreenUpdating = False
     Application.StatusBar = "Contrôle en cours…"
+    RelireDossierMemorise
     MettreAJourColonneR ws
     Controler ws
     Marquer ws
@@ -450,6 +451,38 @@ Public Sub Verifier(Optional ByVal afficher As Boolean = True)
     Application.StatusBar = False
     Application.ScreenUpdating = True
     If afficher Then FeuilleControle().Activate
+End Sub
+
+' Relit le dossier de ressources mémorisé, s'il existe toujours, pour tenir compte
+' des fichiers renommés, ajoutés ou supprimés depuis « Sélectionner un dossier de ressources ».
+Public Sub RelireDossierMemorise()
+    Dim wd As Worksheet, chemin As String, fso As Object
+    Set wd = FeuilleDossier(False)
+    If wd Is Nothing Then Exit Sub
+    chemin = CStr(wd.Range("A1").Value)
+    If chemin = "" Then Exit Sub
+    On Error GoTo Fin
+    Set fso = CreateObject("Scripting.FileSystemObject")
+    If Not fso.FolderExists(chemin) Then Exit Sub
+    Dim noms As Collection, nbSous As Long, nbIgnores As Long, nbDoublons As Long, exemple As String
+    Set noms = New Collection
+    ParcourirDossier fso.GetFolder(chemin), "", noms, nbSous, nbIgnores, nbDoublons, exemple
+    Dim n As Long, t() As String, item As Variant, arr() As Variant, i As Long
+    n = noms.Count
+    If n > DERNIERE_LIGNE_MAX - 1 Then Exit Sub
+    wd.Range(wd.Cells(2, 1), wd.Cells(wd.Rows.Count, 1)).ClearContents
+    wd.Range("B1").Value = Now
+    If n = 0 Then Exit Sub
+    ReDim t(1 To n)
+    n = 0
+    For Each item In noms
+        n = n + 1: t(n) = item
+    Next item
+    TrierNaturel t, n
+    ReDim arr(1 To n, 1 To 1)
+    For i = 1 To n: arr(i, 1) = t(i): Next i
+    wd.Range("A2").Resize(n, 1).Value = arr
+Fin:
 End Sub
 
 Public Sub AfficherRapport()

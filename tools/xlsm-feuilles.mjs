@@ -178,7 +178,7 @@ export function feuilleReadMe(S) {
   etape('1. Créer les lignes', 'Choisissez le dossier qui contient les fichiers à importer : une ligne par fichier est créée, avec le nom exact du fichier en colonne A.', 'Sélectionner un dossier de ressources');
   etape('2. Compléter', "Remplissez les colonnes : en-tête bleu = obligatoire, en-tête gris = facultatif. La colonne R se remplit seule (0) dès qu'une ligne contient des données. Valeurs possibles et pictos : onglet « AIDE ».", '—', 44);
   etape('3. Contrôler', "Les cellules en erreur se colorent et portent une note (survolez-les). L'onglet « Contrôle » liste les erreurs par type.", 'Contrôler ce fichier');
-  etape('4. Corriger', "Corrigez chaque cellule signalée, puis cliquez à nouveau sur « Contrôler ce fichier », jusqu'à « Aucune erreur bloquante ».", 'Contrôler ce fichier');
+  etape('4. Corriger', "Corrigez chaque cellule signalée (si vous renommez un fichier, faites-le aussi dans le dossier), puis cliquez à nouveau sur « Contrôler ce fichier » : le dossier est relu à chaque contrôle. Recommencez jusqu'à « Aucune erreur bloquante ».", 'Contrôler ce fichier', 44);
   etape('5. Enregistrer', "Enregistrez le fichier sous le nom exact import.csv. C'est terminé.", 'Exporter import.csv');
   blanc();
   add([['B', 'Les autres boutons', S.section]], 22);
