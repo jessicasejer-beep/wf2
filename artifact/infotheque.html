@@ -75,7 +75,32 @@ main.wrap { padding-block: 0 72px; }
 .btn-lg { padding: 15px 26px; font-size: 16px; width: 100%; }
 
 /* Hero */
-.hero { padding-block: 20px 0; }
+.hero { padding-block: 20px 0; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 14px; }
+.create-card { display: flex; align-items: center; gap: 14px; text-align: left; border: 2px solid transparent; border-radius: 20px; padding: 16px 20px; cursor: pointer; background: linear-gradient(100deg, var(--t-violet) 0%, var(--t-teal) 100%); color: var(--ink); transition: border-color .2s, box-shadow .2s; }
+.create-card:hover { border-color: var(--accent); box-shadow: var(--shadow-lg); }
+.create-card h3 { font-size: 18px; }
+.create-card p { margin: 2px 0 0; font-size: 13.5px; }
+.style-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.style-opt { position: relative; display: grid; gap: 8px; padding: 10px; border-radius: 16px; background: var(--surface-2); cursor: pointer; border: 2px solid transparent; }
+.style-opt:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.style-opt input { position: absolute; opacity: 0; pointer-events: none; }
+.style-opt:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.style-opt strong { font-size: 14px; }
+.style-opt small { color: var(--muted); font-size: 12px; line-height: 1.35; }
+.swatch { height: 54px; border-radius: 10px; display: flex; gap: 5px; padding: 8px; align-items: flex-end; }
+.swatch i { flex: 1; border-radius: 4px; display: block; }
+.src-area { width: 100%; min-height: 150px; resize: vertical; font: inherit; font-size: 14px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+.src-file { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13.5px; }
+.src-file .chip { background: var(--surface-2); border-radius: 999px; padding: 5px 12px; display: inline-flex; gap: 8px; align-items: center; }
+.src-file .chip button { border: 0; background: none; cursor: pointer; color: var(--muted); padding: 0; }
+.field-label { font-weight: 700; font-size: 14px; margin: 0; }
+.cover { width: 100%; height: 100%; display: grid; place-items: center; align-content: center; gap: 6px; padding: 14px; text-align: center; background: linear-gradient(135deg, var(--t-violet), var(--t-teal)); }
+.cover.pro { background: linear-gradient(135deg, #2b2b2b, #5b5b5b); color: #fff; }
+.cover.fun { background: linear-gradient(135deg, #ffd6e0, #ffe9a8 50%, #c8f0e0); color: #2a2a2a; }
+.cover.tech { background: linear-gradient(135deg, #10213f, #2a3f8f 60%, #2bb3c0); color: #fff; }
+.cover-emoji { font-size: 34px; }
+.cover-title { font-weight: 800; font-size: 13px; line-height: 1.3; max-width: 22ch; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.detail-img .cover { min-height: 200px; }
 .dropzone { position: relative; border-radius: 20px; cursor: pointer; background: linear-gradient(100deg, var(--hero-a) 0%, var(--hero-b) 100%); border: 2px dashed var(--dash); transition: border-color .2s, box-shadow .2s, background .2s; }
 .dropzone:hover, .dropzone.over { border-color: var(--accent); box-shadow: var(--shadow-lg); }
 .dropzone.over { background: var(--accent-soft); }
@@ -194,7 +219,7 @@ main.wrap { padding-block: 0 72px; }
 .edit-form input, .edit-form textarea, .edit-form select { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; }
 .edit-form .row { display: flex; gap: 8px; flex-wrap: wrap; }
 
-.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; max-width: 620px; }
+.tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
 .tile { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; text-align: left; border: 2px solid transparent; background: var(--tint); border-radius: 12px; padding: 9px 10px; cursor: pointer; transition: transform .15s, border-color .15s; }
 .tile:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--line); }
 .tile.done { border-color: var(--ok); }
@@ -261,7 +286,8 @@ main.wrap { padding-block: 0 72px; }
   .upload-grid, .section.lib { grid-template-columns: 1fr; }
   .detail-head { grid-template-columns: 120px minmax(0, 1fr); gap: 16px; }
   .head-main { padding-top: 0; }
-  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hero { grid-template-columns: 1fr; }
   .filters { position: static; max-height: none; }
   .filters .tools { flex-direction: row; flex-wrap: wrap; }
   .filters .tool { width: auto; }
@@ -275,6 +301,8 @@ main.wrap { padding-block: 0 72px; }
   .modal-card { padding: 22px 16px; }
   .result { padding: 14px 16px 20px; }
   .stats { gap: 20px; }
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .style-grid { grid-template-columns: 1fr; }
 }
 </style>
 
@@ -297,6 +325,7 @@ main.wrap { padding-block: 0 72px; }
 <div class="modal" id="modal" hidden><div class="modal-card"><button class="modal-close" data-close-modal aria-label="Fermer">✕</button><div id="modal-body"></div></div></div>
 <div class="lightbox" id="lightbox" hidden><img alt=""></div>
 <input type="file" id="file-input" accept="image/png,image/jpeg,image/gif,image/webp" multiple hidden>
+<input type="file" id="src-input" accept=".txt,.md,.markdown,.csv,.json,.html,.htm,.pdf,.docx,image/png,image/jpeg,image/gif,image/webp" hidden>
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
@@ -320,6 +349,18 @@ const ACTIONS = [
   { key: "redesign", label: "Refaire en français", emoji: "🎨", hint: "Nouvelle infographie traduite", tint: "--t-teal", tier: "complex", html: true,
     prompt: `Recrée cette infographie en français sous forme d'une page HTML autonome : un seul document complet (<!doctype html>…), CSS dans une balise <style>, aucune ressource externe, aucun JavaScript. Tu peux utiliser du SVG inline pour schémas, icônes et flèches. Garde la structure et la hiérarchie de l'original mais traduis tout le texte. Design moderne et aéré, coins arrondis, palette douce et cohérente, bon contraste, police system-ui, largeur max 900px centrée, adapté au mobile. Réponds uniquement avec le code HTML.` },
 ];
+ACTIONS.push({ key: "created", label: "Infographie créée", emoji: "✨", hint: "", tint: "--t-violet", tier: "complex", html: true, hidden: true });
+const VISIBLE_ACTIONS = ACTIONS.filter((a) => !a.hidden);
+// Styles proposés pour créer une infographie à partir d'un texte ou d'un document.
+const STYLES = [
+  { key: "pro", label: "Sobre, monochrome, pro", hint: "Noir, gris et une seule couleur d'accent. Épuré, façon cabinet de conseil.", colors: ["#1f1f1f", "#5c5c5c", "#a3a3a3", "#e6e6e6"], bg: "#f5f5f5", emoji: "◼️",
+    prompt: `Style sobre, monochrome et professionnel : fond blanc ou gris très clair, texte noir et gris anthracite, UNE seule couleur d'accent discrète (bleu nuit ou gris acier) utilisée avec parcimonie. Typographie nette, hiérarchie forte, beaucoup d'espace blanc, filets fins, pictogrammes SVG en traits simples et monochromes. Pas d'emoji, pas de dégradés criards. Rendu digne d'un cabinet de conseil.` },
+  { key: "fun", label: "Fun et coloré", hint: "Couleurs vives, formes arrondies, emojis. Ludique et joyeux.", colors: ["#ff6b8b", "#ffc93c", "#4cd4a0", "#6c8cff"], bg: "#fff7ec", emoji: "🎈",
+    prompt: `Style fun et coloré : palette vive et joyeuse (corail, jaune soleil, vert menthe, bleu ciel, violet), fonds pastel par bloc, coins très arrondis, gros titres expressifs, emojis et pictogrammes SVG ronds, petites formes décoratives (bulles, étoiles, vagues). Ton ludique et chaleureux, mais toujours lisible et bien contrasté.` },
+  { key: "tech", label: "Technique et coloré", hint: "Schémas, flèches, blocs façon diagramme. Couleurs franches.", colors: ["#2a3f8f", "#2bb3c0", "#8b5cf6", "#f59e0b"], bg: "#0f1b33", emoji: "🧩",
+    prompt: `Style technique et coloré : rendu de diagramme d'architecture ou de schéma d'ingénierie. Blocs rectangulaires reliés par des flèches SVG, étapes numérotées, couches empilées, légendes, petits labels en police monospace, éventuellement une grille de fond discrète. Palette franche type tech (bleu indigo, cyan, violet, orange pour les points d'attention) sur fond clair ou sombre bien contrasté. Privilégie les schémas aux paragraphes.` },
+];
+const STYLE = Object.fromEntries(STYLES.map((x) => [x.key, x]));
 const ACTION = Object.fromEntries(ACTIONS.map((a) => [a.key, a]));
 const DEFAULT_ACTIONS = ["redesign", "simplify"];
 const CATEGORIES = ["IA", "Product Management", "IA & Produit", "Data", "Autre"];
@@ -366,7 +407,7 @@ const S = {
   tab: {}, editing: false, armedDelete: false,
 };
 let unsubResults = null;
-const files = { pending: [] };
+const files = { pending: [], source: null };
 
 // ---------- Utilitaires ----------
 const $ = (s, r = document) => r.querySelector(s);
@@ -429,13 +470,13 @@ function cleanTheme(raw) {
   return same || t.charAt(0).toUpperCase() + t.slice(1);
 }
 
-async function analyze(blob) {
+async function analyze(blob, text) {
   const meta = await S.sample.json(
     `${CONTEXT}
 
-Analyse l'infographie jointe pour la classer dans la bibliothèque. Réponds uniquement avec un objet JSON de cette forme :
+${text ? `Voici le contenu d'une infographie créée pour la bibliothèque :\n<contenu>\n${text.slice(0, 20000)}\n</contenu>\n\nAnalyse ce contenu pour classer l'infographie` : "Analyse l'infographie jointe pour la classer"} dans la bibliothèque. Réponds uniquement avec un objet JSON de cette forme :
 {"title": "titre court et accrocheur en français, 60 caractères max", "description": "une ou deux phrases en français qui donnent envie de lire la fiche", "category": "le thème principal, en 1 à 3 mots avec une majuscule. Réutilise un thème existant s'il convient vraiment : ${(themesInUse().length ? themesInUse() : CATEGORIES.slice(0, 4)).join(" | ")}. Sinon crée un nouveau thème court et précis (par exemple Architecture, Build, Application, Prompting, Discovery). Jamais Autre, Divers ou Général", "tags": ["3 à 5 mots-clés courts en français"], "level": "une valeur parmi ${LEVELS.join(" | ")}", "readingMinutes": 4, "sourceLanguage": "langue du texte de l'infographie, en français (ex. anglais)", "tools": ["outils d'IA nommés ou clairement visés par l'infographie, par exemple Claude, ChatGPT, Copilot, Gemini, Mistral, Perplexity ; liste vide si elle ne vise aucun outil en particulier"]}`,
-    { images: [blob], effort: "low" }
+    blob ? { images: [blob] } : {}
   );
   return {
     title: String(meta?.title || "Infographie sans titre").slice(0, 90),
@@ -533,6 +574,10 @@ function renderHome(favs) {
           ${canAdd ? `<span class="btn btn-primary">Choisir des fichiers</span>` : ""}
         </div>
       </div>
+      ${canAdd ? `<button class="create-card" data-open-create>
+        <span class="dz-icon" aria-hidden="true">✨</span>
+        <span><h3>Créer une infographie</h3><p class="muted">À partir d'un texte ou d'un document</p></span>
+      </button>` : ""}
     </section>`}
     <section class="section lib" id="library">
       <aside class="filters" aria-label="Filtres">
@@ -572,13 +617,18 @@ function renderHome(favs) {
   });
 }
 
+function coverHtml(it) {
+  const st = STYLE[it.style];
+  return `<div class="cover ${st ? st.key : ""}"><span class="cover-emoji" aria-hidden="true">${st ? st.emoji : "✨"}</span><span class="cover-title">${esc(it.title || "Nouvelle infographie")}</span></div>`;
+}
+
 function card(it) {
   const n = doneCount(it);
   const busy = it.status === "analyzing" || Object.keys(S.running).some((k) => k.startsWith(it.id + ":"));
   return `
     <button class="card" data-open="${it.id}">
       <div class="card-img">
-        <img src="${imgSrc(it)}" alt="" loading="lazy">
+        ${it.assetId ? `<img src="${imgSrc(it)}" alt="" loading="lazy">` : coverHtml(it)}
         ${busy ? `<span class="badge busy"><span class="spinner sm"></span> En préparation</span>` : ""}
         ${it.favorite ? `<span class="badge" aria-label="Favori">♥</span>` : ""}
         <div class="card-meta">
@@ -601,19 +651,20 @@ function renderDetail() {
   if (!it) return ($("#app").innerHTML = `<button class="back" data-go="home">← Retour à la bibliothèque</button><div class="empty"><div class="empty-emoji">🤷</div><h3>Fiche introuvable</h3></div>`);
   const results = S.results[it.id] || {};
   const runningKeys = ACTIONS.map((a) => a.key).filter((k) => (it.id + ":" + k) in S.running);
-  const tabs = ACTIONS.map((a) => a.key).filter((k) => results[k] || runningKeys.includes(k));
+  const tabs = ["created", ...VISIBLE_ACTIONS.map((a) => a.key)].filter((k) => results[k] || runningKeys.includes(k));
   let tab = S.tab[it.id];
   if (!tabs.includes(tab)) tab = tabs[0];
   const canEdit = !!S.assets;
+  const hasImg = !!it.assetId;
 
   $("#app").innerHTML = `
     <section class="detail-head">
       <aside class="head-side">
         <button class="back" data-go="home">← Retour à la bibliothèque</button>
-        <button class="detail-img" data-zoom aria-label="Agrandir l'infographie"><img src="${imgSrc(it)}" alt="${esc(it.title)}"><span class="pill pill-float">🔍 Agrandir</span></button>
+        ${hasImg ? `<button class="detail-img" data-zoom aria-label="Agrandir l'infographie"><img src="${imgSrc(it)}" alt="${esc(it.title)}"><span class="pill pill-float">🔍 Agrandir</span></button>` : `<div class="detail-img">${coverHtml(it)}</div>`}
         ${canEdit ? `<div class="side-actions">
           <button class="btn btn-ghost" data-fav>${it.favorite ? "♥ Favori" : "♡ Ajouter aux favoris"}</button>
-          <button class="btn btn-ghost" data-reanalyze ${it.status === "analyzing" ? "disabled" : ""}>${it.status === "analyzing" ? "Analyse…" : "↻ Ré-analyser"}</button>
+          <button class="btn btn-ghost" data-reanalyze ${it.status === "analyzing" || !hasImg ? "disabled" : ""}>${it.status === "analyzing" ? "Analyse…" : "↻ Ré-analyser"}</button>
           <button class="btn btn-danger ${S.armedDelete ? "armed" : ""}" data-delete>${S.armedDelete ? "Confirmer la suppression" : "Supprimer"}</button>
         </div>` : ""}
       </aside>
@@ -627,8 +678,9 @@ function renderDetail() {
         <p class="lead">${esc(it.description || "")}</p>
         <div class="tags">${(it.tools || []).map((t) => `<span class="tag tool-tag">${toolDot(t)}${esc(t)}</span>`).join("")}${(it.tags || []).map((t) => `<span class="tag">#${esc(t)}</span>`).join("")}</div>`}
 
-        ${S.sample && canEdit ? `<h2 class="h-small">Que voulez-vous en faire ?</h2>
-        <div class="tiles">${ACTIONS.map((a) => {
+        ${it.origin === "created" && STYLE[it.style] ? `<p class="muted" style="font-size:13px;margin:10px 0 0">✨ Créée par Claude · style ${esc(STYLE[it.style].label.toLowerCase())}</p>` : ""}
+        ${S.sample && canEdit && hasImg ? `<h2 class="h-small">Que voulez-vous en faire ?</h2>
+        <div class="tiles">${VISIBLE_ACTIONS.map((a) => {
           const run = runningKeys.includes(a.key), has = !!results[a.key];
           return `<button class="tile ${has ? "done" : ""}" style="--tint:var(${a.tint})" data-run="${a.key}" ${run ? "disabled" : ""}>
             <span class="tile-emoji">${run ? `<span class="spinner"></span>` : a.emoji}</span>
@@ -646,7 +698,7 @@ function renderDetail() {
     </section>`;
 
   const frame = $("#redesign-frame");
-  if (frame && results.redesign) frame.srcdoc = results.redesign.content;
+  if (frame && results[tab]?.format === "html") frame.srcdoc = results[tab].content;
   if (runningKeys.includes(tab)) paintLive(it.id, tab);
 }
 
@@ -654,11 +706,11 @@ function resultView(it, key, r, running) {
   if (running) return `<div class="thinking"><span class="spinner"></span> Claude lit l'infographie et rédige… (souvent 20 à 60 secondes)</div><article class="prose" id="live-${key}"></article>`;
   const date = new Date(r.createdAt).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
   const bar = `<div class="result-bar"><span class="muted">Générée le ${date}${r.truncated ? " · réponse coupée car trop longue" : ""}</span><div>
-    ${r.format === "html" ? `<button class="btn btn-ghost btn-sm" data-fullscreen>Plein écran</button>${S.downloads ? `<button class="btn btn-ghost btn-sm" data-download>Télécharger</button>` : ""}`
+    ${r.format === "html" ? `<button class="btn btn-ghost btn-sm" data-fullscreen>Plein écran</button>${S.downloads ? `<button class="btn btn-ghost btn-sm" data-download="${key}">Télécharger</button>` : ""}`
       : `<button class="btn btn-ghost btn-sm" data-copy="${key}">Copier</button>`}
-    ${S.sample && S.assets ? `<button class="btn btn-ghost btn-sm" data-run="${key}" data-fresh="1">↻ Régénérer</button>` : ""}
+    ${S.sample && S.assets && !ACTION[key].hidden ? `<button class="btn btn-ghost btn-sm" data-run="${key}" data-fresh="1">↻ Régénérer</button>` : ""}
   </div></div>`;
-  if (r.format === "html") return `${bar}<iframe id="redesign-frame" class="redesign" sandbox title="Infographie refaite en français"></iframe>`;
+  if (r.format === "html") return `${bar}<iframe id="redesign-frame" class="redesign" sandbox title="${esc(ACTION[key].label)}"></iframe>`;
   return `${bar}<article class="prose">${md(r.content)}</article>`;
 }
 
@@ -702,7 +754,7 @@ function openUpload(list) {
       <div>
         <h2>Que voulez-vous en <span class="accent">faire</span> ?</h2>
         <p class="muted">${urls.length > 1 ? urls.length + " infographies sélectionnées. " : ""}Choisissez une ou plusieurs actions. Vous pourrez en lancer d'autres plus tard depuis la fiche.</p>
-        <div class="choices">${ACTIONS.map((a) => `
+        <div class="choices">${VISIBLE_ACTIONS.map((a) => `
           <label class="choice" style="--tint:var(${a.tint})"><input type="checkbox" id="c-${a.key}" value="${a.key}" ${DEFAULT_ACTIONS.includes(a.key) ? "checked" : ""}>
           <span class="choice-emoji" aria-hidden="true">${a.emoji}</span><span><strong>${esc(a.label)}</strong><small>${esc(a.hint)}</small></span></label>`).join("")}</div>
         <button class="btn btn-primary btn-lg" id="start">C'est parti →</button>
@@ -764,6 +816,226 @@ async function startUpload() {
   }
 }
 
+
+// ---------- Créer une infographie ----------
+const CREATE_CONTEXT = `Tu es le designer d'information d'une bibliothèque de connaissances en français consacrée à l'intelligence artificielle et au product management.
+L'utilisatrice te confie un texte ou un document et veut en faire une infographie claire et mémorable, en français.
+Reste fidèle au contenu fourni : n'invente ni chiffres, ni sources, ni noms. Tu peux reformuler, condenser et structurer.`;
+const IMG_TYPES = ["image/png", "image/jpeg", "image/gif", "image/webp"];
+const MAX_SOURCE = 60000;
+
+const scriptCache = {};
+function loadScript(src) {
+  return (scriptCache[src] ||= new Promise((res, rej) => {
+    const el = document.createElement("script");
+    el.src = src; el.onload = res; el.onerror = () => { delete scriptCache[src]; rej(new Error("script")); };
+    document.head.append(el);
+  }));
+}
+
+// Extrait le texte d'un document (PDF, Word, texte). Les images sont envoyées telles quelles.
+async function readSource(file) {
+  const name = file.name.toLowerCase();
+  if (IMG_TYPES.includes(file.type)) return { image: file };
+  if (name.endsWith(".pdf") || file.type === "application/pdf") {
+    const base = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
+    await loadScript(base + "pdf.worker.min.js"); // exécuté dans la page : pas de worker séparé
+    await loadScript(base + "pdf.min.js");
+    const pdf = await window.pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
+    const parts = [];
+    for (let i = 1; i <= Math.min(pdf.numPages, 60); i++) {
+      const c = await (await pdf.getPage(i)).getTextContent();
+      parts.push(c.items.map((x) => x.str + (x.hasEOL ? "\n" : " ")).join(""));
+    }
+    return { text: parts.join("\n\n") };
+  }
+  if (name.endsWith(".docx")) {
+    await loadScript("https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js");
+    const r = await window.mammoth.extractRawText({ arrayBuffer: await file.arrayBuffer() });
+    return { text: r.value };
+  }
+  if (/\.html?$/.test(name)) return { text: new DOMParser().parseFromString(await file.text(), "text/html").body?.textContent || "" };
+  return { text: await file.text() };
+}
+
+function paintSource() {
+  const box = $("#src-file");
+  if (!box) return;
+  const f = files.source;
+  box.innerHTML = f
+    ? `<span class="chip">📄 ${esc(f.name)} <button type="button" data-clear-source aria-label="Retirer le document">✕</button></span>`
+    : `<button type="button" class="btn btn-ghost btn-sm" data-pick-source>📎 Importer un document</button><span class="muted">PDF, Word (.docx), texte, Markdown ou image</span>`;
+}
+
+function openCreate() {
+  if (!S.assets || !S.sample) return toast("La création d'infographies n'est pas disponible dans cette vue.", true);
+  files.source = null;
+  $("#modal-body").innerHTML = `
+    <div style="display:grid;gap:18px">
+      <div>
+        <h2>Créer une <span class="accent">infographie</span></h2>
+        <p class="muted" style="margin:6px 0 0">Choisissez un style, puis collez un texte ou importez un document. Claude en tire une infographie en français, rangée dans votre bibliothèque.</p>
+      </div>
+      <div style="display:grid;gap:8px">
+        <p class="field-label">1. Le style</p>
+        <div class="style-grid" role="radiogroup" aria-label="Style de l'infographie">${STYLES.map((x, i) => `
+          <label class="style-opt"><input type="radio" name="style" value="${x.key}" ${i === 0 ? "checked" : ""}>
+            <span class="swatch" style="background:${x.bg}" aria-hidden="true">${x.colors.map((c, j) => `<i style="background:${c};height:${[60, 100, 75, 45][j]}%"></i>`).join("")}</span>
+            <strong>${esc(x.label)}</strong><small>${esc(x.hint)}</small></label>`).join("")}</div>
+      </div>
+      <div style="display:grid;gap:8px">
+        <label class="field-label" for="src-text">2. Le contenu</label>
+        <textarea id="src-text" class="src-area" placeholder="Collez ici un article, des notes, un compte rendu…"></textarea>
+        <div class="src-file" id="src-file"></div>
+      </div>
+      <button class="btn btn-primary btn-lg" data-start-create>Créer l'infographie →</button>
+    </div>`;
+  paintSource();
+  $("#modal").hidden = false;
+  $("#src-text").focus();
+}
+
+$("#src-input").addEventListener("change", (e) => {
+  const f = e.target.files[0]; e.target.value = "";
+  if (!f) return;
+  if (f.size > 20 * 1024 * 1024) return toast("Document trop lourd (20 Mo maximum).", true);
+  files.source = f; paintSource();
+});
+
+// Capture l'infographie HTML en image pour la miniature (et pour pouvoir ensuite la traduire, la résumer…).
+async function snapshot(html) {
+  await loadScript("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js");
+  const fr = document.createElement("iframe");
+  fr.setAttribute("sandbox", "allow-same-origin");
+  fr.style.cssText = "position:fixed;left:-10000px;top:0;width:960px;height:1200px;border:0;visibility:hidden";
+  document.body.append(fr);
+  try {
+    await new Promise((res) => { fr.onload = res; fr.srcdoc = html; });
+    const doc = fr.contentDocument;
+    await doc.fonts?.ready;
+    const h = Math.min(Math.max(doc.documentElement.scrollHeight, 600), 6000);
+    fr.style.height = h + "px";
+    const canvas = await window.html2canvas(doc.documentElement, { width: 960, height: h, windowWidth: 960, windowHeight: h, scale: 1, backgroundColor: "#ffffff", logging: false, useCORS: false });
+    return await new Promise((res, rej) => canvas.toBlob((b) => (b ? res(b) : rej(new Error("snapshot"))), "image/png"));
+  } finally { fr.remove(); }
+}
+
+async function startCreate() {
+  const style = STYLE[document.querySelector('input[name="style"]:checked')?.value] || STYLES[0];
+  const typed = $("#src-text").value.trim();
+  const file = files.source;
+  if (!typed && !file) { toast("Collez un texte ou importez un document.", true); return $("#src-text").focus(); }
+
+  const steps = [
+    { name: "Lecture du contenu", state: "run", detail: file ? "Extraction du texte de " + file.name + "…" : "Texte prêt" },
+    { name: "Création de l'infographie", state: "wait", detail: "En attente" },
+    { name: "Classement dans la bibliothèque", state: "wait", detail: "En attente" },
+    { name: "Miniature", state: "wait", detail: "En attente" },
+  ];
+  let itemId = null;
+  const draw = (force) => {
+    if (!force && !$("#create-progress")) return;
+    $("#modal-body").innerHTML = `<div id="create-progress">
+      <h2>Claude dessine votre <span class="accent">infographie</span> ${style.emoji}</h2>
+      <p class="muted" style="margin:8px 0 0">Style ${esc(style.label.toLowerCase())}. Comptez une à trois minutes. Vous pouvez fermer cette fenêtre : le travail continue tant que la page reste ouverte.</p>
+      <ul class="progress">${steps.map((s) => `
+        <li class="${s.state === "ok" ? "ok" : s.state === "ko" ? "ko" : ""}">
+          <span class="p-icon">${s.state === "ok" ? "✓" : s.state === "ko" ? "!" : s.state === "wait" ? "·" : `<span class="spinner"></span>`}</span>
+          <span><strong>${esc(s.name)}</strong><small>${esc(s.detail)}</small></span>
+        </li>`).join("")}</ul>
+      ${steps.every((s) => s.state !== "run" && s.state !== "wait") || steps.some((s) => s.state === "ko" && s.fatal) ? `<div class="modal-actions">
+        ${itemId && steps[1].state === "ok" ? `<button class="btn btn-primary" data-open="${itemId}">Voir l'infographie →</button>` : ""}
+        <button class="btn btn-ghost" data-close-modal>Retour à la bibliothèque</button></div>` : ""}</div>`;
+  };
+  draw(true);
+
+  // 1. Contenu
+  let text = typed, image = null;
+  try {
+    if (file) {
+      const r = await readSource(file);
+      if (r.image) image = r.image;
+      else text = [typed, r.text.trim()].filter(Boolean).join("\n\n");
+      if (!image && !text.trim()) throw Object.assign(new Error(), { msg: "Aucun texte lisible dans ce document (scan ou image ?). Essayez de l'importer en image." });
+    }
+  } catch (e) {
+    Object.assign(steps[0], { state: "ko", fatal: true, detail: e.msg || "Ce document n'a pas pu être lu. Essayez de coller son texte." });
+    return draw();
+  }
+  const cut = text.length > MAX_SOURCE;
+  text = text.slice(0, MAX_SOURCE);
+  Object.assign(steps[0], { state: "ok", detail: image ? "Image prête" : `${text.length.toLocaleString("fr-FR")} caractères${cut ? " (document tronqué)" : ""}` });
+
+  // La fiche apparaît tout de suite dans la bibliothèque.
+  const ref = S.db.collection("items").doc();
+  itemId = ref.id;
+  const title = (typed.split("\n")[0] || file?.name.replace(/\.[^.]+$/, "") || "Nouvelle infographie").slice(0, 80);
+  try {
+    await ref.set({ title, description: "", category: "", tags: [], level: null, readingMinutes: null, sourceLanguage: "", origin: "created", style: style.key, createdAt: new Date().toISOString(), favorite: false, status: "analyzing", done: {} });
+    if (text) await S.db.doc(`items/${ref.id}/results/source`).set({ content: text, format: "source", createdAt: new Date().toISOString() });
+  } catch {
+    Object.assign(steps[1], { state: "ko", fatal: true, detail: "Impossible d'enregistrer dans la bibliothèque. Réessayez." });
+    return draw();
+  }
+  steps[1].state = steps[2].state = "run";
+  steps[1].detail = "Claude réfléchit à la mise en page…"; steps[2].detail = "Titre, thème, outils…";
+  draw();
+
+  const tag = ref.id + ":created";
+  S.running[tag] = "";
+  const content = image ? "Le contenu est l'image jointe (document, capture ou schéma)." : `<contenu>\n${text}\n</contenu>`;
+  const gen = (async () => {
+    let { text: html, truncated } = await S.sample(`${CREATE_CONTEXT}
+
+Crée une infographie en français à partir du contenu fourni, sous forme d'une page HTML autonome : un seul document complet (<!doctype html>…), CSS dans une balise <style>, aucune ressource externe (ni police, ni image distante), aucun JavaScript. Utilise du SVG inline pour les schémas, icônes et flèches.
+Structure attendue : un titre accrocheur, une phrase d'accroche, puis 4 à 8 blocs visuels qui organisent les idées clés (étapes, comparaisons, chiffres clés, schéma, liste à retenir), et un encadré final « À retenir ». Textes courts : c'est une infographie, pas un article.
+${style.prompt}
+Largeur max 900px centrée, adaptée au mobile, bon contraste, police system-ui (ou ui-monospace pour les labels techniques).
+Réponds uniquement avec le code HTML.
+
+${content}`, {
+      modelTier: "complex", images: image ? [image] : undefined,
+      onText: ({ text: t }) => { S.running[tag] = t; steps[1].detail = `Écriture… ${t.length.toLocaleString("fr-FR")} caractères`; if ($("#create-progress")) draw(); },
+    });
+    const m = html.match(/```(?:html)?\s*([\s\S]*?)```/i); if (m) html = m[1].trim();
+    if (!/<(html|body|div|svg)/i.test(html)) throw Object.assign(new Error(), { code: "empty_completion" });
+    await S.db.doc(`items/${ref.id}/results/created`).set({ content: html, format: "html", createdAt: new Date().toISOString(), truncated: !!truncated });
+    await updateItem(ref.id, { done: { created: true } });
+    return html;
+  })();
+  const meta = analyze(image || null, image ? "" : text).then(async (m) => {
+    await updateItem(ref.id, { ...m, sourceLanguage: "", status: "ready" });
+    return m;
+  });
+
+  const [g, a] = await Promise.allSettled([gen, meta]);
+  delete S.running[tag];
+  if (g.status === "fulfilled") Object.assign(steps[1], { state: "ok", detail: "Prête !" });
+  else Object.assign(steps[1], { state: "ko", detail: sampleError(g.reason) });
+  if (a.status === "fulfilled") Object.assign(steps[2], { state: "ok", detail: `${a.value.title} · ${a.value.category}` });
+  else { Object.assign(steps[2], { state: "ko", detail: sampleError(a.reason) }); await updateItem(ref.id, { status: "ready", analysisError: sampleError(a.reason) }).catch(() => {}); }
+  if (g.status !== "fulfilled") {
+    Object.assign(steps[3], { state: "ko", detail: "Pas d'infographie à capturer" });
+    draw(); toast("La création a échoué : " + sampleError(g.reason), true);
+    if (S.view.id === ref.id) render();
+    return;
+  }
+
+  // 4. Miniature : capture de l'infographie, pour la carte et les autres actions.
+  steps[3].state = "run"; steps[3].detail = "Capture de l'infographie…"; draw();
+  try {
+    const blob = await snapshot(g.value);
+    const up = await S.assets.upload(new File([blob], "infographie.png", { type: "image/png" }));
+    await updateItem(ref.id, { assetId: up.id });
+    Object.assign(steps[3], { state: "ok", detail: "Ajoutée à la carte" });
+  } catch {
+    Object.assign(steps[3], { state: "ok", detail: "Miniature indisponible : une couverture illustrée la remplace" });
+  }
+  draw();
+  toast(`${style.emoji} Votre infographie est prête`);
+  if (S.view.id === ref.id) render();
+}
+
 // ---------- Clics ----------
 document.addEventListener("click", async (e) => {
   if (e.target.closest("#lightbox")) return ($("#lightbox").hidden = true);
@@ -777,6 +1049,10 @@ document.addEventListener("click", async (e) => {
   if (d.go) go(d.go);
   else if (d.open) { $("#modal").hidden = true; go("detail", d.open); }
   else if ("openUpload" in d) $("#file-input").click();
+  else if ("openCreate" in d) openCreate();
+  else if ("pickSource" in d) $("#src-input").click();
+  else if ("clearSource" in d) { files.source = null; paintSource(); }
+  else if ("startCreate" in d) startCreate();
   else if ("closeModal" in d) $("#modal").hidden = true;
   else if (d.filter) { S.filter = d.filter; render(); }
   else if (d.tool) { S.tool = d.tool; render(); }
@@ -812,7 +1088,7 @@ document.addEventListener("click", async (e) => {
   }
   else if ("fullscreen" in d) { $("#redesign-frame")?.requestFullscreen?.().catch(() => toast("Le plein écran n'est pas disponible ici.", true)); }
   else if ("download" in d) {
-    try { await S.downloads.save({ filename: `${it.title}.html`, data: new Blob([S.results[it.id].redesign.content], { type: "text/html" }) }); }
+    try { await S.downloads.save({ filename: `${it.title}.html`, data: new Blob([S.results[it.id][d.download].content], { type: "text/html" }) }); }
     catch (err) { if (err?.code && err.code !== "cancelled" && err.code !== "declined") toast("Le téléchargement n'a pas pu se faire.", true); }
   }
 });
