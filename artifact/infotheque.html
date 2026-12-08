@@ -706,7 +706,7 @@ function resultView(it, key, r, running) {
   if (running) return `<div class="thinking"><span class="spinner"></span> Claude lit l'infographie et rédige… (souvent 20 à 60 secondes)</div><article class="prose" id="live-${key}"></article>`;
   const date = new Date(r.createdAt).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
   const bar = `<div class="result-bar"><span class="muted">Générée le ${date}${r.truncated ? " · réponse coupée car trop longue" : ""}</span><div>
-    ${r.format === "html" ? `<button class="btn btn-ghost btn-sm" data-fullscreen>Plein écran</button>${S.downloads ? `<button class="btn btn-ghost btn-sm" data-download="${key}">Télécharger</button>` : ""}`
+    ${r.format === "html" ? `<button class="btn btn-ghost btn-sm" data-fullscreen>Plein écran</button>${S.downloads ? `<button class="btn btn-ghost btn-sm" data-download="${key}">⬇ HTML</button><button class="btn btn-ghost btn-sm" data-download-jpg="${key}">⬇ JPG</button>` : ""}`
       : `<button class="btn btn-ghost btn-sm" data-copy="${key}">Copier</button>`}
     ${S.sample && S.assets && !ACTION[key].hidden ? `<button class="btn btn-ghost btn-sm" data-run="${key}" data-fresh="1">↻ Régénérer</button>` : ""}
   </div></div>`;
@@ -903,7 +903,7 @@ $("#src-input").addEventListener("change", (e) => {
 });
 
 // Capture l'infographie HTML en image pour la miniature (et pour pouvoir ensuite la traduire, la résumer…).
-async function snapshot(html) {
+async function snapshot(html, { type = "image/png", scale = 1 } = {}) {
   await loadScript("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js");
   const fr = document.createElement("iframe");
   fr.setAttribute("sandbox", "allow-same-origin");
@@ -915,8 +915,8 @@ async function snapshot(html) {
     await doc.fonts?.ready;
     const h = Math.min(Math.max(doc.documentElement.scrollHeight, 600), 6000);
     fr.style.height = h + "px";
-    const canvas = await window.html2canvas(doc.documentElement, { width: 960, height: h, windowWidth: 960, windowHeight: h, scale: 1, backgroundColor: "#ffffff", logging: false, useCORS: false });
-    return await new Promise((res, rej) => canvas.toBlob((b) => (b ? res(b) : rej(new Error("snapshot"))), "image/png"));
+    const canvas = await window.html2canvas(doc.documentElement, { width: 960, height: h, windowWidth: 960, windowHeight: h, scale, backgroundColor: "#ffffff", logging: false, useCORS: false });
+    return await new Promise((res, rej) => canvas.toBlob((b) => (b ? res(b) : rej(new Error("snapshot"))), type, 0.92));
   } finally { fr.remove(); }
 }
 
@@ -1087,6 +1087,15 @@ document.addEventListener("click", async (e) => {
     catch { const r = document.createRange(); r.selectNodeContents($(".prose")); getSelection().removeAllRanges(); getSelection().addRange(r); toast("Texte sélectionné : copiez-le avec Ctrl+C"); }
   }
   else if ("fullscreen" in d) { $("#redesign-frame")?.requestFullscreen?.().catch(() => toast("Le plein écran n'est pas disponible ici.", true)); }
+  else if ("downloadJpg" in d) {
+    const label = t.textContent; t.disabled = true; t.textContent = "Préparation…";
+    try {
+      const blob = await snapshot(S.results[it.id][d.downloadJpg].content, { type: "image/jpeg", scale: 2 });
+      await S.downloads.save({ filename: `${it.title}.jpg`, data: blob });
+    } catch (err) {
+      if (!err?.code || (err.code !== "cancelled" && err.code !== "declined")) toast("L'image JPG n'a pas pu être créée.", true);
+    } finally { t.disabled = false; t.textContent = label; }
+  }
   else if ("download" in d) {
     try { await S.downloads.save({ filename: `${it.title}.html`, data: new Blob([S.results[it.id][d.download].content], { type: "text/html" }) }); }
     catch (err) { if (err?.code && err.code !== "cancelled" && err.code !== "declined") toast("Le téléchargement n'a pas pu se faire.", true); }
