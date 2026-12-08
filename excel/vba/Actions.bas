@@ -90,7 +90,7 @@ Public Sub LireDossier()
     End If
 
     Dim infos As String
-    If nbSous > 0 Then infos = infos & vbLf & "• " & Pluriel(nbSous, "fichier était dans un sous-dossier", "fichiers étaient dans des sous-dossiers") & " : ils doivent être à la racine de l'archive (seul leur nom a été gardé, ex. " & exemple & ")."
+    If nbSous > 0 Then infos = infos & vbLf & "• " & Pluriel(nbSous, "fichier était dans un sous-dossier", "fichiers étaient dans des sous-dossiers") & " : ils doivent être directement dans le dossier, sans sous-dossier (seul leur nom a été gardé, ex. " & exemple & ")."
     If nbDoublons > 0 Then infos = infos & vbLf & "• " & Pluriel(nbDoublons, "doublon de nom ignoré", "doublons de nom ignorés") & " (même nom dans plusieurs sous-dossiers)."
     If nbIgnores > 0 Then infos = infos & vbLf & "• " & Pluriel(nbIgnores, "fichier système ou caché ignoré", "fichiers système ou cachés ignorés") & " (.DS_Store, Thumbs.db, import.csv…)."
 
@@ -847,7 +847,7 @@ Public Sub ExporterCsv()
     If dossier <> "" Then
         If Right$(dossier, 1) <> "\" Then dossier = dossier & "\"
     End If
-    f = Application.GetSaveAsFilename(InitialFileName:=dossier & "import.csv", FileFilter:="Fichier d'import (*.csv),*.csv", Title:="Enregistrer import.csv (à placer à la racine de l'archive, avec les fichiers)")
+    f = Application.GetSaveAsFilename(InitialFileName:=dossier & "import.csv", FileFilter:="Fichier d'import (*.csv),*.csv", Title:="Enregistrer import.csv")
     If VarType(f) = vbBoolean Then Exit Sub
     If LCase$(NomSeul(CStr(f))) <> "import.csv" Then
         If MsgBox("Le fichier doit s'appeler exactement « import.csv » pour être accepté par l'import." & vbLf & "Enregistrer quand même sous le nom « " & NomSeul(CStr(f)) & " » ?", vbYesNo + vbExclamation, "Exporter import.csv") <> vbYes Then Exit Sub
@@ -866,7 +866,7 @@ Public Sub ExporterCsv()
     EcrireOctets CStr(f), octets
     On Error GoTo 0
     MsgBox "import.csv enregistré : " & Pluriel(nbRessources, "ressource", "ressources") & "." & vbLf & f & vbLf & vbLf & _
-        "Placez-le à la racine de l'archive, avec les fichiers des ressources." & _
+        "C'est terminé : il n'y a plus rien à faire dans le classeur." & _
         IIf(nbAvertissements > 0, vbLf & "(" & Pluriel(nbAvertissements, "avertissement non bloquant", "avertissements non bloquants") & " : voir l'onglet « Contrôle ».)", ""), vbInformation, "Exporter import.csv"
     Exit Sub
 Echec:

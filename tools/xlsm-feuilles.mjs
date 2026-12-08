@@ -179,7 +179,7 @@ export function feuilleReadMe(S) {
   etape('2. Compléter', "Remplissez les colonnes : en-tête bleu = obligatoire, en-tête gris = facultatif. La colonne R se remplit seule (0) dès qu'une ligne contient des données. Valeurs possibles et pictos : onglet « AIDE ».", '—', 44);
   etape('3. Contrôler', "Les cellules en erreur se colorent et portent une note (survolez-les). L'onglet « Contrôle » liste les erreurs par type.", 'Contrôler ce fichier');
   etape('4. Corriger', "Corrigez chaque cellule signalée, puis cliquez à nouveau sur « Contrôler ce fichier », jusqu'à « Aucune erreur bloquante ».", 'Contrôler ce fichier');
-  etape('5. Exporter', "Enregistrez le fichier sous le nom exact import.csv, puis créez un .zip avec import.csv et tous les fichiers, sans sous-dossier.", 'Exporter import.csv');
+  etape('5. Enregistrer', "Enregistrez le fichier sous le nom exact import.csv. C'est terminé.", 'Exporter import.csv');
   blanc();
   add([['B', 'Les autres boutons', S.section]], 22);
   ligne2('Vérifier un fichier', 'Charge un import.csv ou un fichier Excel déjà rempli dans le tableau, puis le contrôle.', 18);
@@ -201,7 +201,7 @@ export function feuilleReadMe(S) {
   regle('Sans accent ni caractère spécial', 'tete.mp4 (et non tête.mp4) ; ni ç, °, œ…');
   regle('Identique au fichier du dossier', 'mêmes majuscules et minuscules : doc2.pdf et DOC2.PDF sont différents');
   regle('Une seule fois', "un même fichier n'apparaît que sur une ligne");
-  regle("À la racine de l'archive", 'pas de sous-dossier dans le .zip');
+  regle('Sans sous-dossier', 'tous les fichiers directement dans le même dossier');
   blanc();
   add([['B', "Besoin d'aide ?", S.section]], 22);
   ligne2('Onglet AIDE', 'La signification de chaque colonne, les valeurs autorisées et la liste des pictos avec leur image.', 18);

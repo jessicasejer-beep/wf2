@@ -436,8 +436,8 @@ Private Sub ControlerNomFichier(ByVal r As Long, ByVal c As Long, ByVal f As Str
             "space", "Contient un espace, interdit dans un nom de fichier"
     End If
     If InStr(f, "/") > 0 Or InStr(f, "\") > 0 Then
-        Ajouter r, c, "err", NomColonne(c) & " : uniquement le nom du fichier, sans dossier (« / » ou « \ ») : les fichiers sont à la racine de l'archive.", _
-            "format", "Nom de fichier avec un dossier (« / » ou « \ ») : les fichiers doivent être à la racine de l'archive"
+        Ajouter r, c, "err", NomColonne(c) & " : uniquement le nom du fichier, sans dossier (« / » ou « \ ») : les fichiers sont à la racine du dossier.", _
+            "format", "Nom de fichier avec un dossier (« / » ou « \ ») : les fichiers doivent être à la racine du dossier, sans sous-dossier"
     End If
     If InStr(f, ChrW(164)) > 0 Or InStr(f, vbTab) > 0 Or InStr(f, vbLf) > 0 Or InStr(f, vbCr) > 0 Then
         Ajouter r, c, "err", NomColonne(c) & " : le nom contient un caractère interdit (¤, tabulation ou retour à la ligne).", _
@@ -451,14 +451,14 @@ Private Sub ControlerDansDossier(ByVal r As Long, ByVal c As Long, ByVal f As St
     exact = noms(LCase$(f))
     On Error GoTo 0
     If exact = f Then Exit Sub
-    msg = NomColonne(c) & " : « " & f & " » est introuvable dans le dossier choisi (l'import refuserait la ligne : fichier non présent dans l'archive)."
+    msg = NomColonne(c) & " : « " & f & " » est introuvable dans le dossier choisi (l'import refuserait la ligne)."
     If exact <> "" Then
         msg = msg & " Différence de majuscules / minuscules : vouliez-vous dire « " & exact & " » ?"
     Else
         sugg = PlusProche(f, liste, n)
         If sugg <> "" Then msg = msg & " Vouliez-vous dire « " & sugg & " » ?"
     End If
-    Ajouter r, c, "err", msg, "missing", "Fichier introuvable dans le dossier choisi (l'import refuserait la ligne : fichier non présent dans l'archive)"
+    Ajouter r, c, "err", msg, "missing", "Fichier introuvable dans le dossier choisi (l'import refuserait la ligne)"
 End Sub
 
 ' ---------------------------------------------------------------------------------------------

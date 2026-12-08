@@ -42,7 +42,7 @@ Public Sub ComparerFichierEtRessources()
 
     Dim infos As String
     infos = "Dossier « " & dossier & " » ; fichier « " & NomDeFichier(fichier) & " » (" & ou & ")."
-    If nbSous > 0 Then infos = infos & " " & Pluriel(nbSous, "fichier est dans un sous-dossier", "fichiers sont dans des sous-dossiers") & " : ils doivent être à la racine de l'archive."
+    If nbSous > 0 Then infos = infos & " " & Pluriel(nbSous, "fichier est dans un sous-dossier", "fichiers sont dans des sous-dossiers") & " : ils doivent être directement dans le dossier, sans sous-dossier."
     If nbIgnores > 0 Then infos = infos & " " & Pluriel(nbIgnores, "fichier système ignoré", "fichiers système ignorés") & "."
 
     Dim ws As Worksheet, nManquants As Long, nEnTrop As Long, nAttendus As Long
