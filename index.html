@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Streak 3/3</title>
-<meta name="claude:search" content="Suivi d'habitudes quotidien gamifié : chaque soir on coche trois objectifs (sport, nutrition, sommeil) et l'application calcule la série de jours parfaits, les niveaux toutes les 7 jours et les paliers mensuels. Look sportif et coloré, piste d'athlétisme, bleu électrique, rose fluo et vert citron. Habit tracker, streak, check-in du soir.">
-<meta name="theme-color" content="#1438d6">
+<meta name="claude:search" content="Suivi d'habitudes quotidien gamifié : chaque soir on coche trois objectifs (sport, nutrition, sommeil) et l'application calcule la série de jours parfaits, les niveaux toutes les 7 jours et les paliers mensuels. Ambiance moodboard fitspo façon Tumblr : fond clair, titres manuscrits, polaroid, cœurs de progression, accents rose fluo et vert citron. Habit tracker, streak, check-in du soir.">
+<meta name="theme-color" content="#fbf7f4">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -13,110 +13,119 @@
 <meta name="apple-mobile-web-app-title" content="Streak 3/3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sacramento&family=Josefin+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
-  --blue:#1438d6;--pink:#ff3d8b;--lime:#c8ff2e;--track:#d9472b;
-  --bg:light-dark(#f3f5ff,#0a1240);--card:light-dark(#ffffff,#121c5c);
-  --ink:light-dark(#0b1033,#f2f4ff);--muted:light-dark(#545b85,#aab3e6);
-  --line:light-dark(#e1e5fb,#26338a);--off:light-dark(#e9ecfb,#1c2770)}
+  --blue:#4a7bd6;--pink:#ff3d8b;--lime:#b9f227;--track:#e0604a;
+  --bg:light-dark(#fbf7f4,#1d1719);--card:light-dark(#ffffff,#2a2225);
+  --ink:light-dark(#2b2326,#f6eef0);--muted:light-dark(#8a7d82,#bfaeb4);
+  --line:light-dark(#efe6e2,#3d3236);--off:light-dark(#f4ece8,#3a2f33);--soft:light-dark(#ffe3ee,#4a2735)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
-h1,h2,.big{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.01em;line-height:1.05;margin:0}
-h2{font-size:30px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.55 "Josefin Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.script{font-family:Sacramento,cursive;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:46px;color:var(--pink)}
+.big{font-family:"Josefin Sans",sans-serif;font-weight:300;line-height:1;margin:0}
+b,strong,h3{font-weight:600}
 button{font:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+:focus-visible{outline:2px dashed var(--pink);outline-offset:3px}
 .wrap{max-width:1100px;margin:0 auto;padding:0 16px}
 
 /* hero */
-header{background:var(--blue);color:#fff;padding:18px 0 96px;position:relative;overflow:hidden}
-header::after{content:"";position:absolute;inset:auto -10% -50px -10%;height:110px;background:var(--track);transform:rotate(-3deg);
-  background-image:repeating-linear-gradient(90deg,transparent 0 46px,rgba(255,255,255,.55) 46px 49px)}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.logo{font-family:Anton,sans-serif;font-size:26px}
-.logo b{color:var(--lime);font-weight:400}
-.date{font-weight:600;opacity:.85;text-transform:capitalize}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center;margin-top:12px;position:relative;z-index:1}
-#trackSvg{width:100%;height:auto;display:block}
-.lvl{display:inline-block;background:var(--lime);color:#0b1033;font-weight:800;padding:6px 14px;border-radius:99px;font-size:15px}
-.hero h1{font-size:clamp(40px,7vw,64px);margin:14px 0 6px}
-.hero p{margin:0 0 14px;font-size:17px;opacity:.92;max-width:34ch}
-.bar{height:16px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--lime));border-radius:99px;transition:width .6s}
-.barlab{display:flex;justify-content:space-between;font-size:14px;margin-top:6px;opacity:.9}
-.alert{margin-top:14px;background:var(--pink);color:#fff;padding:10px 14px;border-radius:14px;font-weight:600;display:none}
+header{padding:22px 0 34px;border-bottom:1px solid var(--line)}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.logo{font-family:Sacramento,cursive;font-size:38px;color:var(--ink)}
+.logo b{color:var(--pink);font-weight:400}
+.date{letter-spacing:.04em;color:var(--muted);font-size:15px;text-transform:lowercase}
+.hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:center;margin-top:18px}
+.pola{position:relative;background:#fff;padding:14px 14px 0;box-shadow:0 10px 30px rgba(60,30,40,.16);transform:rotate(-3deg);max-width:360px;justify-self:center;width:100%}
+.pola::before{content:"";position:absolute;top:-14px;left:50%;width:110px;height:30px;margin-left:-55px;background:rgba(255,61,139,.35);transform:rotate(2deg)}
+.pola .ph{aspect-ratio:1;overflow:hidden;background:#cfe3ff}
+.pola .ph svg,.pola .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.pola p{font-family:Sacramento,cursive;font-size:42px;color:#2b2326;text-align:center;margin:0;padding:8px 0 12px}
+.photoBtn{display:block;margin:14px auto 0;background:none;border:0;color:var(--muted);text-decoration:underline;font-size:14px;min-height:44px}
+.lvl{display:inline-block;border:1px solid var(--pink);color:var(--pink);padding:5px 14px;border-radius:99px;font-size:15px;font-weight:600;letter-spacing:.03em}
+.count{display:flex;align-items:baseline;gap:14px;margin:12px 0 0}
+.count .big{font-size:clamp(84px,14vw,128px);color:var(--ink)}
+.hero h1{font-size:clamp(40px,6vw,58px);color:var(--ink)}
+.hero p{margin:6px 0 16px;font-size:18px;color:var(--muted);max-width:36ch}
+.hearts{display:flex;gap:8px;flex-wrap:wrap}
+.hearts svg{width:30px;height:30px}
+.barlab{font-size:14px;margin-top:8px;color:var(--muted)}
+.quote{font-family:Sacramento,cursive;font-size:42px;color:var(--pink);margin:18px 0 0}
+.alert{margin-top:14px;background:var(--soft);color:var(--ink);padding:10px 14px;border-radius:12px;font-weight:600;display:none;border-left:4px solid var(--pink)}
 .alert.on{display:block}
 
-main{padding:28px 0 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
-.card{background:var(--card);border-radius:24px;padding:22px;box-shadow:0 2px 0 var(--line)}
+main{padding:30px 0 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.card{background:var(--card);border-radius:6px;padding:24px;box-shadow:0 6px 24px rgba(60,30,40,.07)}
 .full{grid-column:1/-1}
-.sub{color:var(--muted);margin:4px 0 16px}
+.sub{color:var(--muted);margin:2px 0 16px}
 
 /* check-in */
 .days{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px}
-.days button{flex:none;border:2px solid var(--line);background:none;color:var(--ink);border-radius:14px;padding:6px 10px;min-height:44px;font-weight:600;font-size:14px}
-.days button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
-.days button.done::after{content:" ✓";color:var(--pink)}
-.q{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
-.ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center}
-.ico svg{width:28px;height:28px}
+.days button{flex:none;border:1px solid var(--line);background:none;color:var(--ink);border-radius:99px;padding:6px 14px;min-height:44px;font-size:15px}
+.days button[aria-pressed=true]{background:var(--pink);color:#fff;border-color:var(--pink);font-weight:600}
+.days button.done::after{content:" ♡"}
+.q{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.ico{width:48px;height:48px;border-radius:50%;display:grid;place-items:center}
+.ico svg{width:26px;height:26px}
 .q h3{margin:0;font-size:18px}
 .q small{color:var(--muted);display:block;font-size:14px;line-height:1.35}
-.yn{display:flex;background:var(--off);border-radius:99px;padding:4px}
-.yn button{border:0;background:none;color:var(--muted);min-width:56px;min-height:44px;border-radius:99px;font-weight:800}
-.yn button[aria-pressed=true].y{background:var(--lime);color:#0b1033}
-.yn button[aria-pressed=true].n{background:var(--track);color:#fff}
-.save{width:100%;margin-top:16px;border:0;border-radius:18px;min-height:56px;background:var(--pink);color:#fff;font-weight:800;font-size:18px}
-.save:disabled{opacity:.45;cursor:not-allowed}
-.saved{color:var(--muted);font-size:14px;text-align:center;margin:8px 0 0;min-height:21px}
+.yn{display:flex;gap:6px}
+.yn button{border:1px solid var(--line);background:none;color:var(--muted);min-width:58px;min-height:44px;border-radius:99px}
+.yn button[aria-pressed=true].y{background:var(--lime);border-color:var(--lime);color:#2b2326;font-weight:600}
+.yn button[aria-pressed=true].n{background:var(--ink);border-color:var(--ink);color:var(--card);font-weight:600}
+.save{width:100%;margin-top:16px;border:0;border-radius:99px;min-height:56px;background:var(--pink);color:#fff;font-weight:600;font-size:18px;letter-spacing:.03em}
+.save:disabled{opacity:.4;cursor:not-allowed}
+.saved{color:var(--muted);font-size:15px;text-align:center;margin:8px 0 0;min-height:23px}
 
 /* stats */
 .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.kpi{border-radius:18px;padding:14px;color:#0b1033}
-.kpi .big{font-size:44px}
-.kpi span{font-weight:600;font-size:14px}
-.rows{margin-top:18px;display:grid;gap:12px}
-.row .lab{display:flex;justify-content:space-between;font-weight:600;font-size:15px}
-.row .b{height:14px;background:var(--off);border-radius:99px;overflow:hidden;margin-top:4px}
+.kpi{border-radius:6px;padding:14px 16px;border:1px solid var(--line)}
+.kpi .big{font-size:48px}
+.kpi span{font-size:15px;color:var(--muted)}
+.rows{margin-top:20px;display:grid;gap:12px}
+.row .lab{display:flex;justify-content:space-between;font-size:15px}
+.row .b{height:8px;background:var(--off);border-radius:99px;overflow:hidden;margin-top:5px}
 .row .b i{display:block;height:100%;border-radius:99px}
 
 /* heatmap */
-.heat{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;margin-top:6px}
-.heat div{aspect-ratio:1;border-radius:5px;background:var(--off)}
-.heat .s1{background:#ffc2da}.heat .s2{background:var(--pink)}.heat .s3{background:var(--blue)}
+.heat{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;margin-top:10px}
+.heat div{aspect-ratio:1;border-radius:50%;background:var(--off)}
+.heat .s1{background:#ffd0e1}.heat .s2{background:#ff8ab6}.heat .s3{background:var(--pink)}
 .heat .fut{background:transparent}
-.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-top:10px}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-top:12px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
 
 /* badges */
-.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:12px;margin-top:10px}
-.badge{border-radius:20px;padding:14px 10px;text-align:center;background:var(--off);color:var(--muted)}
-.badge .big{font-size:34px}
-.badge small{display:block;font-weight:600;font-size:13px}
-.badge.got{color:#0b1033}
-h3.sec{margin:22px 0 0;font-size:16px}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px;margin-top:10px}
+.badge{border-radius:6px;padding:14px 10px;text-align:center;border:1px dashed var(--line);color:var(--muted)}
+.badge .big{font-size:36px}
+.badge small{display:block;font-size:13px}
+.badge.got{color:#2b2326;border-style:solid;border-color:transparent}
+h3.sec{margin:22px 0 0;font-size:16px;letter-spacing:.04em}
 
 /* reminder & data */
 .tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
-.tools button{border:2px solid var(--ink);background:none;color:var(--ink);border-radius:14px;min-height:44px;padding:0 14px;font-weight:600}
-textarea{width:100%;min-height:90px;font:14px/1.4 ui-monospace,monospace;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:10px;margin-top:10px;display:none}
-.note{font-size:14px;color:var(--muted);margin:10px 0 0}
-footer{text-align:center;color:var(--muted);font-size:14px;padding:0 16px 30px}
+.tools button{border:1px solid var(--ink);background:none;color:var(--ink);border-radius:99px;min-height:44px;padding:0 18px}
+textarea{width:100%;min-height:90px;font:14px/1.4 ui-monospace,monospace;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px;margin-top:10px;display:none}
+.note{font-size:15px;color:var(--muted);margin:10px 0 0}
+footer{text-align:center;color:var(--pink);font-family:Sacramento,cursive;font-size:30px;padding:0 16px 30px}
 
 /* modal */
-.modal{position:fixed;inset:0;background:rgba(10,18,64,.7);display:none;place-items:center;padding:16px;z-index:10}
+.modal{position:fixed;inset:0;background:rgba(43,35,38,.55);display:none;place-items:center;padding:16px;z-index:10}
 .modal.on{display:grid}
-.modal .card{max-width:380px;text-align:center;background:var(--blue);color:#fff}
-.modal .big{font-size:64px;color:var(--lime)}
-.modal button{margin-top:14px;border:0;border-radius:16px;min-height:48px;padding:0 24px;background:var(--lime);color:#0b1033;font-weight:800}
+.modal .card{max-width:380px;text-align:center}
+.modal .big{font-size:72px;color:var(--pink)}
+.modal h2{font-size:52px;color:var(--ink)}
+.modal button{margin-top:14px;border:0;border-radius:99px;min-height:48px;padding:0 28px;background:var(--pink);color:#fff;font-weight:600}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:11}
 
 @media(max-width:760px){
-  .hero{grid-template-columns:minmax(0,1fr)}
-  #trackSvg{max-width:340px;margin:0 auto}
+  .hero{grid-template-columns:minmax(0,1fr);gap:28px;text-align:center}
+  .pola{max-width:280px}
+  .hero p{margin-inline:auto}.hearts,.count{justify-content:center}
   main{grid-template-columns:minmax(0,1fr)}
-  .hero{text-align:center}.hero p{margin-inline:auto}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -124,15 +133,23 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:0 16px 30px}
 <body>
 <header>
   <div class="wrap">
-    <div class="top"><div class="logo">STREAK <b>3/3</b></div><div class="date" id="today"></div></div>
+    <div class="top"><div class="logo">streak <b>3/3</b></div><div class="date" id="today"></div></div>
     <div class="hero">
-      <svg id="trackSvg" viewBox="0 0 320 220" role="img" aria-label="Piste de progression vers le prochain niveau"></svg>
+      <div>
+        <figure class="pola" style="margin:0">
+          <div class="ph" id="photo"></div>
+          <p id="polaCap">jour 1, c'est ce soir ♡</p>
+        </figure>
+        <button class="photoBtn" id="photoBtn">mettre ma photo d'inspiration</button>
+        <input type="file" id="photoIn" accept="image/*" hidden>
+      </div>
       <div>
         <span class="lvl" id="lvlName">Échauffement</span>
-        <h1 id="heroTitle">0 jour parfait d'affilée</h1>
+        <div class="count"><span class="big" id="curBig">0</span><h1 id="heroTitle">jour parfait</h1></div>
         <p id="heroText">Coche tes 3 objectifs ce soir pour lancer ta série.</p>
-        <div class="bar"><i id="heroBar" style="width:0"></i></div>
-        <div class="barlab"><span id="barFrom">0</span><span id="barTo">Niveau 1 · 7 jours</span></div>
+        <div class="hearts" id="hearts" aria-label="Progression vers le prochain niveau"></div>
+        <div class="barlab" id="barTo">Niveau 1 · 7 jours</div>
+        <p class="quote">winners build discipline</p>
         <div class="alert" id="alert">Il est 22h passées : c'est l'heure de ton bilan du jour.</div>
       </div>
     </div>
@@ -161,9 +178,9 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:0 16px 30px}
     <div class="heat" id="heat"></div>
     <div class="legend">
       <span><i style="background:var(--off)"></i>Non rempli / 0</span>
-      <span><i style="background:#ffc2da"></i>1 objectif</span>
-      <span><i style="background:var(--pink)"></i>2 objectifs</span>
-      <span><i style="background:var(--blue)"></i>3/3 parfait</span>
+      <span><i style="background:#ffd0e1"></i>1 objectif</span>
+      <span><i style="background:#ff8ab6"></i>2 objectifs</span>
+      <span><i style="background:var(--pink)"></i>3/3 parfait</span>
     </div>
   </section>
 
@@ -190,7 +207,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:0 16px 30px}
     <p class="note" id="syncNote">Tes données sont enregistrées sur cet appareil.</p>
   </section>
 </main>
-<footer>La discipline se construit un soir à la fois.</footer>
+<footer>un soir à la fois ♡</footer>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="card"><div class="big" id="mBig">7</div><h2 id="mTitle">Niveau 1 !</h2><p id="mText"></p><button id="mClose">Continuer</button></div>
@@ -201,11 +218,11 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:0 16px 30px}
 {
 /* ---------- config ---------- */
 const HABITS = [
-  {k:'sport', t:'Activité physique', d:'Au moins 30 minutes dans la journée', c:'#c8ff2e',
+  {k:'sport', t:'Activité physique', d:'Au moins 30 minutes dans la journée', c:'#b9f227',
    svg:'<path d="M13 4a2 2 0 1 0 0-.1M7 21l3-6 3 2v5M10 15l1-6 4 3 3-1M11 9 7 10l-2 4" fill="none" stroke="#0b1033" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'},
   {k:'food', t:'Nutrition', d:'Moins de 1400 kcal, moins de 60 g de glucides, au moins 90 g de protéines', c:'#ff3d8b',
    svg:'<path d="M12 21c-4 0-7-3-7-7 0-4 3-7 7-6 4-1 7 2 7 6 0 4-3 7-7 7ZM12 8c0-2 1-4 3-5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>'},
-  {k:'sleep', t:'Sommeil', d:'Au moins 7 heures de sommeil', c:'#1438d6',
+  {k:'sleep', t:'Sommeil', d:'Au moins 7 heures de sommeil', c:'#4a7bd6',
    svg:'<path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/>'}
 ];
 const LEVEL_DAYS = 7;
@@ -250,40 +267,40 @@ const plural=(n,w)=>`${n} ${w}${n>1?'s':''}`;
 
 function renderHero(){
   const {cur}=streaks(), lvl=levelOf(cur);
-  const nextLvl=(lvl+1)*LEVEL_DAYS, base=lvl*LEVEL_DAYS;
+  const nextLvl=(lvl+1)*LEVEL_DAYS, base=lvl*LEVEL_DAYS, inLvl=cur-base;
   const tier=[...TIERS].reverse().find(t=>cur>=t.days);
   $('lvlName').textContent=(lvl?`Niveau ${lvl}`:'Échauffement')+(tier?` · Palier ${tier.name}`:'');
-  $('heroTitle').textContent=`${plural(cur,'jour')} parfait${cur>1?'s':''} d'affilée`;
-  const left=nextLvl-cur;
+  $('curBig').textContent=cur;
+  $('heroTitle').textContent=cur>1?"jours d'affilée":'jour parfait';
   const nextTier=TIERS.find(t=>t.days>cur);
   $('heroText').textContent= cur===0
     ? 'Coche tes 3 objectifs ce soir pour lancer ta série.'
-    : `Encore ${plural(left,'jour')} pour le niveau ${lvl+1}`+(nextTier?` et ${nextTier.days-cur} pour le palier ${nextTier.name}.`:'.');
-  $('heroBar').style.width=((cur-base)/LEVEL_DAYS*100)+'%';
-  $('barFrom').textContent=lvl?`Niveau ${lvl} · ${base} j`:'0 j';
-  $('barTo').textContent=`Niveau ${lvl+1} · ${nextLvl} j`;
-  drawTrack(cur-base, cur);
+    : `Encore ${plural(nextLvl-cur,'jour')} pour le niveau ${lvl+1}`+(nextTier?`, ${nextTier.days-cur} pour le palier ${nextTier.name}.`:'.');
+  const heart=on=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" fill="${on?'#ff3d8b':'none'}" stroke="#ff3d8b" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+  $('hearts').innerHTML=[...Array(LEVEL_DAYS)].map((_,i)=>heart(i<inLvl)).join('');
+  $('barTo').textContent=`${inLvl}/${LEVEL_DAYS} vers le niveau ${lvl+1} · ${nextLvl} jours`;
+  $('polaCap').textContent= cur===0 ? "jour 1, c'est ce soir ♡" : `${cur} jour${cur>1?'s':''} ${lvl?'· niveau '+lvl:''} ♡`;
   const h=new Date().getHours();
   $('alert').classList.toggle('on', h>=22 && !data[todayIso()]);
 }
 
-function drawTrack(inLevel,cur){
-  // piste ovale : 7 segments = 7 jours du niveau en cours
-  const W=320,H=220,cx=160,cy=110,rx=140,ry=88;
-  const lanes=[0,1,2,3].map(i=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx-i*14}" ry="${ry-i*14}" fill="none" stroke="rgba(255,255,255,${i?0.35:0.6})" stroke-width="2"/>`).join('');
-  const r1=rx-21,r2=ry-21;
-  const segs=[...Array(LEVEL_DAYS)].map((_,i)=>{
-    const a0=-Math.PI/2+i*2*Math.PI/LEVEL_DAYS+0.06, a1=-Math.PI/2+(i+1)*2*Math.PI/LEVEL_DAYS-0.06;
-    const p=a=>`${(cx+r1*Math.cos(a)).toFixed(1)} ${(cy+r2*Math.sin(a)).toFixed(1)}`;
-    return `<path d="M${p(a0)} A${r1} ${r2} 0 0 1 ${p(a1)}" fill="none" stroke="${i<inLevel?'#c8ff2e':'rgba(255,255,255,.16)'}" stroke-width="22" stroke-linecap="round"/>`;
-  }).join('');
-  const a=-Math.PI/2+inLevel*2*Math.PI/LEVEL_DAYS;
-  const rxp=cx+r1*Math.cos(a), ryp=cy+r2*Math.sin(a);
-  $('trackSvg').innerHTML=`<ellipse cx="${cx}" cy="${cy}" rx="${rx+8}" ry="${ry+8}" fill="#d9472b"/>${lanes}${segs}
-   <ellipse cx="${cx}" cy="${cy}" rx="${rx-56}" ry="${ry-56}" fill="#3ee08f" opacity=".9"/>
-   <text x="${cx}" y="${cy+14}" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="58" fill="#0b1033">${cur}</text>
-   <text x="${cx}" y="${cy+34}" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="12" fill="#0b1033">JOURS</text>
-   <circle cx="${rxp.toFixed(1)}" cy="${ryp.toFixed(1)}" r="13" fill="#ff3d8b" stroke="#fff" stroke-width="3"/>`;
+/* ---------- polaroid ---------- */
+const PHOTO_KEY='streak33.photo';
+const SCENE=`<svg viewBox="0 0 300 300" role="img" aria-label="Piste d'athlétisme au soleil">
+ <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb2ff"/><stop offset="1" stop-color="#d8e9ff"/></linearGradient>
+ <radialGradient id="sun"><stop offset="0" stop-color="#fffbe0"/><stop offset="1" stop-color="#fffbe0" stop-opacity="0"/></radialGradient></defs>
+ <rect width="300" height="300" fill="url(#sky)"/><circle cx="240" cy="55" r="70" fill="url(#sun)"/><circle cx="240" cy="55" r="20" fill="#fffdf0"/>
+ <g fill="#5f9a52"><ellipse cx="40" cy="168" rx="46" ry="34"/><ellipse cx="105" cy="160" rx="40" ry="40"/><ellipse cx="190" cy="170" rx="50" ry="30"/><ellipse cx="268" cy="162" rx="44" ry="38"/></g>
+ <rect y="172" width="300" height="20" fill="#86c46d"/>
+ <path d="M0 192H300V300H0Z" fill="#d6573f"/>
+ <g stroke="#fff" stroke-width="2.4" fill="none" opacity=".9"><path d="M0 212 300 200"/><path d="M0 240 300 220"/><path d="M0 274 300 244"/><path d="M0 300 300 270"/></g>
+ <g transform="translate(150 262) rotate(-8)"><path d="M-34 0c0-12 10-18 22-18 6 6 18 8 30 10 8 1 14 6 14 12H-34Z" fill="#ff3d8b"/><path d="M-34 0h66v6h-66Z" fill="#fff"/><path d="M-6-12 6-8M-2-16l10 4" stroke="#fff" stroke-width="2"/><path d="M-20-8q14 6 36 4" stroke="#b9f227" stroke-width="3" fill="none"/></g>
+</svg>`;
+function renderPhoto(){
+  let src=null; try{src=localStorage.getItem(PHOTO_KEY)}catch(e){}
+  const ph=$('photo'); ph.textContent='';
+  if(src&&src.startsWith('data:image/')){const im=new Image();im.alt="Ma photo d'inspiration";im.src=src;ph.appendChild(im);$('photoBtn').textContent='changer ou retirer la photo'}
+  else{ph.innerHTML=SCENE;$('photoBtn').textContent="mettre ma photo d'inspiration"}
 }
 
 function renderDays(){
@@ -323,16 +340,16 @@ function renderStats(){
   const keys=Object.keys(data);
   const perf=keys.filter(k=>perfect(data[k])).length;
   const k=[
-    {v:cur,l:'série en cours',c:'#c8ff2e'},
-    {v:best,l:'record',c:'#ff9cc2'},
-    {v:perf,l:'jours parfaits',c:'#9fb4ff'},
-    {v:levelOf(best),l:'niveau max atteint',c:'#ffd23f'}];
-  $('kpis').innerHTML=k.map(x=>`<div class="kpi" style="background:${x.c}"><div class="big">${x.v}</div><span>${x.l}</span></div>`).join('');
+    {v:cur,l:'série en cours',c:'#ff3d8b'},
+    {v:best,l:'record',c:'#e0604a'},
+    {v:perf,l:'jours parfaits',c:'#4a7bd6'},
+    {v:levelOf(best),l:'niveau max atteint',c:'#8bbf1a'}];
+  $('kpis').innerHTML=k.map(x=>`<div class="kpi"><div class="big" style="color:${x.c}">${x.v}</div><span>${x.l}</span></div>`).join('');
   // taux sur 30 derniers jours (jours remplis)
   const last=[...Array(30)].map((_,i)=>data[iso(addDays(new Date(),-i))]).filter(Boolean);
   const n=last.length;
   const rate=f=>n?Math.round(last.filter(f).length/n*100):0;
-  const rows=[...HABITS.map(h=>({t:h.t,v:rate(e=>e[h.k]),c:h.c})),{t:'Journées 3/3',v:rate(perfect),c:'#d9472b'}];
+  const rows=[...HABITS.map(h=>({t:h.t,v:rate(e=>e[h.k]),c:h.c})),{t:'Journées 3/3',v:rate(perfect),c:'#2b2326'}];
   $('rates').innerHTML=`<div class="sub" style="margin:0">Taux de réussite, 30 derniers jours (${plural(n,'bilan')})</div>`+
     rows.map(r=>`<div class="row"><div class="lab"><span>${r.t}</span><span>${r.v} %</span></div><div class="b"><i style="width:${r.v}%;background:${r.c}"></i></div></div>`).join('');
 }
@@ -357,7 +374,7 @@ function renderBadges(){
     return `<div class="badge ${got?'got':''}" style="${got?`background:${t.col}`:''}"><div class="big">${t.days}</div><small>Palier ${i+1} · ${t.name}</small><small>${t.months===12?'1 an':t.months+' mois'}</small></div>`}).join('');
   const maxL=Math.max(8,levelOf(best)+3);
   $('levels').innerHTML=[...Array(maxL)].map((_,i)=>{const l=i+1,got=best>=l*LEVEL_DAYS;
-    return `<div class="badge ${got?'got':''}" style="${got?'background:#c8ff2e':''}"><div class="big">${l}</div><small>${l*LEVEL_DAYS} jours</small></div>`}).join('');
+    return `<div class="badge ${got?'got':''}" style="${got?'background:#e6fbb0':''}"><div class="big">${l}</div><small>${l*LEVEL_DAYS} jours</small></div>`}).join('');
 }
 
 function renderAll(){renderHero();renderDays();renderQuestions();renderStats();renderHeat();renderBadges()}
@@ -370,7 +387,7 @@ function celebrate(big,title,text){
 function confetti(){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const cv=$('confetti'),ctx=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;
-  const cols=['#c8ff2e','#ff3d8b','#1438d6','#d9472b','#ffd23f','#fff'];
+  const cols=['#b9f227','#ff3d8b','#ffb3cf','#4a7bd6','#fff'];
   const ps=[...Array(140)].map(()=>({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.5,vx:(Math.random()-.5)*4,vy:2+Math.random()*4,r:Math.random()*6.3,s:6+Math.random()*6,c:cols[Math.floor(Math.random()*cols.length)]}));
   let t=0;const step=()=>{ctx.clearRect(0,0,cv.width,cv.height);
     for(const p of ps){p.x+=p.vx;p.y+=p.vy;p.r+=.1;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);ctx.restore()}
@@ -467,7 +484,25 @@ $('ioGo').addEventListener('click',async()=>{
   catch(e){$('syncNote').textContent="Ce texte n'est pas une sauvegarde valide."}
 });
 
+$('photoBtn').addEventListener('click',()=>{
+  let has=false;try{has=!!localStorage.getItem(PHOTO_KEY)}catch(e){}
+  if(has&&$('photoBtn').dataset.confirm!=='1'){$('photoBtn').dataset.confirm='1';$('photoBtn').textContent='choisir une autre · ou toucher encore pour retirer';
+    setTimeout(()=>{$('photoBtn').dataset.confirm='';renderPhoto()},4000);$('photoIn').click();return}
+  if(has){try{localStorage.removeItem(PHOTO_KEY)}catch(e){}$('photoBtn').dataset.confirm='';renderPhoto();return}
+  $('photoIn').click();
+});
+$('photoIn').addEventListener('change',()=>{
+  const f=$('photoIn').files[0]; if(!f) return;
+  const im=new Image(); im.onload=()=>{
+    const S=640, c=document.createElement('canvas'); c.width=c.height=S; const x=c.getContext('2d');
+    const m=Math.min(im.width,im.height); x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,S,S);
+    try{localStorage.setItem(PHOTO_KEY,c.toDataURL('image/jpeg',.82))}catch(e){$('syncNote').textContent="Photo trop lourde pour être gardée sur cet appareil."}
+    URL.revokeObjectURL(im.src); $('photoBtn').dataset.confirm=''; renderPhoto(); $('photoIn').value='';
+  }; im.src=URL.createObjectURL(f);
+});
+
 /* ---------- démarrage ---------- */
+renderPhoto();
 $('today').textContent=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
 renderAll();
 scheduleNotif();
