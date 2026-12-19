@@ -15,6 +15,13 @@ Une journée compte pour la série seulement si les 3 objectifs sont atteints (j
 - **Paliers** : 30 j (1 mois), 61 j (2 mois), 91 j, 122 j, 152 j, 183 j… jusqu'à 365 j (1 an). Débloqués selon le record.
 - Célébration (confettis) à chaque nouveau niveau ou palier.
 
+## Poids
+- Pesée **le samedi**, dans le bilan du soir (champ « Pesée du samedi », 2 décimales, ex. 72,40). Si un samedi est oublié, on peut le rattraper dans les 7 jours.
+- Objectif : **68,00 kg**.
+- **Tendance** : régression linéaire sur les 8 dernières pesées, affichée en kg par semaine.
+- **Estimations** : poids prévu à la date du prochain niveau et du prochain palier (si la série continue sans interruption), et date estimée d'atteinte des 68 kg si la tendance est à la baisse.
+- Graphique : courbe des pesées, ligne d'objectif, projection en pointillés.
+
 ## Stats
 Série en cours, record, total de journées clean, niveau max, taux de réussite par objectif sur 30 jours, calendrier depuis le premier jour.
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Streak 3/3</title>
-<meta name="claude:search" content="Suivi d'habitudes quotidien gamifié : chaque soir on coche trois objectifs (sport, nutrition, sommeil) et l'application calcule la série de journées clean (3 objectifs atteints), les niveaux toutes les 7 jours et les paliers mensuels. Ambiance moodboard fitspo façon Tumblr : fond clair, titres manuscrits, polaroid, cœurs de progression, accents rose fluo et vert citron. Habit tracker, streak, check-in du soir.">
+<meta name="claude:search" content="Suivi d'habitudes quotidien gamifié : chaque soir on coche trois objectifs (sport, nutrition, sommeil) et l'application calcule la série de journées clean (3 objectifs atteints), suit la pesée du samedi avec tendance et projection vers 68 kg, les niveaux toutes les 7 jours et les paliers mensuels. Ambiance moodboard fitspo façon Tumblr : fond clair, titres manuscrits, polaroid, cœurs de progression, accents rose fluo et vert citron. Habit tracker, streak, check-in du soir.">
 <meta name="theme-color" content="#fbf7f4">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -80,6 +80,24 @@ main{padding:30px 0 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax
 .save:disabled{opacity:.4;cursor:not-allowed}
 .saved{color:var(--ink);font-size:18px;text-align:center;margin:8px 0 0;min-height:23px}
 
+/* poids */
+.wbox{border-top:1px solid var(--line);padding:14px 0 4px;display:grid;grid-template-columns:48px minmax(0,1fr);gap:6px 12px;align-items:center}
+.wbox[hidden]{display:none}
+.wbox label h3{margin:0;font-size:21px}
+.wbox label small{color:var(--muted);display:block;font-size:17px}
+.kgf{grid-column:2;display:flex;align-items:center;gap:10px;margin-top:6px}
+.kgf input{font:600 24px "Josefin Sans",sans-serif;width:150px;min-height:54px;border:2px solid var(--line);border-radius:14px;padding:0 14px;background:var(--bg);color:var(--ink)}
+.kgf input:focus{border-color:var(--pinkT);outline:none}
+.kgf span{font-size:20px;font-weight:600}
+.kgerr{grid-column:2;color:var(--pinkT);font-weight:600;font-size:16px;min-height:0;margin:0}
+.kpis.w4{grid-template-columns:repeat(4,minmax(0,1fr))}
+#wChart{width:100%;height:250px;display:block;margin-top:18px}
+.wempty{margin-top:16px;padding:18px;border:2px dashed var(--line);border-radius:6px;text-align:center;color:var(--muted);font-size:18px}
+.proj{margin-top:10px}
+.prow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:18px;flex-wrap:wrap}
+.prow b{font-size:22px;white-space:nowrap}
+.prow small{display:block;color:var(--muted);font-size:16px}
+
 /* stats */
 .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .kpi{border-radius:6px;padding:14px 16px;border:1px solid var(--line)}
@@ -131,6 +149,7 @@ footer{text-align:center;color:var(--pinkT);font-family:Sacramento,cursive;font-
   .q{grid-template-columns:48px minmax(0,1fr)}
   .q .yn{grid-column:2}
   .yn button{flex:1}
+  .kpis.w4{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -153,6 +172,7 @@ footer{text-align:center;color:var(--pinkT);font-family:Sacramento,cursive;font-
         <p id="heroText">Coche tes 3 objectifs ce soir pour lancer ta série.</p>
         <div class="hearts" id="hearts" aria-label="Progression vers le prochain niveau"></div>
         <div class="barlab" id="barTo">Niveau 1 · 7 jours</div>
+        <div class="barlab" id="wHero"></div>
         <p class="quote">winners build discipline</p>
         <div class="alert" id="alert">Il est 22h passées : c'est l'heure de ton bilan du jour.</div>
       </div>
@@ -166,6 +186,12 @@ footer{text-align:center;color:var(--pinkT);font-family:Sacramento,cursive;font-
     <p class="sub" id="ciSub">Réponds honnêtement : seule une journée clean (3 objectifs atteints) fait avancer la série.</p>
     <div class="days" id="days" aria-label="Jour à remplir"></div>
     <div id="questions"></div>
+    <div class="wbox" id="wbox" hidden>
+      <div class="ico" style="background:#ffd0e1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14l-2-12H7L5 20ZM9 8a3 3 0 0 1 6 0M12 12l2-2" fill="none" stroke="#d1105f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <label for="kg"><h3>Pesée du samedi</h3><small>En kg, avec 2 décimales · objectif 68,00 kg</small></label>
+      <div class="kgf"><input id="kg" type="text" inputmode="decimal" placeholder="72,40" autocomplete="off"><span>kg</span></div>
+      <p class="kgerr" id="kgErr" aria-live="polite"></p>
+    </div>
     <button class="save" id="save" disabled>Valider ma journée</button>
     <p class="saved" id="savedMsg" aria-live="polite"></p>
   </section>
@@ -175,6 +201,15 @@ footer{text-align:center;color:var(--pinkT);font-family:Sacramento,cursive;font-
     <p class="sub">Calculées automatiquement à partir de tes bilans.</p>
     <div class="kpis" id="kpis"></div>
     <div class="rows" id="rates"></div>
+  </section>
+
+  <section class="card full" aria-labelledby="wTitle">
+    <h2 id="wTitle">Mon poids</h2>
+    <p class="sub" id="wSub">Pesée chaque samedi · objectif 68,00 kg</p>
+    <div class="kpis w4" id="wKpis"></div>
+    <svg id="wChart" role="img" aria-label="Courbe de poids, objectif et projection"></svg>
+    <div class="wempty" id="wEmpty" hidden></div>
+    <div class="proj" id="proj"></div>
   </section>
 
   <section class="card full" aria-labelledby="hmTitle">
@@ -251,6 +286,22 @@ for(const k of Object.keys(data)) if(k<START) delete data[k];
 const persistLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}};
 let sel=todayIso(), draft={};
 let db=null, uid=null;
+const WKEY='streak33.weights.v1', GOAL=68;
+let weights={}; // { 'YYYY-MM-DD' (samedi): {kg, at} }
+try{weights=JSON.parse(localStorage.getItem(WKEY)||'{}')||{}}catch(e){weights={}}
+for(const k of Object.keys(weights)) if(k<START) delete weights[k];
+const persistW=()=>{try{localStorage.setItem(WKEY,JSON.stringify(weights))}catch(e){}};
+const isSat=k=>parse(k).getDay()===6;
+const fmt=n=>n.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const signed=n=>(n>0?'+':n<0?'−':'')+fmt(Math.abs(n));
+const shortDate=d=>d.toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
+function parseKg(t){
+  t=String(t).trim().replace(',','.').replace(/\s/g,'');
+  if(!t) return null;
+  if(!/^\d{2,3}(\.\d{1,2})?$/.test(t)) return NaN;
+  const v=Math.round(parseFloat(t)*100)/100;
+  return v>=30&&v<=250?v:NaN;
+}
 
 const clean=e=>!!(e&&e.sport&&e.food&&e.sleep);
 const score=e=>e?HABITS.filter(h=>e[h.k]).length:0;
@@ -319,7 +370,7 @@ function renderDays(){
     const d=addDays(new Date(),-i), k=iso(d);
     if(k<START) break;
     const lab=i===0?"Aujourd'hui":i===1?'Hier':d.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric'});
-    out.push(`<button data-d="${k}" aria-pressed="${k===sel}" class="${data[k]?'done':''}">${lab}</button>`);
+    out.push(`<button data-d="${k}" aria-pressed="${k===sel}" class="${data[k]?'done':''}">${lab}${isSat(k)?' · pesée':''}</button>`);
   }
   $('days').innerHTML=out.join('');
 }
@@ -334,6 +385,10 @@ function renderQuestions(){
       <button class="y" data-k="${h.k}" data-v="1" aria-pressed="${draft[h.k]===true}">Oui</button>
       <button class="n" data-k="${h.k}" data-v="0" aria-pressed="${draft[h.k]===false}">Non</button>
     </div></div>`).join('');
+  const sat=isSat(sel);
+  $('wbox').hidden=!sat;
+  $('kg').value=sat&&weights[sel]?fmt(weights[sel].kg):'';
+  $('kgErr').textContent='';
   updateSave();
   const d=parse(sel);
   $('ciSub').textContent = e
@@ -341,7 +396,9 @@ function renderQuestions(){
     : 'Réponds honnêtement : seule une journée clean (3 objectifs atteints) fait avancer la série.';
 }
 function updateSave(){
-  const ok=HABITS.every(h=>typeof draft[h.k]==='boolean');
+  const kv=isSat(sel)?parseKg($('kg').value):null;
+  $('kgErr').textContent=Number.isNaN(kv)?'Format attendu : 72,40 (entre 30 et 250 kg)':'';
+  const ok=HABITS.every(h=>typeof draft[h.k]==='boolean')&&!Number.isNaN(kv);
   $('save').disabled=!ok;
   $('save').textContent=data[sel]?'Mettre à jour':'Valider ma journée';
 }
@@ -392,7 +449,81 @@ function renderBadges(){
     return `<div class="badge ${got?'got':''}" style="${got?'background:#e6fbb0':''}"><div class="big">${l}</div><small>${l*LEVEL_DAYS} jours</small></div>`}).join('');
 }
 
-function renderAll(){renderHero();renderDays();renderQuestions();renderStats();renderHeat();renderBadges()}
+/* ---------- poids : tendance & projections ---------- */
+function weightModel(){
+  const pts=Object.keys(weights).sort().map(k=>({k,d:parse(k),kg:weights[k].kg}));
+  const out={pts,last:pts[pts.length-1]||null,first:pts[0]||null,slope:null};
+  const use=pts.slice(-8); // tendance sur les 8 dernières pesées (≈ 2 mois)
+  if(use.length>=2){
+    const t0=use[0].d, xs=use.map(p=>(p.d-t0)/864e5), ys=use.map(p=>p.kg);
+    const n=xs.length, mx=xs.reduce((a,b)=>a+b)/n, my=ys.reduce((a,b)=>a+b)/n;
+    let sxy=0,sxx=0; xs.forEach((x,i)=>{sxy+=(x-mx)*(ys[i]-my);sxx+=(x-mx)**2});
+    if(sxx>0){out.slope=sxy/sxx; out.at=d=>my+out.slope*((d-t0)/864e5-mx)}
+  }
+  return out;
+}
+// date à laquelle la série atteindra n jours si elle continue sans interruption
+function dateForStreak(n){
+  const {cur}=streaks();
+  const anchor=clean(data[todayIso()])?new Date():addDays(new Date(),-1);
+  return addDays(anchor,n-cur);
+}
+function renderWeight(){
+  const m=weightModel(), {cur}=streaks();
+  const today=new Date(); let ns=addDays(today,(6-today.getDay()+7)%7);
+  if(iso(ns)===todayIso()&&weights[todayIso()]) ns=addDays(ns,7);
+  $('wSub').textContent=`Pesée chaque samedi · objectif ${fmt(GOAL)} kg · prochaine pesée : ${iso(ns)===todayIso()?"aujourd'hui":ns.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}`;
+  const L=m.last;
+  const k=[
+    {v:L?fmt(L.kg):'–',l:L?`actuel (${shortDate(L.d)})`:'poids actuel',c:'#d1105f'},
+    {v:L&&m.first!==L?signed(L.kg-m.first.kg):'–',l:'depuis le début',c:'#2f5fc0'},
+    {v:L?(L.kg>GOAL?fmt(L.kg-GOAL):'0,00'):'–',l:L&&L.kg<=GOAL?'objectif atteint ♡':`kg avant ${fmt(GOAL)}`,c:'#4f7a00'},
+    {v:m.slope!=null?signed(m.slope*7):'–',l:'tendance kg / semaine',c:'#c2412b'}];
+  $('wKpis').innerHTML=k.map(x=>`<div class="kpi"><div class="big" style="color:${x.c};font-size:40px">${x.v}</div><span>${x.l}</span></div>`).join('');
+  $('wHero').textContent=L?`Poids ${fmt(L.kg)} kg · ${L.kg>GOAL?`encore ${fmt(L.kg-GOAL)} kg avant ${fmt(GOAL)} kg`:'objectif 68 kg atteint ♡'}`:'';
+
+  // projections
+  const lvl=levelOf(cur), nl=(lvl+1)*LEVEL_DAYS, nt=TIERS.find(t=>t.days>cur);
+  const rows=[];
+  if(m.slope==null){
+    rows.push(`<div class="prow"><span>Estimations</span><small>${m.pts.length?'Elles apparaîtront après ta 2e pesée, samedi prochain.':'Elles apparaîtront après 2 pesées.'}</small></div>`);
+  }else{
+    const est=(title,d)=>{const v=m.at(d);return `<div class="prow"><span>${title}<small>le ${d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}, si la série continue</small></span><b>≈ ${fmt(v)} kg</b></div>`};
+    rows.push(est(`Au niveau ${lvl+1} (${nl} jours)`,dateForStreak(nl)));
+    if(nt) rows.push(est(`Au palier ${nt.name} (${nt.days} jours)`,dateForStreak(nt.days)));
+    if(L.kg>GOAL){
+      if(m.slope<0){const d=addDays(L.d,Math.ceil((GOAL-L.kg)/m.slope));
+        rows.push(`<div class="prow"><span>${fmt(GOAL)} kg atteints vers<small>à ce rythme (${signed(m.slope*7)} kg / semaine)</small></span><b>${d.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})}</b></div>`)}
+      else rows.push(`<div class="prow"><span>${fmt(GOAL)} kg<small>La tendance est stable ou en hausse : pas d'estimation de date pour l'instant.</small></span></div>`);
+    }
+  }
+  $('proj').innerHTML=rows.join('');
+  drawWeight(m,nt?dateForStreak(nt.days):dateForStreak(nl));
+}
+function drawWeight(m,projTo){
+  const svg=$('wChart'), W=svg.clientWidth||600, H=250;
+  if(!m.pts.length){svg.style.display='none';$('wEmpty').hidden=false;$('wEmpty').textContent='Ta première pesée apparaîtra ici. Elle se remplit dans le bilan du samedi.';return}
+  svg.style.display='block';$('wEmpty').hidden=true;
+  const P={l:52,r:16,t:16,b:30};
+  const d0=m.pts[0].d, dEnd=m.slope!=null?projTo:addDays(m.last.d,28);
+  const span=Math.max(7,(dEnd-d0)/864e5);
+  const vals=m.pts.map(p=>p.kg).concat([GOAL]); if(m.slope!=null) vals.push(m.at(dEnd));
+  let lo=Math.floor(Math.min(...vals)-1), hi=Math.ceil(Math.max(...vals)+1);
+  const x=d=>P.l+((d-d0)/864e5)/span*(W-P.l-P.r), y=v=>P.t+(hi-v)/(hi-lo)*(H-P.t-P.b);
+  const step=Math.max(1,Math.ceil((hi-lo)/5));
+  let g='';
+  for(let v=lo;v<=hi;v+=step) g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" opacity=".12"/><text x="${P.l-8}" y="${y(v)+5}" text-anchor="end" font-size="14" fill="currentColor" opacity=".75">${v}</text>`;
+  g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y(GOAL)}" y2="${y(GOAL)}" stroke="#4f7a00" stroke-width="2" stroke-dasharray="6 5"/><text x="${W-P.r}" y="${y(GOAL)-7}" text-anchor="end" font-size="15" font-weight="700" fill="#4f7a00">objectif ${fmt(GOAL)}</text>`;
+  if(m.slope!=null) g+=`<line x1="${x(m.last.d)}" y1="${y(m.at(m.last.d))}" x2="${x(dEnd)}" y2="${y(m.at(dEnd))}" stroke="currentColor" opacity=".55" stroke-width="2" stroke-dasharray="3 6"/><circle cx="${x(dEnd)}" cy="${y(m.at(dEnd))}" r="5" fill="none" stroke="currentColor" opacity=".7" stroke-width="2"/>`;
+  g+=`<polyline points="${m.pts.map(p=>x(p.d)+','+y(p.kg)).join(' ')}" fill="none" stroke="#d1105f" stroke-width="3" stroke-linejoin="round"/>`;
+  g+=m.pts.map(p=>`<circle cx="${x(p.d)}" cy="${y(p.kg)}" r="5" fill="#ff3d8b" stroke="#fff" stroke-width="2"><title>${shortDate(p.d)} : ${fmt(p.kg)} kg</title></circle>`).join('');
+  const L=m.last, lx=x(L.d);
+  g+=`<text x="${Math.min(lx,W-P.r-60)}" y="${y(L.kg)-12}" text-anchor="middle" font-size="15" font-weight="700" fill="#d1105f">${fmt(L.kg)}</text>`;
+  g+=`<text x="${P.l}" y="${H-8}" font-size="14" fill="currentColor" opacity=".75">${shortDate(d0)}</text><text x="${W-P.r}" y="${H-8}" text-anchor="end" font-size="14" fill="currentColor" opacity=".75">${shortDate(dEnd)}${m.slope!=null?' (projection)':''}</text>`;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`); svg.innerHTML=g;
+}
+
+function renderAll(){renderHero();renderDays();renderQuestions();renderStats();renderWeight();renderHeat();renderBadges()}
 
 /* ---------- célébrations ---------- */
 function celebrate(big,title,text){
@@ -414,9 +545,19 @@ async function saveDay(){
   const before=streaks();
   const entry={sport:draft.sport,food:draft.food,sleep:draft.sleep,at:Date.now()};
   data[sel]=entry; persistLocal();
+  let wMsg='', goalHit=false;
+  if(isSat(sel)){const kv=parseKg($('kg').value);
+    if(kv!=null&&!Number.isNaN(kv)){
+      const prevLast=weightModel().last;
+      weights[sel]={kg:kv,at:Date.now()}; persistW(); pushW(sel,weights[sel]);
+      wMsg=` Pesée : ${fmt(kv)} kg.`;
+      goalHit=kv<=GOAL&&(!prevLast||prevLast.kg>GOAL);
+    }}
   const after=streaks();
   renderAll();
   $('savedMsg').textContent=clean(entry)?'Journée clean : tes 3 objectifs sont atteints. Bravo !':`Enregistré : ${score(entry)}/3 objectifs atteints. Demain on remet ça.`;
+  $('savedMsg').textContent+=wMsg;
+  if(goalHit){celebrate(fmt(GOAL),'Objectif atteint !',`Tu as atteint ${fmt(GOAL)} kg. Toute cette discipline a payé.`);return}
   pushRemote(sel,entry);
   // nouveau palier ou niveau ?
   if(after.cur>before.cur){
@@ -433,6 +574,19 @@ async function pushRemote(k,e){
   if(!db||!uid) return;
   try{await db.doc(`data/users/${uid}/lists/days/${k}`).set(e)}catch(err){}
 }
+async function pushW(k,e){
+  if(!db||!uid) return;
+  try{await db.doc(`data/users/${uid}/lists/weights/${k}`).set(e)}catch(err){}
+}
+async function mergeRemote(path,local,push){
+  const snap=await db.collection(path).get();
+  if(snap.metadata?.fromCache && !snap.docs.length) return false;
+  const remote={}; for(const s of snap.docs) remote[s.id]=s.data();
+  let changed=false;
+  for(const [k,e] of Object.entries(remote)){ if(k<START) continue; if(!local[k]||(e.at||0)>(local[k].at||0)){local[k]={...e};changed=true} }
+  for(const [k,e] of Object.entries(local)){ if(!remote[k]||(e.at||0)>(remote[k].at||0)) await push(k,e) }
+  return changed;
+}
 async function initRemote(){
   try{
     if(!window.claude?.use) return;
@@ -440,13 +594,10 @@ async function initRemote(){
     if(!d||!u) return;
     const id=await u.id(); if(!id) return;
     db=d; uid=id;
-    const snap=await db.collection(`data/users/${uid}/lists/days`).get();
-    if(snap.metadata?.fromCache && !snap.docs.length) return;
-    const remote={}; for(const s of snap.docs) remote[s.id]=s.data();
-    let changed=false;
-    for(const [k,e] of Object.entries(remote)){ if(k<START) continue; if(!data[k]||(e.at||0)>(data[k].at||0)){data[k]={...e};changed=true} }
-    for(const [k,e] of Object.entries(data)){ if(!remote[k]||(e.at||0)>(remote[k].at||0)) await pushRemote(k,e) }
-    if(changed){persistLocal();renderAll()}
+    const c1=await mergeRemote(`data/users/${uid}/lists/days`,data,pushRemote);
+    const c2=await mergeRemote(`data/users/${uid}/lists/weights`,weights,pushW);
+    if(c1) persistLocal(); if(c2) persistW();
+    if(c1||c2) renderAll();
     $('syncNote').textContent='Tes données sont synchronisées entre tes appareils via ton compte Claude.';
   }catch(err){}
 }
@@ -457,17 +608,22 @@ $('questions').addEventListener('click',e=>{const b=e.target.closest('button[dat
   draft[b.dataset.k]=b.dataset.v==='1';
   b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));updateSave()});
 $('save').addEventListener('click',saveDay);
+$('kg').addEventListener('input',updateSave);
+new ResizeObserver(()=>renderWeight()).observe($('wChart').parentElement);
 $('mClose').addEventListener('click',()=>$('modal').classList.remove('on'));
 $('modal').addEventListener('click',e=>{if(e.target.id==='modal')$('modal').classList.remove('on')});
 
 const sandboxed=!!window.claude || window.top!==window.self;
 let ioMode='';
 function showIO(text,note){$('io').style.display='block';$('io').value=text;$('ioBtns').style.display='flex';$('ioGo').textContent='Copier';ioMode='copy';if(note)$('syncNote').textContent=note}
-$('exp').addEventListener('click',()=>showIO(JSON.stringify(data,null,1),'Copie ce texte pour garder une sauvegarde de tes bilans.'));
+$('exp').addEventListener('click',()=>showIO(JSON.stringify({days:data,weights},null,1),'Copie ce texte pour garder une sauvegarde de tes bilans et pesées.'));
 $('imp').addEventListener('click',()=>{$('io').style.display='block';$('io').value='';$('io').focus();$('ioBtns').style.display='flex';$('ioGo').textContent='Importer ces données';ioMode='import';$('syncNote').textContent='Colle une sauvegarde exportée puis valide.'});
 $('ioGo').addEventListener('click',async()=>{
   if(ioMode==='copy'){try{await navigator.clipboard.writeText($('io').value);$('ioGo').textContent='Copié !'}catch(e){$('io').select()}return}
-  try{const inc=JSON.parse($('io').value);let n=0;
+  try{const raw=JSON.parse($('io').value);let n=0;
+    const inc=raw.days&&typeof raw.days==='object'?raw.days:raw;
+    for(const [k,e] of Object.entries(raw.weights||{})){ const v=Number(e&&e.kg); if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&k>=START&&v>=30&&v<=250){weights[k]={kg:Math.round(v*100)/100,at:Number(e.at)||Date.now()};pushW(k,weights[k])} }
+    persistW();
     for(const [k,e] of Object.entries(inc)){ if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&k>=START&&e&&typeof e==='object'){data[k]={sport:!!e.sport,food:!!e.food,sleep:!!e.sleep,at:Number(e.at)||Date.now()};pushRemote(k,data[k]);n++} }
     persistLocal();renderAll();$('syncNote').textContent=`${plural(n,'journée')} importée${n>1?'s':''}.`;$('io').style.display='none';$('ioBtns').style.display='none'}
   catch(e){$('syncNote').textContent="Ce texte n'est pas une sauvegarde valide."}
