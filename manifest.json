@@ -1,6 +1,6 @@
 {
-  "name": "Streak 3/3",
-  "short_name": "Streak 3/3",
+  "name": "Mon app",
+  "short_name": "Mon app",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#fbf7f4",

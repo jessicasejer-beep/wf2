@@ -1,4 +1,4 @@
-# Streak 3/3
+# Mon app
 
 Application web (installable sur mobile) de suivi de 3 habitudes quotidiennes, avec gamification.
 
