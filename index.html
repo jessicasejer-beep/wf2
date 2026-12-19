@@ -81,15 +81,17 @@ main{padding:30px 0 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax
 .saved{color:var(--ink);font-size:18px;text-align:center;margin:8px 0 0;min-height:23px}
 
 /* poids */
-.wbox{border-top:1px solid var(--line);padding:14px 0 4px;display:grid;grid-template-columns:48px minmax(0,1fr);gap:6px 12px;align-items:center}
-.wbox[hidden]{display:none}
-.wbox label h3{margin:0;font-size:21px}
-.wbox label small{color:var(--muted);display:block;font-size:17px}
-.kgf{grid-column:2;display:flex;align-items:center;gap:10px;margin-top:6px}
+.wform{background:var(--soft);border-radius:6px;padding:16px 18px;margin-bottom:16px}
+.wform b{font-size:21px;display:block}
+.wform small{color:var(--muted);display:block;font-size:17px}
+.wbtn{border:0;border-radius:99px;min-height:54px;padding:0 22px;background:var(--pinkT);color:#fff;font-weight:700;font-size:18px}
+.wbtn:disabled{opacity:.4;cursor:not-allowed}
+.wmsg{margin:6px 0 0;font-weight:600;font-size:17px;min-height:0}
+.kgf{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
 .kgf input{font:600 24px "Josefin Sans",sans-serif;width:150px;min-height:54px;border:2px solid var(--line);border-radius:14px;padding:0 14px;background:var(--bg);color:var(--ink)}
 .kgf input:focus{border-color:var(--pinkT);outline:none}
 .kgf span{font-size:20px;font-weight:600}
-.kgerr{grid-column:2;color:var(--pinkT);font-weight:600;font-size:16px;min-height:0;margin:0}
+.kgerr{color:var(--pinkT);font-weight:600;font-size:16px;min-height:0;margin:0}
 .kpis.w4{grid-template-columns:repeat(4,minmax(0,1fr))}
 #wChart{width:100%;height:250px;display:block;margin-top:18px}
 .wempty{margin-top:16px;padding:18px;border:2px dashed var(--line);border-radius:6px;text-align:center;color:var(--muted);font-size:18px}
@@ -186,12 +188,6 @@ footer{text-align:center;color:var(--pinkT);font-family:Sacramento,cursive;font-
     <p class="sub" id="ciSub">Réponds honnêtement : seule une journée clean (3 objectifs atteints) fait avancer la série.</p>
     <div class="days" id="days" aria-label="Jour à remplir"></div>
     <div id="questions"></div>
-    <div class="wbox" id="wbox" hidden>
-      <div class="ico" style="background:#ffd0e1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14l-2-12H7L5 20ZM9 8a3 3 0 0 1 6 0M12 12l2-2" fill="none" stroke="#d1105f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <label for="kg"><h3>Pesée du samedi</h3><small>En kg, avec 2 décimales · objectif 68,00 kg</small></label>
-      <div class="kgf"><input id="kg" type="text" inputmode="decimal" placeholder="72,40" autocomplete="off"><span>kg</span></div>
-      <p class="kgerr" id="kgErr" aria-live="polite"></p>
-    </div>
     <button class="save" id="save" disabled>Valider ma journée</button>
     <p class="saved" id="savedMsg" aria-live="polite"></p>
   </section>
@@ -203,9 +199,15 @@ footer{text-align:center;color:var(--pinkT);font-family:Sacramento,cursive;font-
     <div class="rows" id="rates"></div>
   </section>
 
-  <section class="card full" aria-labelledby="wTitle">
+  <section class="card full" id="poids" aria-labelledby="wTitle">
     <h2 id="wTitle">Mon poids</h2>
     <p class="sub" id="wSub">Pesée chaque samedi · objectif 68,00 kg</p>
+    <form class="wform" id="wForm">
+      <label for="kg"><b id="wLab">Pesée du samedi</b><small>En kg avec 2 décimales, par exemple 72,40. Indépendante du bilan du soir.</small></label>
+      <div class="kgf"><input id="kg" type="text" inputmode="decimal" placeholder="72,40" autocomplete="off"><span>kg</span><button class="wbtn" id="wSave" type="submit" disabled>Enregistrer</button></div>
+      <p class="kgerr" id="kgErr" aria-live="polite"></p>
+      <p class="wmsg" id="wMsg" aria-live="polite"></p>
+    </form>
     <div class="kpis w4" id="wKpis"></div>
     <svg id="wChart" role="img" aria-label="Courbe de poids, objectif et projection"></svg>
     <div class="wempty" id="wEmpty" hidden></div>
@@ -370,7 +372,7 @@ function renderDays(){
     const d=addDays(new Date(),-i), k=iso(d);
     if(k<START) break;
     const lab=i===0?"Aujourd'hui":i===1?'Hier':d.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric'});
-    out.push(`<button data-d="${k}" aria-pressed="${k===sel}" class="${data[k]?'done':''}">${lab}${isSat(k)?' · pesée':''}</button>`);
+    out.push(`<button data-d="${k}" aria-pressed="${k===sel}" class="${data[k]?'done':''}">${lab}</button>`);
   }
   $('days').innerHTML=out.join('');
 }
@@ -385,10 +387,6 @@ function renderQuestions(){
       <button class="y" data-k="${h.k}" data-v="1" aria-pressed="${draft[h.k]===true}">Oui</button>
       <button class="n" data-k="${h.k}" data-v="0" aria-pressed="${draft[h.k]===false}">Non</button>
     </div></div>`).join('');
-  const sat=isSat(sel);
-  $('wbox').hidden=!sat;
-  $('kg').value=sat&&weights[sel]?fmt(weights[sel].kg):'';
-  $('kgErr').textContent='';
   updateSave();
   const d=parse(sel);
   $('ciSub').textContent = e
@@ -396,9 +394,7 @@ function renderQuestions(){
     : 'Réponds honnêtement : seule une journée clean (3 objectifs atteints) fait avancer la série.';
 }
 function updateSave(){
-  const kv=isSat(sel)?parseKg($('kg').value):null;
-  $('kgErr').textContent=Number.isNaN(kv)?'Format attendu : 72,40 (entre 30 et 250 kg)':'';
-  const ok=HABITS.every(h=>typeof draft[h.k]==='boolean')&&!Number.isNaN(kv);
+  const ok=HABITS.every(h=>typeof draft[h.k]==='boolean');
   $('save').disabled=!ok;
   $('save').textContent=data[sel]?'Mettre à jour':'Valider ma journée';
 }
@@ -468,7 +464,33 @@ function dateForStreak(n){
   const anchor=clean(data[todayIso()])?new Date():addDays(new Date(),-1);
   return addDays(anchor,n-cur);
 }
+// samedi de pesée : aujourd'hui si on est samedi, sinon le dernier samedi (rattrapage)
+const weighDay=()=>{const t=new Date();return iso(addDays(t,-((t.getDay()+1)%7)))};
+function renderWeightForm(){
+  const k=weighDay(), d=parse(k), isToday=k===todayIso(), e=weights[k];
+  $('wLab').textContent=(isToday?"Pesée d'aujourd'hui":`Pesée du samedi ${d.toLocaleDateString('fr-FR',{day:'numeric',month:'long'})}`)+(e?' · enregistrée':'');
+  if(document.activeElement!==$('kg')) $('kg').value=e?fmt(e.kg):'';
+  $('wSave').textContent=e?'Mettre à jour':'Enregistrer';
+  checkKg();
+}
+function checkKg(){
+  const kv=parseKg($('kg').value);
+  $('kgErr').textContent=Number.isNaN(kv)?'Format attendu : 72,40 (entre 30 et 250 kg)':'';
+  $('wSave').disabled=kv==null||Number.isNaN(kv);
+  return kv;
+}
+function saveWeight(ev){
+  ev.preventDefault();
+  const kv=checkKg(); if(kv==null||Number.isNaN(kv)) return;
+  const k=weighDay(), prevLast=weightModel().last;
+  weights[k]={kg:kv,at:Date.now()}; persistW(); pushW(k,weights[k]);
+  $('kg').blur(); renderHero(); renderWeight();
+  const m=weightModel();
+  $('wMsg').textContent=`Pesée enregistrée : ${fmt(kv)} kg.`+(m.slope!=null?` Tendance ${signed(m.slope*7)} kg / semaine.`:'');
+  if(kv<=GOAL&&(!prevLast||prevLast.kg>GOAL)) celebrate(fmt(GOAL),'Objectif atteint !',`Tu as atteint ${fmt(GOAL)} kg. Toute cette discipline a payé.`);
+}
 function renderWeight(){
+  renderWeightForm();
   const m=weightModel(), {cur}=streaks();
   const today=new Date(); let ns=addDays(today,(6-today.getDay()+7)%7);
   if(iso(ns)===todayIso()&&weights[todayIso()]) ns=addDays(ns,7);
@@ -481,6 +503,9 @@ function renderWeight(){
     {v:m.slope!=null?signed(m.slope*7):'–',l:'tendance kg / semaine',c:'#c2412b'}];
   $('wKpis').innerHTML=k.map(x=>`<div class="kpi"><div class="big" style="color:${x.c};font-size:40px">${x.v}</div><span>${x.l}</span></div>`).join('');
   $('wHero').textContent=L?`Poids ${fmt(L.kg)} kg · ${L.kg>GOAL?`encore ${fmt(L.kg-GOAL)} kg avant ${fmt(GOAL)} kg`:'objectif 68 kg atteint ♡'}`:'';
+  if(!weights[weighDay()]){const a=document.createElement('a');a.href='#poids';a.style.color='var(--pinkT)';
+    a.textContent=weighDay()===todayIso()?"C'est samedi : enregistre ta pesée ↓":'Pesée de samedi à rattraper ↓';
+    if(L)$('wHero').append(' · ');$('wHero').append(a)}
 
   // projections
   const lvl=levelOf(cur), nl=(lvl+1)*LEVEL_DAYS, nt=TIERS.find(t=>t.days>cur);
@@ -502,7 +527,7 @@ function renderWeight(){
 }
 function drawWeight(m,projTo){
   const svg=$('wChart'), W=svg.clientWidth||600, H=250;
-  if(!m.pts.length){svg.style.display='none';$('wEmpty').hidden=false;$('wEmpty').textContent='Ta première pesée apparaîtra ici. Elle se remplit dans le bilan du samedi.';return}
+  if(!m.pts.length){svg.style.display='none';$('wEmpty').hidden=false;$('wEmpty').textContent='Ta première pesée apparaîtra ici dès que tu l’auras enregistrée.';return}
   svg.style.display='block';$('wEmpty').hidden=true;
   const P={l:52,r:16,t:16,b:30};
   const d0=m.pts[0].d, dEnd=m.slope!=null?projTo:addDays(m.last.d,28);
@@ -545,19 +570,9 @@ async function saveDay(){
   const before=streaks();
   const entry={sport:draft.sport,food:draft.food,sleep:draft.sleep,at:Date.now()};
   data[sel]=entry; persistLocal();
-  let wMsg='', goalHit=false;
-  if(isSat(sel)){const kv=parseKg($('kg').value);
-    if(kv!=null&&!Number.isNaN(kv)){
-      const prevLast=weightModel().last;
-      weights[sel]={kg:kv,at:Date.now()}; persistW(); pushW(sel,weights[sel]);
-      wMsg=` Pesée : ${fmt(kv)} kg.`;
-      goalHit=kv<=GOAL&&(!prevLast||prevLast.kg>GOAL);
-    }}
   const after=streaks();
   renderAll();
   $('savedMsg').textContent=clean(entry)?'Journée clean : tes 3 objectifs sont atteints. Bravo !':`Enregistré : ${score(entry)}/3 objectifs atteints. Demain on remet ça.`;
-  $('savedMsg').textContent+=wMsg;
-  if(goalHit){celebrate(fmt(GOAL),'Objectif atteint !',`Tu as atteint ${fmt(GOAL)} kg. Toute cette discipline a payé.`);return}
   pushRemote(sel,entry);
   // nouveau palier ou niveau ?
   if(after.cur>before.cur){
@@ -608,7 +623,8 @@ $('questions').addEventListener('click',e=>{const b=e.target.closest('button[dat
   draft[b.dataset.k]=b.dataset.v==='1';
   b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));updateSave()});
 $('save').addEventListener('click',saveDay);
-$('kg').addEventListener('input',updateSave);
+$('kg').addEventListener('input',()=>{checkKg();$('wMsg').textContent=''});
+$('wForm').addEventListener('submit',saveWeight);
 new ResizeObserver(()=>renderWeight()).observe($('wChart').parentElement);
 $('mClose').addEventListener('click',()=>$('modal').classList.remove('on'));
 $('modal').addEventListener('click',e=>{if(e.target.id==='modal')$('modal').classList.remove('on')});

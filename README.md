@@ -16,7 +16,7 @@ Une journée compte pour la série seulement si les 3 objectifs sont atteints (j
 - Célébration (confettis) à chaque nouveau niveau ou palier.
 
 ## Poids
-- Pesée **le samedi**, dans le bilan du soir (champ « Pesée du samedi », 2 décimales, ex. 72,40). Si un samedi est oublié, on peut le rattraper dans les 7 jours.
+- Pesée **le samedi**, dans la carte « Mon poids », **indépendante du bilan du soir** : bouton « Enregistrer » dédié, statistiques mises à jour immédiatement. 2 décimales (ex. 72,40). En semaine, le champ permet de rattraper ou corriger la pesée du dernier samedi.
 - Objectif : **68,00 kg**.
 - **Tendance** : régression linéaire sur les 8 dernières pesées, affichée en kg par semaine.
 - **Estimations** : poids prévu à la date du prochain niveau et du prochain palier (si la série continue sans interruption), et date estimée d'atteinte des 68 kg si la tendance est à la baisse.
