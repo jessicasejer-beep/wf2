@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mon app</title>
-<meta name="claude:search" content="Suivi d'habitudes quotidien gamifié : chaque soir on coche trois objectifs (sport, nutrition, sommeil) et l'application calcule la série de journées clean (3 objectifs atteints), suit la pesée du samedi avec tendance et projection vers 68 kg, les niveaux toutes les 7 jours et les paliers mensuels. Ambiance moodboard fitspo façon Tumblr : fond clair, titres manuscrits, polaroid, cœurs de progression, accents rose fluo et vert citron. Habit tracker, streak, check-in du soir.">
+<meta name="claude:search" content="Suivi d'habitudes quotidien gamifié : chaque soir on coche trois objectifs (sport, nutrition, sommeil) et l'application calcule la série de journées clean (3 objectifs atteints), suit la pesée du samedi avec tendance, paliers tous les 2 kg perdus, goals tous les 5 kg et projection vers 68 kg, les niveaux toutes les 7 jours et les paliers mensuels. Ambiance moodboard fitspo façon Tumblr : fond clair, titres manuscrits, polaroid, cœurs de progression, accents rose fluo et vert citron. Habit tracker, streak, check-in du soir.">
 <meta name="theme-color" content="#fbf7f4">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -170,11 +170,11 @@ footer{text-align:center;color:var(--pinkT);font-family:Sacramento,cursive;font-
         <button class="photoBtn" id="photoBtn">une autre photo ↻</button>
       </div>
       <div>
-        <span class="lvl" id="lvlName">Échauffement</span>
-        <div class="count"><span class="big" id="curBig">0</span><h1 id="heroTitle">jour clean</h1></div>
-        <p id="heroText">Coche tes 3 objectifs ce soir pour lancer ta série.</p>
-        <div class="hearts" id="hearts" aria-label="Progression vers le prochain niveau"></div>
-        <div class="barlab" id="barTo">Niveau 1 · 7 jours</div>
+        <span class="lvl" id="lvlName">Départ</span>
+        <div class="count"><span class="big" id="curBig">0</span><h1 id="heroTitle">kg perdus</h1></div>
+        <p id="heroText">Enregistre ta première pesée pour lancer tes paliers.</p>
+        <div class="hearts" id="hearts" aria-label="Progression vers le prochain palier"></div>
+        <div class="barlab" id="barTo"></div>
         <div class="barlab" id="wHero"></div>
         <p class="quote">winners build discipline</p>
         <div class="alert" id="alert">Il est 22h passées : c'est l'heure de ton bilan du jour.</div>
@@ -186,7 +186,7 @@ footer{text-align:center;color:var(--pinkT);font-family:Sacramento,cursive;font-
 <main class="wrap">
   <section class="card" id="checkin" aria-labelledby="ciTitle">
     <h2 id="ciTitle">Bilan du soir</h2>
-    <p class="sub" id="ciSub">Réponds honnêtement : seule une journée clean (3 objectifs atteints) fait avancer la série.</p>
+    <p class="sub" id="ciSub">Réponds honnêtement : seule une journée clean (3 objectifs atteints) fait avancer ta série.</p>
     <div class="days" id="days" aria-label="Jour à remplir"></div>
     <div id="questions"></div>
     <button class="save" id="save" disabled>Valider ma journée</button>
@@ -228,12 +228,12 @@ footer{text-align:center;color:var(--pinkT);font-family:Sacramento,cursive;font-
   </section>
 
   <section class="card full" aria-labelledby="bdTitle">
-    <h2 id="bdTitle">Niveaux &amp; paliers</h2>
-    <p class="sub">Un niveau toutes les 7 journées clean d'affilée, c'est-à-dire avec tes 3 objectifs atteints. Les paliers récompensent les séries d'un mois, deux mois, et ainsi de suite. Débloqués selon ton record.</p>
+    <h2 id="bdTitle">Paliers &amp; goals</h2>
+    <p class="sub" id="bdSub">Un palier tous les 2 kg perdus, un goal tous les 5 kg, jusqu'à l'objectif de 68,00 kg. Une fois atteint, il reste acquis.</p>
+    <h3 class="sec">Goals</h3>
+    <div class="badges" id="goals"></div>
     <h3 class="sec">Paliers</h3>
-    <div class="badges" id="tiers"></div>
-    <h3 class="sec">Niveaux</h3>
-    <div class="badges" id="levels"></div>
+    <div class="badges" id="paliers"></div>
   </section>
 
   <section class="card full" aria-labelledby="rmTitle">
@@ -266,11 +266,7 @@ const HABITS = [
   {k:'sleep', t:'Sommeil', d:'Au moins 7 heures de sommeil', c:'#4a7bd6',
    svg:'<path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/>'}
 ];
-const LEVEL_DAYS = 7;
-// paliers : 1 mois (30 j), 2 mois (61 j), 3 mois (91 j)... jusqu'à 1 an
-const TIERS = (()=>{const out=[];let d=0;const names=['Bronze','Argent','Or','Platine','Rubis','Saphir','Émeraude','Diamant','Titane','Cristal','Étoile','Légende'];
-  const cols=['#e3a06b','#cfd6e6','#ffd23f','#9fe7ff','#ff5c7a','#5b8cff','#3ee08f','#bff4ff','#b4b8c9','#e6c3ff','#fff07a','#c8ff2e'];
-  for(let m=0;m<12;m++){d+=m%2?31:30;out.push({days:m===11?365:d,months:m+1,name:names[m],col:cols[m]})}return out})();
+const STEP_PALIER=2, STEP_GOAL=5; // kg perdus depuis la première pesée
 const KEY='streak33.v1';
 const START='2026-12-19'; // premier jour de l'app : rien n'existe avant
 const PHOTOS=[...Array(14)].map((_,i)=>`photos/${i+1}.jpg`);
@@ -319,29 +315,56 @@ function streaks(){
   for(const k of keys){run=(prev&&iso(addDays(parse(prev),1))===k)?run+1:1;best=Math.max(best,run);prev=k}
   return {cur,best:Math.max(best,cur)};
 }
-const levelOf=n=>Math.floor(n/LEVEL_DAYS);
+
+/* ---------- paliers (2 kg) & goals (5 kg) ---------- */
+function progress(){
+  const ks=Object.keys(weights).sort();
+  if(!ks.length) return null;
+  const start=weights[ks[0]].kg, cur=weights[ks[ks.length-1]].kg;
+  const min=Math.min(...ks.map(k=>weights[k].kg));
+  const r2=n=>Math.round(n*100)/100;
+  const lost=r2(start-cur), bestLost=r2(start-min);
+  const total=Math.max(0,r2(start-GOAL));
+  const list=(step,kind)=>{const o=[];for(let n=1;start-step*n>GOAL;n++)o.push({kind,n,lose:step*n,kg:r2(start-step*n)});return o};
+  const paliers=list(STEP_PALIER,'palier'), goals=list(STEP_GOAL,'goal');
+  const final={kind:'final',lose:total,kg:GOAL};
+  const got=t=>bestLost>=t.lose-1e-9;
+  const palier=paliers.filter(got).length, goal=goals.filter(got).length;
+  const nextP=paliers.find(t=>!got(t))||(got(final)?null:final);
+  const nextG=goals.find(t=>!got(t))||(got(final)?null:final);
+  return {start,cur,min,lost,bestLost,total,paliers,goals,final,got,palier,goal,nextP,nextG,done:got(final)};
+}
+const leName=t=>t.kind==='final'?"l'objectif final":'le '+tName(t);
+const tName=t=>t.kind==='palier'?`palier ${t.n}`:t.kind==='goal'?`goal ${t.n}`:'objectif final';
 
 /* ---------- rendu ---------- */
 const $=id=>document.getElementById(id);
 const plural=(n,w)=>`${n} ${w}${n>1?'s':''}`;
 
 function renderHero(){
-  const {cur}=streaks(), lvl=levelOf(cur);
-  const nextLvl=(lvl+1)*LEVEL_DAYS, base=lvl*LEVEL_DAYS, inLvl=cur-base;
-  const tier=[...TIERS].reverse().find(t=>cur>=t.days);
-  $('lvlName').textContent=(lvl?`Niveau ${lvl}`:'Échauffement')+(tier?` · Palier ${tier.name}`:'');
-  $('curBig').textContent=cur;
-  $('heroTitle').textContent=cur>1?"jours clean d'affilée":'jour clean';
-  const nextTier=TIERS.find(t=>t.days>cur);
-  $('heroText').textContent= cur===0
-    ? 'Coche tes 3 objectifs ce soir pour lancer ta série.'
-    : `Encore ${plural(nextLvl-cur,'jour')} pour le niveau ${lvl+1}`+(nextTier?`, ${nextTier.days-cur} pour le palier ${nextTier.name}.`:'.');
+  const P=progress(), {cur}=streaks();
   const heart=on=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" fill="${on?'#ff3d8b':'none'}" stroke="#ff3d8b" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
-  $('hearts').innerHTML=[...Array(LEVEL_DAYS)].map((_,i)=>heart(i<inLvl)).join('');
-  $('barTo').textContent=`${inLvl}/${LEVEL_DAYS} vers le niveau ${lvl+1} · ${nextLvl} jours`;
-  $('polaCap').textContent= cur===0 ? "jour 1, c'est ce soir ♡" : `${cur} jour${cur>1?'s':''} clean ${lvl?'· niveau '+lvl:''} ♡`;
+  $('polaCap').textContent= cur===0 ? "série : c'est ce soir ♡" : `${cur} jour${cur>1?'s':''} clean d'affilée ♡`;
   const h=new Date().getHours();
   $('alert').classList.toggle('on', h>=22 && !data[todayIso()]);
+  if(!P){
+    $('lvlName').textContent='Départ';$('curBig').textContent='0';$('heroTitle').textContent='kg perdus';
+    $('heroText').textContent='Enregistre ta première pesée pour lancer tes paliers.';
+    $('hearts').innerHTML=[...Array(4)].map(()=>heart(false)).join('');$('barTo').textContent='';return;
+  }
+  $('lvlName').textContent=P.done?'Objectif 68 kg atteint':(P.palier?`Palier ${P.palier}`:'Départ')+(P.goal?` · Goal ${P.goal}`:'');
+  const shown=Math.max(0,P.lost);
+  $('curBig').textContent=fmt(shown);
+  $('heroTitle').textContent=shown>1?'kg perdus':'kg perdu';
+  if(P.done){$('heroText').textContent=`Tu as atteint ${fmt(GOAL)} kg. Bravo !`;$('hearts').innerHTML=[...Array(4)].map(()=>heart(true)).join('');$('barTo').textContent='';return}
+  const nP=P.nextP, nG=P.nextG;
+  const left=t=>fmt(Math.max(0,P.cur-t.kg));
+  $('heroText').textContent=`Encore ${left(nP)} kg avant ${leName(nP)} (${fmt(nP.kg)} kg)`+(nG&&nG!==nP?` et ${left(nG)} kg avant ${leName(nG)} (${fmt(nG.kg)} kg).`:'.');
+  // 4 cœurs = 4 × 0,5 kg vers le prochain palier
+  const base=nP.kind==='palier'?P.start-STEP_PALIER*(nP.n-1):P.start-STEP_PALIER*P.palier;
+  const span=Math.max(0.01,base-nP.kg), done=Math.min(span,Math.max(0,base-P.cur));
+  $('hearts').innerHTML=[...Array(4)].map((_,i)=>heart(done>=span*(i+1)/4-1e-9)).join('');
+  $('barTo').textContent=`${fmt(done)} / ${fmt(span)} kg vers ${leName(nP)}`;
 }
 
 /* ---------- polaroid ---------- */
@@ -408,7 +431,7 @@ function renderStats(){
     {v:cur,l:'série en cours',c:'#d1105f'},
     {v:best,l:'record',c:'#c2412b'},
     {v:perf,l:'journées clean',c:'#2f5fc0'},
-    {v:levelOf(best),l:'niveau max atteint',c:'#4f7a00'}];
+    {v:(progress()?.palier)??0,l:'paliers atteints',c:'#4f7a00'}];
   $('kpis').innerHTML=k.map(x=>`<div class="kpi"><div class="big" style="color:${x.c}">${x.v}</div><span>${x.l}</span></div>`).join('');
   // taux sur 30 derniers jours (jours remplis)
   const last=[...Array(30)].map((_,i)=>data[iso(addDays(new Date(),-i))]).filter(Boolean);
@@ -438,12 +461,17 @@ function renderHeat(){
 }
 
 function renderBadges(){
-  const {best}=streaks();
-  $('tiers').innerHTML=TIERS.map((t,i)=>{const got=best>=t.days;
-    return `<div class="badge ${got?'got':''}" style="${got?`background:${t.col}`:''}"><div class="big">${t.days}</div><small>Palier ${i+1} · ${t.name}</small><small>${t.months===12?'1 an':t.months+' mois'}</small></div>`}).join('');
-  const maxL=Math.max(8,levelOf(best)+3);
-  $('levels').innerHTML=[...Array(maxL)].map((_,i)=>{const l=i+1,got=best>=l*LEVEL_DAYS;
-    return `<div class="badge ${got?'got':''}" style="${got?'background:#e6fbb0':''}"><div class="big">${l}</div><small>${l*LEVEL_DAYS} jours</small></div>`}).join('');
+  const P=progress();
+  if(!P){
+    $('bdSub').textContent="Un palier tous les 2 kg perdus, un goal tous les 5 kg, jusqu'à l'objectif de 68,00 kg. Ils se calculent à partir de ta première pesée.";
+    $('goals').innerHTML=[1,2].map(n=>`<div class="badge"><div class="big">−${n*STEP_GOAL}</div><small>Goal ${n} · kg</small></div>`).join('');
+    $('paliers').innerHTML=[1,2,3,4].map(n=>`<div class="badge"><div class="big">−${n*STEP_PALIER}</div><small>Palier ${n} · kg</small></div>`).join('');
+    return;
+  }
+  $('bdSub').textContent=`Un palier tous les 2 kg perdus, un goal tous les 5 kg, depuis ta première pesée (${fmt(P.start)} kg) jusqu'à ${fmt(GOAL)} kg, soit ${fmt(P.total)} kg à perdre. Une fois atteint, il reste acquis.`;
+  const card=(t,label,col)=>{const g=P.got(t);return `<div class="badge ${g?'got':''}" style="${g?`background:${col}`:''}"><div class="big">${t.kind==='final'?'68':'−'+t.lose}</div><small>${label}</small><small>${fmt(t.kg)} kg</small></div>`};
+  $('goals').innerHTML=P.goals.map(t=>card(t,`Goal ${t.n}`,'#ffd23f')).join('')+card(P.final,'Objectif final','#ff8ab6');
+  $('paliers').innerHTML=P.paliers.map(t=>card(t,`Palier ${t.n}`,'#e6fbb0')).join('');
 }
 
 /* ---------- poids : tendance & projections ---------- */
@@ -458,12 +486,6 @@ function weightModel(){
     if(sxx>0){out.slope=sxy/sxx; out.at=d=>my+out.slope*((d-t0)/864e5-mx)}
   }
   return out;
-}
-// date à laquelle la série atteindra n jours si elle continue sans interruption
-function dateForStreak(n){
-  const {cur}=streaks();
-  const anchor=clean(data[todayIso()])?new Date():addDays(new Date(),-1);
-  return addDays(anchor,n-cur);
 }
 // samedi de pesée : aujourd'hui si on est samedi, sinon le dernier samedi (rattrapage)
 const weighDay=()=>{const t=new Date();return iso(addDays(t,-((t.getDay()+1)%7)))};
@@ -483,16 +505,20 @@ function checkKg(){
 function saveWeight(ev){
   ev.preventDefault();
   const kv=checkKg(); if(kv==null||Number.isNaN(kv)) return;
-  const k=weighDay(), prevLast=weightModel().last;
+  const k=weighDay(), before=progress();
   weights[k]={kg:kv,at:Date.now()}; persistW(); pushW(k,weights[k]);
   $('kg').blur(); renderHero(); renderWeight();
   const m=weightModel();
   $('wMsg').textContent=`Pesée enregistrée : ${fmt(kv)} kg.`+(m.slope!=null?` Tendance ${signed(m.slope*7)} kg / semaine.`:'');
-  if(kv<=GOAL&&(!prevLast||prevLast.kg>GOAL)) celebrate(fmt(GOAL),'Objectif atteint !',`Tu as atteint ${fmt(GOAL)} kg. Toute cette discipline a payé.`);
+  const after=progress();
+  if(after.done&&!(before&&before.done)) celebrate(fmt(GOAL),'Objectif atteint !',`Tu as atteint ${fmt(GOAL)} kg. Toute cette discipline a payé.`);
+  else if(before&&after.goal>before.goal) celebrate('−'+after.goal*STEP_GOAL,`Goal ${after.goal} !`,`${after.goal*STEP_GOAL} kg perdus depuis le début. Prochaine étape : ${after.nextG?tName(after.nextG)+' à '+fmt(after.nextG.kg)+' kg':'68 kg'}.`);
+  else if(before&&after.palier>before.palier) celebrate('−'+after.palier*STEP_PALIER,`Palier ${after.palier} !`,`${after.palier*STEP_PALIER} kg perdus. Prochain palier à ${after.nextP?fmt(after.nextP.kg):fmt(GOAL)} kg.`);
+  renderBadges(); renderStats();
 }
 function renderWeight(){
   renderWeightForm();
-  const m=weightModel(), {cur}=streaks();
+  const m=weightModel(), P=progress();
   const today=new Date(); let ns=addDays(today,(6-today.getDay()+7)%7);
   if(iso(ns)===todayIso()&&weights[todayIso()]) ns=addDays(ns,7);
   $('wSub').textContent=`Pesée chaque samedi · objectif ${fmt(GOAL)} kg · prochaine pesée : ${iso(ns)===todayIso()?"aujourd'hui":ns.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}`;
@@ -509,29 +535,28 @@ function renderWeight(){
     if(L)$('wHero').append(' · ');$('wHero').append(a)}
 
   // projections
-  const lvl=levelOf(cur), nl=(lvl+1)*LEVEL_DAYS, nt=TIERS.find(t=>t.days>cur);
   const rows=[];
+  const when=t=>m.slope<0?addDays(L.d,Math.ceil((t.kg-L.kg)/m.slope)):null;
   if(m.slope==null){
     rows.push(`<div class="prow"><span>Estimations</span><small>${m.pts.length?'Elles apparaîtront après ta 2e pesée, samedi prochain.':'Elles apparaîtront après 2 pesées.'}</small></div>`);
-  }else{
-    const est=(title,d)=>{const v=m.at(d);return `<div class="prow"><span>${title}<small>le ${d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}, si la série continue</small></span><b>≈ ${fmt(v)} kg</b></div>`};
-    rows.push(est(`Au niveau ${lvl+1} (${nl} jours)`,dateForStreak(nl)));
-    if(nt) rows.push(est(`Au palier ${nt.name} (${nt.days} jours)`,dateForStreak(nt.days)));
-    if(L.kg>GOAL){
-      if(m.slope<0){const d=addDays(L.d,Math.ceil((GOAL-L.kg)/m.slope));
-        rows.push(`<div class="prow"><span>${fmt(GOAL)} kg atteints vers<small>à ce rythme (${signed(m.slope*7)} kg / semaine)</small></span><b>${d.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})}</b></div>`)}
-      else rows.push(`<div class="prow"><span>${fmt(GOAL)} kg<small>La tendance est stable ou en hausse : pas d'estimation de date pour l'instant.</small></span></div>`);
+  }else if(P&&!P.done){
+    const targets=[P.nextP]; if(P.nextG&&P.nextG!==P.nextP) targets.push(P.nextG); if(!targets.includes(P.final)) targets.push(P.final);
+    for(const t of targets){
+      const d=when(t), title=t.kind==='final'?`Objectif ${fmt(GOAL)} kg`:`${tName(t)[0].toUpperCase()+tName(t).slice(1)} · ${fmt(t.kg)} kg`;
+      rows.push(d?`<div class="prow"><span>${title}<small>encore ${fmt(Math.max(0,L.kg-t.kg))} kg · à ce rythme (${signed(m.slope*7)} kg / semaine)</small></span><b>vers le ${d.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})}</b></div>`
+        :`<div class="prow"><span>${title}<small>La tendance est stable ou en hausse : pas d'estimation de date pour l'instant.</small></span></div>`);
     }
   }
   $('proj').innerHTML=rows.join('');
-  drawWeight(m,nt?dateForStreak(nt.days):dateForStreak(nl));
+  const endT=P&&!P.done?(when(P.final)||null):null;
+  drawWeight(m,endT&&endT-L.d<400*864e5?endT:(m.slope!=null&&P&&!P.done&&when(P.nextG||P.nextP))||addDays(L?L.d:new Date(),28),P);
 }
 function drawWeight(m,projTo){
-  const svg=$('wChart'), W=svg.clientWidth||600, H=250;
+  const Pr=arguments[2]; const svg=$('wChart'), W=svg.clientWidth||600, H=250;
   if(!m.pts.length){svg.style.display='none';$('wEmpty').hidden=false;$('wEmpty').textContent='Ta première pesée apparaîtra ici dès que tu l’auras enregistrée.';return}
   svg.style.display='block';$('wEmpty').hidden=true;
   const P={l:52,r:16,t:16,b:30};
-  const d0=m.pts[0].d, dEnd=m.slope!=null?projTo:addDays(m.last.d,28);
+  const d0=m.pts[0].d, dEnd=m.slope!=null&&projTo>m.last.d?projTo:addDays(m.last.d,28);
   const span=Math.max(7,(dEnd-d0)/864e5);
   const vals=m.pts.map(p=>p.kg).concat([GOAL]); if(m.slope!=null) vals.push(m.at(dEnd));
   let lo=Math.floor(Math.min(...vals)-1), hi=Math.ceil(Math.max(...vals)+1);
@@ -539,6 +564,7 @@ function drawWeight(m,projTo){
   const step=Math.max(1,Math.ceil((hi-lo)/5));
   let g='';
   for(let v=lo;v<=hi;v+=step) g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" opacity=".12"/><text x="${P.l-8}" y="${y(v)+5}" text-anchor="end" font-size="14" fill="currentColor" opacity=".75">${v}</text>`;
+  if(Pr) for(const t of Pr.goals) if(t.kg>lo&&t.kg<hi) g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y(t.kg)}" y2="${y(t.kg)}" stroke="#b8860b" stroke-width="1.5" stroke-dasharray="2 4"/><text x="${P.l+6}" y="${y(t.kg)-6}" font-size="13" font-weight="700" fill="#9a6f00">goal ${t.n} · ${fmt(t.kg)}</text>`;
   g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y(GOAL)}" y2="${y(GOAL)}" stroke="#4f7a00" stroke-width="2" stroke-dasharray="6 5"/><text x="${W-P.r}" y="${y(GOAL)-7}" text-anchor="end" font-size="15" font-weight="700" fill="#4f7a00">objectif ${fmt(GOAL)}</text>`;
   if(m.slope!=null) g+=`<line x1="${x(m.last.d)}" y1="${y(m.at(m.last.d))}" x2="${x(dEnd)}" y2="${y(m.at(dEnd))}" stroke="currentColor" opacity=".55" stroke-width="2" stroke-dasharray="3 6"/><circle cx="${x(dEnd)}" cy="${y(m.at(dEnd))}" r="5" fill="none" stroke="currentColor" opacity=".7" stroke-width="2"/>`;
   g+=`<polyline points="${m.pts.map(p=>x(p.d)+','+y(p.kg)).join(' ')}" fill="none" stroke="#d1105f" stroke-width="3" stroke-linejoin="round"/>`;
@@ -575,14 +601,7 @@ async function saveDay(){
   renderAll();
   $('savedMsg').textContent=clean(entry)?'Journée clean : tes 3 objectifs sont atteints. Bravo !':`Enregistré : ${score(entry)}/3 objectifs atteints. Demain on remet ça.`;
   pushRemote(sel,entry);
-  // nouveau palier ou niveau ?
-  if(after.cur>before.cur){
-    const t=TIERS.find(t=>after.cur>=t.days&&before.cur<t.days);
-    const lv=levelOf(after.cur);
-    if(t) celebrate(t.days,`Palier ${t.name} !`,`${t.days} journées clean d'affilée. ${t.months===12?'Une année entière':t.months+' mois'} de discipline.`);
-    else if(lv>levelOf(before.cur)) celebrate(after.cur,`Niveau ${lv} !`,`${after.cur} journées clean d'affilée. Prochain cap : ${(lv+1)*LEVEL_DAYS} jours.`);
-    else if(clean(entry)) confetti();
-  }
+  if(clean(entry)&&after.cur>before.cur) confetti();
 }
 
 /* ---------- synchronisation (quand la page est ouverte dans Claude) ---------- */

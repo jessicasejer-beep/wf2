@@ -9,21 +9,23 @@ Application web (installable sur mobile) de suivi de 3 habitudes quotidiennes, a
 
 Une journée compte pour la série seulement si les 3 objectifs sont atteints (journée « clean »). L'app démarre le 19 décembre 2026 : aucun historique avant.
 
-## Gamification
-- **Série** : nombre de journées clean consécutives. Elle reste active jusqu'au bilan du soir (si aujourd'hui n'est pas encore rempli, la série court jusqu'à hier).
-- **Niveaux** : un niveau toutes les 7 journées clean d'affilée (niveau 1 = 7 j, niveau 2 = 14 j, niveau 3 = 21 j…).
-- **Paliers** : 30 j (1 mois), 61 j (2 mois), 91 j, 122 j, 152 j, 183 j… jusqu'à 365 j (1 an). Débloqués selon le record.
-- Célébration (confettis) à chaque nouveau niveau ou palier.
+## Gamification (basée sur le poids)
+- Point de départ : la **première pesée**.
+- **Paliers** : un palier tous les **2 kg perdus** (−2, −4, −6 kg…).
+- **Goals** : un goal tous les **5 kg perdus** (−5, −10 kg…).
+- **Objectif final** : 68,00 kg.
+- Un palier ou goal atteint reste acquis (calculé sur le poids le plus bas enregistré). Célébration à chaque nouveau palier, goal, et à l'objectif final.
+- La **série** de journées clean (3 objectifs atteints d'affilée) reste suivie dans les stats et sur le polaroid.
 
 ## Poids
 - Pesée **le samedi**, dans la carte « Mon poids », **indépendante du bilan du soir** : bouton « Enregistrer » dédié, statistiques mises à jour immédiatement. 2 décimales (ex. 72,40). En semaine, le champ permet de rattraper ou corriger la pesée du dernier samedi.
 - Objectif : **68,00 kg**.
 - **Tendance** : régression linéaire sur les 8 dernières pesées, affichée en kg par semaine.
-- **Estimations** : poids prévu à la date du prochain niveau et du prochain palier (si la série continue sans interruption), et date estimée d'atteinte des 68 kg si la tendance est à la baisse.
+- **Estimations** : date estimée du prochain palier, du prochain goal et des 68 kg, d'après la tendance (si elle est à la baisse).
 - Graphique : courbe des pesées, ligne d'objectif, projection en pointillés.
 
 ## Stats
-Série en cours, record, total de journées clean, niveau max, taux de réussite par objectif sur 30 jours, calendrier depuis le premier jour.
+Série en cours, record, total de journées clean, paliers atteints, taux de réussite par objectif sur 30 jours, calendrier depuis le premier jour.
 
 ## Utilisation
 - Ouvrir `index.html` (ou l'héberger, par exemple avec GitHub Pages) puis « Ajouter à l'écran d'accueil » sur le téléphone.
