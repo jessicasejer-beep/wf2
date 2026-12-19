@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Streak 3/3</title>
-<meta name="claude:search" content="Suivi d'habitudes quotidien gamifié : chaque soir on coche trois objectifs (sport, nutrition, sommeil) et l'application calcule la série de jours parfaits, les niveaux toutes les 7 jours et les paliers mensuels. Ambiance moodboard fitspo façon Tumblr : fond clair, titres manuscrits, polaroid, cœurs de progression, accents rose fluo et vert citron. Habit tracker, streak, check-in du soir.">
+<meta name="claude:search" content="Suivi d'habitudes quotidien gamifié : chaque soir on coche trois objectifs (sport, nutrition, sommeil) et l'application calcule la série de journées clean (3 objectifs atteints), les niveaux toutes les 7 jours et les paliers mensuels. Ambiance moodboard fitspo façon Tumblr : fond clair, titres manuscrits, polaroid, cœurs de progression, accents rose fluo et vert citron. Habit tracker, streak, check-in du soir.">
 <meta name="theme-color" content="#fbf7f4">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -40,8 +40,9 @@ header{padding:22px 0 34px;border-bottom:1px solid var(--line)}
 .hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:center;margin-top:18px}
 .pola{position:relative;background:#fff;padding:14px 14px 0;box-shadow:0 10px 30px rgba(60,30,40,.16);transform:rotate(-3deg);max-width:360px;justify-self:center;width:100%}
 .pola::before{content:"";position:absolute;top:-14px;left:50%;width:110px;height:30px;margin-left:-55px;background:rgba(255,61,139,.35);transform:rotate(2deg)}
-.pola .ph{aspect-ratio:1;overflow:hidden;background:#cfe3ff}
-.pola .ph svg,.pola .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.pola .ph{aspect-ratio:4/5;overflow:hidden;background:#cfe3ff}
+.pola .ph svg,.pola .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}
+.pola{cursor:pointer}
 .pola p{font-family:Sacramento,cursive;font-size:46px;color:#1c1417;text-align:center;margin:0;padding:8px 0 12px}
 .photoBtn{display:block;margin:14px auto 0;background:none;border:0;color:var(--ink);text-decoration:underline;font-size:17px;min-height:44px}
 .lvl{display:inline-block;border:2px solid var(--pinkT);color:var(--pinkT);padding:6px 16px;border-radius:99px;font-size:18px;font-weight:700;letter-spacing:.03em}
@@ -52,7 +53,7 @@ header{padding:22px 0 34px;border-bottom:1px solid var(--line)}
 .hearts{display:flex;gap:8px;flex-wrap:wrap}
 .hearts svg{width:34px;height:34px}
 .barlab{font-size:17px;margin-top:8px;color:var(--muted);font-weight:600}
-.quote{font-family:Sacramento,cursive;font-size:48px;color:var(--pinkT);margin:18px 0 0}
+.hero .quote{font-family:Sacramento,cursive;font-size:48px;color:var(--pinkT);margin:18px 0 0}
 .alert{margin-top:14px;background:var(--soft);color:var(--ink);padding:10px 14px;border-radius:12px;font-weight:600;display:none;border-left:4px solid var(--pink)}
 .alert.on{display:block}
 
@@ -93,7 +94,7 @@ main{padding:30px 0 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax
 .heat{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;margin-top:10px}
 .heat div{aspect-ratio:1;border-radius:50%;background:var(--off)}
 .heat .s1{background:#ffd0e1}.heat .s2{background:#ff8ab6}.heat .s3{background:var(--pink)}
-.heat .fut{background:transparent}
+.heat .fut{background:none;border:1px dashed var(--line)}.heat .pre{background:none}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:17px;color:var(--ink);margin-top:12px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
 
@@ -144,12 +145,11 @@ footer{text-align:center;color:var(--pinkT);font-family:Sacramento,cursive;font-
           <div class="ph" id="photo"></div>
           <p id="polaCap">jour 1, c'est ce soir ♡</p>
         </figure>
-        <button class="photoBtn" id="photoBtn">mettre ma photo d'inspiration</button>
-        <input type="file" id="photoIn" accept="image/*" hidden>
+        <button class="photoBtn" id="photoBtn">une autre photo ↻</button>
       </div>
       <div>
         <span class="lvl" id="lvlName">Échauffement</span>
-        <div class="count"><span class="big" id="curBig">0</span><h1 id="heroTitle">jour parfait</h1></div>
+        <div class="count"><span class="big" id="curBig">0</span><h1 id="heroTitle">jour clean</h1></div>
         <p id="heroText">Coche tes 3 objectifs ce soir pour lancer ta série.</p>
         <div class="hearts" id="hearts" aria-label="Progression vers le prochain niveau"></div>
         <div class="barlab" id="barTo">Niveau 1 · 7 jours</div>
@@ -163,7 +163,7 @@ footer{text-align:center;color:var(--pinkT);font-family:Sacramento,cursive;font-
 <main class="wrap">
   <section class="card" id="checkin" aria-labelledby="ciTitle">
     <h2 id="ciTitle">Bilan du soir</h2>
-    <p class="sub" id="ciSub">Réponds honnêtement : seule une journée 3/3 fait avancer la série.</p>
+    <p class="sub" id="ciSub">Réponds honnêtement : seule une journée clean (3 objectifs atteints) fait avancer la série.</p>
     <div class="days" id="days" aria-label="Jour à remplir"></div>
     <div id="questions"></div>
     <button class="save" id="save" disabled>Valider ma journée</button>
@@ -178,19 +178,20 @@ footer{text-align:center;color:var(--pinkT);font-family:Sacramento,cursive;font-
   </section>
 
   <section class="card full" aria-labelledby="hmTitle">
-    <h2 id="hmTitle">16 dernières semaines</h2>
+    <h2 id="hmTitle">Mon calendrier</h2>
+    <p class="sub" id="hmSub"></p>
     <div class="heat" id="heat"></div>
     <div class="legend">
-      <span><i style="background:var(--off)"></i>Non rempli / 0</span>
+      <span><i style="background:var(--off)"></i>Non rempli ou 0</span>
       <span><i style="background:#ffd0e1"></i>1 objectif</span>
       <span><i style="background:#ff8ab6"></i>2 objectifs</span>
-      <span><i style="background:var(--pink)"></i>3/3 parfait</span>
+      <span><i style="background:var(--pink)"></i>Journée clean (3/3)</span>
     </div>
   </section>
 
   <section class="card full" aria-labelledby="bdTitle">
     <h2 id="bdTitle">Niveaux &amp; paliers</h2>
-    <p class="sub">Un niveau toutes les 7 journées parfaites d'affilée. Les paliers récompensent les séries d'un mois, deux mois, et ainsi de suite. Débloqués selon ton record.</p>
+    <p class="sub">Un niveau toutes les 7 journées clean d'affilée, c'est-à-dire avec tes 3 objectifs atteints. Les paliers récompensent les séries d'un mois, deux mois, et ainsi de suite. Débloqués selon ton record.</p>
     <h3 class="sec">Paliers</h3>
     <div class="badges" id="tiers"></div>
     <h3 class="sec">Niveaux</h3>
@@ -198,11 +199,9 @@ footer{text-align:center;color:var(--pinkT);font-family:Sacramento,cursive;font-
   </section>
 
   <section class="card full" aria-labelledby="rmTitle">
-    <h2 id="rmTitle">Rappel de 22h &amp; sauvegarde</h2>
-    <p class="sub" id="rmText">Ajoute un rappel quotidien à 22h dans l'agenda de ton téléphone : c'est le moyen le plus fiable de ne jamais oublier ton bilan.</p>
+    <h2 id="rmTitle">Sauvegarde</h2>
+    <p class="sub">Exporte tes bilans pour en garder une copie, ou réimporte une sauvegarde.</p>
     <div class="tools">
-      <button id="ics">Rappel 22h (agenda)</button>
-      <button id="notif">Notifications</button>
       <button id="exp">Exporter mes données</button>
       <button id="imp">Importer</button>
     </div>
@@ -235,6 +234,8 @@ const TIERS = (()=>{const out=[];let d=0;const names=['Bronze','Argent','Or','Pl
   const cols=['#e3a06b','#cfd6e6','#ffd23f','#9fe7ff','#ff5c7a','#5b8cff','#3ee08f','#bff4ff','#b4b8c9','#e6c3ff','#fff07a','#c8ff2e'];
   for(let m=0;m<12;m++){d+=m%2?31:30;out.push({days:m===11?365:d,months:m+1,name:names[m],col:cols[m]})}return out})();
 const KEY='streak33.v1';
+const START='2026-12-19'; // premier jour de l'app : rien n'existe avant
+const PHOTOS=[...Array(14)].map((_,i)=>`photos/${i+1}.jpg`);
 
 /* ---------- dates (heure locale) ---------- */
 const pad=n=>String(n).padStart(2,'0');
@@ -246,19 +247,20 @@ const todayIso=()=>iso(new Date());
 /* ---------- état ---------- */
 let data={}; // { 'YYYY-MM-DD': {sport,food,sleep,at} }
 try{data=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){data={}}
+for(const k of Object.keys(data)) if(k<START) delete data[k];
 const persistLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}};
 let sel=todayIso(), draft={};
 let db=null, uid=null;
 
-const perfect=e=>!!(e&&e.sport&&e.food&&e.sleep);
+const clean=e=>!!(e&&e.sport&&e.food&&e.sleep);
 const score=e=>e?HABITS.filter(h=>e[h.k]).length:0;
 
 function streaks(){
   // série courante : se termine aujourd'hui, ou hier si aujourd'hui n'est pas encore validé
-  let d=new Date(); if(!perfect(data[iso(d)])) d=addDays(d,-1);
-  let cur=0; while(perfect(data[iso(d)])){cur++;d=addDays(d,-1)}
+  let d=new Date(); if(!clean(data[iso(d)])) d=addDays(d,-1);
+  let cur=0; while(clean(data[iso(d)])){cur++;d=addDays(d,-1)}
   // record
-  const keys=Object.keys(data).filter(k=>perfect(data[k])).sort();
+  const keys=Object.keys(data).filter(k=>clean(data[k])).sort();
   let best=0,run=0,prev=null;
   for(const k of keys){run=(prev&&iso(addDays(parse(prev),1))===k)?run+1:1;best=Math.max(best,run);prev=k}
   return {cur,best:Math.max(best,cur)};
@@ -275,7 +277,7 @@ function renderHero(){
   const tier=[...TIERS].reverse().find(t=>cur>=t.days);
   $('lvlName').textContent=(lvl?`Niveau ${lvl}`:'Échauffement')+(tier?` · Palier ${tier.name}`:'');
   $('curBig').textContent=cur;
-  $('heroTitle').textContent=cur>1?"jours d'affilée":'jour parfait';
+  $('heroTitle').textContent=cur>1?"jours clean d'affilée":'jour clean';
   const nextTier=TIERS.find(t=>t.days>cur);
   $('heroText').textContent= cur===0
     ? 'Coche tes 3 objectifs ce soir pour lancer ta série.'
@@ -283,13 +285,13 @@ function renderHero(){
   const heart=on=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" fill="${on?'#ff3d8b':'none'}" stroke="#ff3d8b" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
   $('hearts').innerHTML=[...Array(LEVEL_DAYS)].map((_,i)=>heart(i<inLvl)).join('');
   $('barTo').textContent=`${inLvl}/${LEVEL_DAYS} vers le niveau ${lvl+1} · ${nextLvl} jours`;
-  $('polaCap').textContent= cur===0 ? "jour 1, c'est ce soir ♡" : `${cur} jour${cur>1?'s':''} ${lvl?'· niveau '+lvl:''} ♡`;
+  $('polaCap').textContent= cur===0 ? "jour 1, c'est ce soir ♡" : `${cur} jour${cur>1?'s':''} clean ${lvl?'· niveau '+lvl:''} ♡`;
   const h=new Date().getHours();
   $('alert').classList.toggle('on', h>=22 && !data[todayIso()]);
 }
 
 /* ---------- polaroid ---------- */
-const PHOTO_KEY='streak33.photo';
+let photoIdx=-1;
 const SCENE=`<svg viewBox="0 0 300 300" role="img" aria-label="Piste d'athlétisme au soleil">
  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb2ff"/><stop offset="1" stop-color="#d8e9ff"/></linearGradient>
  <radialGradient id="sun"><stop offset="0" stop-color="#fffbe0"/><stop offset="1" stop-color="#fffbe0" stop-opacity="0"/></radialGradient></defs>
@@ -301,16 +303,21 @@ const SCENE=`<svg viewBox="0 0 300 300" role="img" aria-label="Piste d'athlétis
  <g transform="translate(150 262) rotate(-8)"><path d="M-34 0c0-12 10-18 22-18 6 6 18 8 30 10 8 1 14 6 14 12H-34Z" fill="#ff3d8b"/><path d="M-34 0h66v6h-66Z" fill="#fff"/><path d="M-6-12 6-8M-2-16l10 4" stroke="#fff" stroke-width="2"/><path d="M-20-8q14 6 36 4" stroke="#b9f227" stroke-width="3" fill="none"/></g>
 </svg>`;
 function renderPhoto(){
-  let src=null; try{src=localStorage.getItem(PHOTO_KEY)}catch(e){}
-  const ph=$('photo'); ph.textContent='';
-  if(src&&src.startsWith('data:image/')){const im=new Image();im.alt="Ma photo d'inspiration";im.src=src;ph.appendChild(im);$('photoBtn').textContent='changer ou retirer la photo'}
-  else{ph.innerHTML=SCENE;$('photoBtn').textContent="mettre ma photo d'inspiration"}
+  // une photo d'inspiration au hasard (jamais deux fois la même d'affilée)
+  let i; do{i=Math.floor(Math.random()*PHOTOS.length)}while(PHOTOS.length>1&&i===photoIdx);
+  photoIdx=i;
+  const ph=$('photo'), im=new Image();
+  im.alt="Photo d'inspiration"; im.decoding='async';
+  im.onload=()=>{ph.textContent='';ph.appendChild(im)};
+  im.onerror=()=>{if(!ph.firstChild)ph.innerHTML=SCENE};
+  im.src=PHOTOS[i];
 }
 
 function renderDays(){
   const out=[];
   for(let i=0;i<=6;i++){
     const d=addDays(new Date(),-i), k=iso(d);
+    if(k<START) break;
     const lab=i===0?"Aujourd'hui":i===1?'Hier':d.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric'});
     out.push(`<button data-d="${k}" aria-pressed="${k===sel}" class="${data[k]?'done':''}">${lab}</button>`);
   }
@@ -331,7 +338,7 @@ function renderQuestions(){
   const d=parse(sel);
   $('ciSub').textContent = e
     ? `Bilan du ${d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})} déjà enregistré : tu peux le corriger.`
-    : 'Réponds honnêtement : seule une journée 3/3 fait avancer la série.';
+    : 'Réponds honnêtement : seule une journée clean (3 objectifs atteints) fait avancer la série.';
 }
 function updateSave(){
   const ok=HABITS.every(h=>typeof draft[h.k]==='boolean');
@@ -342,34 +349,38 @@ function updateSave(){
 function renderStats(){
   const {cur,best}=streaks();
   const keys=Object.keys(data);
-  const perf=keys.filter(k=>perfect(data[k])).length;
+  const perf=keys.filter(k=>clean(data[k])).length;
   const k=[
     {v:cur,l:'série en cours',c:'#d1105f'},
     {v:best,l:'record',c:'#c2412b'},
-    {v:perf,l:'jours parfaits',c:'#2f5fc0'},
+    {v:perf,l:'journées clean',c:'#2f5fc0'},
     {v:levelOf(best),l:'niveau max atteint',c:'#4f7a00'}];
   $('kpis').innerHTML=k.map(x=>`<div class="kpi"><div class="big" style="color:${x.c}">${x.v}</div><span>${x.l}</span></div>`).join('');
   // taux sur 30 derniers jours (jours remplis)
   const last=[...Array(30)].map((_,i)=>data[iso(addDays(new Date(),-i))]).filter(Boolean);
   const n=last.length;
   const rate=f=>n?Math.round(last.filter(f).length/n*100):0;
-  const rows=[...HABITS.map(h=>({t:h.t,v:rate(e=>e[h.k]),c:h.c})),{t:'Journées 3/3',v:rate(perfect),c:'#2b2326'}];
-  $('rates').innerHTML=`<div class="sub" style="margin:0">Taux de réussite, 30 derniers jours (${plural(n,'bilan')})</div>`+
+  const rows=[...HABITS.map(h=>({t:h.t,v:rate(e=>e[h.k]),c:h.c})),{t:'Journées clean (3/3)',v:rate(clean),c:'#2b2326'}];
+  $('rates').innerHTML=`<div class="sub" style="margin:0">Objectifs atteints, 30 derniers jours (${plural(n,'bilan')})</div>`+
     rows.map(r=>`<div class="row"><div class="lab"><span>${r.t}</span><span>${r.v} %</span></div><div class="b"><i style="width:${r.v}%;background:${r.c}"></i></div></div>`).join('');
 }
 
 function renderHeat(){
-  const today=new Date(), weeks=16;
-  // commencer un lundi
-  let start=addDays(today,-(weeks*7-1)); const wd=(start.getDay()+6)%7; start=addDays(start,-wd);
-  const cells=[]; const tk=iso(today);
-  for(let d=start; iso(d)<=tk || (d.getDay()+6)%7!==0; d=addDays(d,1)){
-    const k=iso(d);
+  const tk=todayIso(), s0=parse(START);
+  let start=addDays(s0,-((s0.getDay()+6)%7)); // lundi de la semaine de départ
+  const since=Math.round((parse(tk)-s0)/864e5);
+  const weeks=Math.max(16,Math.ceil((since+8)/7));
+  if(weeks>16) start=addDays(start,(weeks-16)*7);
+  const cells=[];
+  for(let i=0;i<16*7;i++){
+    const k=iso(addDays(start,i));
+    if(k<START){cells.push('<div class="pre"></div>');continue}
     if(k>tk){cells.push('<div class="fut"></div>');continue}
-    const s=score(data[k]);
-    cells.push(`<div class="s${s}" title="${parse(k).toLocaleDateString('fr-FR')} : ${data[k]?s+'/3':'non rempli'}"></div>`);
+    const sc=score(data[k]);
+    cells.push(`<div class="s${sc}" title="${parse(k).toLocaleDateString('fr-FR')} : ${data[k]?sc+'/3':'non rempli'}"></div>`);
   }
   $('heat').innerHTML=cells.join('');
+  $('hmSub').textContent=`Depuis le ${s0.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})} · ${plural(since+1,'jour')}`;
 }
 
 function renderBadges(){
@@ -405,15 +416,15 @@ async function saveDay(){
   data[sel]=entry; persistLocal();
   const after=streaks();
   renderAll();
-  $('savedMsg').textContent=perfect(entry)?'Journée parfaite enregistrée. Bravo !':`Enregistré : ${score(entry)}/3. Demain on remet ça.`;
+  $('savedMsg').textContent=clean(entry)?'Journée clean : tes 3 objectifs sont atteints. Bravo !':`Enregistré : ${score(entry)}/3 objectifs atteints. Demain on remet ça.`;
   pushRemote(sel,entry);
   // nouveau palier ou niveau ?
   if(after.cur>before.cur){
     const t=TIERS.find(t=>after.cur>=t.days&&before.cur<t.days);
     const lv=levelOf(after.cur);
-    if(t) celebrate(t.days,`Palier ${t.name} !`,`${t.days} jours parfaits d'affilée. ${t.months===12?'Une année entière':t.months+' mois'} de discipline.`);
-    else if(lv>levelOf(before.cur)) celebrate(after.cur,`Niveau ${lv} !`,`${after.cur} jours d'affilée avec tes 3 objectifs. Prochain cap : ${(lv+1)*LEVEL_DAYS} jours.`);
-    else if(perfect(entry)) confetti();
+    if(t) celebrate(t.days,`Palier ${t.name} !`,`${t.days} journées clean d'affilée. ${t.months===12?'Une année entière':t.months+' mois'} de discipline.`);
+    else if(lv>levelOf(before.cur)) celebrate(after.cur,`Niveau ${lv} !`,`${after.cur} journées clean d'affilée. Prochain cap : ${(lv+1)*LEVEL_DAYS} jours.`);
+    else if(clean(entry)) confetti();
   }
 }
 
@@ -433,27 +444,11 @@ async function initRemote(){
     if(snap.metadata?.fromCache && !snap.docs.length) return;
     const remote={}; for(const s of snap.docs) remote[s.id]=s.data();
     let changed=false;
-    for(const [k,e] of Object.entries(remote)){ if(!data[k]||(e.at||0)>(data[k].at||0)){data[k]={...e};changed=true} }
+    for(const [k,e] of Object.entries(remote)){ if(k<START) continue; if(!data[k]||(e.at||0)>(data[k].at||0)){data[k]={...e};changed=true} }
     for(const [k,e] of Object.entries(data)){ if(!remote[k]||(e.at||0)>(remote[k].at||0)) await pushRemote(k,e) }
     if(changed){persistLocal();renderAll()}
     $('syncNote').textContent='Tes données sont synchronisées entre tes appareils via ton compte Claude.';
   }catch(err){}
-}
-
-/* ---------- rappel, notifications, export ---------- */
-function icsFile(){
-  const now=new Date(), t=`${now.getFullYear()}${pad(now.getMonth()+1)}${pad(now.getDate())}`;
-  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Streak33//FR','BEGIN:VEVENT',`UID:streak33-${t}@local`,
-    `DTSTAMP:${t}T120000Z`,`DTSTART:${t}T220000`,`DTEND:${t}T221000`,'RRULE:FREQ=DAILY','SUMMARY:Bilan Streak 3/3',
-    'DESCRIPTION:Sport 30 min ? Nutrition ? Sommeil 7 h ? Remplis ton bilan.','BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY',
-    'DESCRIPTION:Bilan Streak 3/3','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
-}
-let notifTimer=null;
-function scheduleNotif(){
-  clearTimeout(notifTimer);
-  if(!('Notification' in window)||Notification.permission!=='granted') return;
-  const now=new Date(), at=new Date(now); at.setHours(22,0,0,0); if(at<=now) at.setDate(at.getDate()+1);
-  notifTimer=setTimeout(()=>{ if(!data[todayIso()]) try{new Notification('Streak 3/3',{body:"C'est l'heure de ton bilan du soir !",icon:'icon-192.png'})}catch(e){} renderHero(); scheduleNotif()}, at-now);
 }
 
 /* ---------- événements ---------- */
@@ -466,16 +461,6 @@ $('mClose').addEventListener('click',()=>$('modal').classList.remove('on'));
 $('modal').addEventListener('click',e=>{if(e.target.id==='modal')$('modal').classList.remove('on')});
 
 const sandboxed=!!window.claude || window.top!==window.self;
-$('ics').addEventListener('click',()=>{
-  if(sandboxed){showIO(icsFile(),'Copie ce texte dans un fichier « rappel.ics » ou crée simplement un rappel quotidien à 22h dans ton téléphone.');return}
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([icsFile()],{type:'text/calendar'}));a.download='rappel-streak-22h.ics';a.click();
-});
-$('notif').addEventListener('click',async()=>{
-  if(!('Notification' in window)){$('syncNote').textContent="Ce navigateur ne gère pas les notifications : utilise le rappel d'agenda.";return}
-  try{const p=await Notification.requestPermission();
-    $('syncNote').textContent=p==='granted'?"Notifications activées : tu en recevras une à 22h tant que l'app est ouverte. Pour un rappel garanti, ajoute aussi le rappel d'agenda.":"Notifications refusées : utilise le rappel d'agenda.";
-    scheduleNotif()}catch(e){$('syncNote').textContent="Notifications indisponibles ici : utilise le rappel d'agenda."}
-});
 let ioMode='';
 function showIO(text,note){$('io').style.display='block';$('io').value=text;$('ioBtns').style.display='flex';$('ioGo').textContent='Copier';ioMode='copy';if(note)$('syncNote').textContent=note}
 $('exp').addEventListener('click',()=>showIO(JSON.stringify(data,null,1),'Copie ce texte pour garder une sauvegarde de tes bilans.'));
@@ -483,34 +468,19 @@ $('imp').addEventListener('click',()=>{$('io').style.display='block';$('io').val
 $('ioGo').addEventListener('click',async()=>{
   if(ioMode==='copy'){try{await navigator.clipboard.writeText($('io').value);$('ioGo').textContent='Copié !'}catch(e){$('io').select()}return}
   try{const inc=JSON.parse($('io').value);let n=0;
-    for(const [k,e] of Object.entries(inc)){ if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&e&&typeof e==='object'){data[k]={sport:!!e.sport,food:!!e.food,sleep:!!e.sleep,at:Number(e.at)||Date.now()};pushRemote(k,data[k]);n++} }
+    for(const [k,e] of Object.entries(inc)){ if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&k>=START&&e&&typeof e==='object'){data[k]={sport:!!e.sport,food:!!e.food,sleep:!!e.sleep,at:Number(e.at)||Date.now()};pushRemote(k,data[k]);n++} }
     persistLocal();renderAll();$('syncNote').textContent=`${plural(n,'journée')} importée${n>1?'s':''}.`;$('io').style.display='none';$('ioBtns').style.display='none'}
   catch(e){$('syncNote').textContent="Ce texte n'est pas une sauvegarde valide."}
 });
 
-$('photoBtn').addEventListener('click',()=>{
-  let has=false;try{has=!!localStorage.getItem(PHOTO_KEY)}catch(e){}
-  if(has&&$('photoBtn').dataset.confirm!=='1'){$('photoBtn').dataset.confirm='1';$('photoBtn').textContent='choisir une autre · ou toucher encore pour retirer';
-    setTimeout(()=>{$('photoBtn').dataset.confirm='';renderPhoto()},4000);$('photoIn').click();return}
-  if(has){try{localStorage.removeItem(PHOTO_KEY)}catch(e){}$('photoBtn').dataset.confirm='';renderPhoto();return}
-  $('photoIn').click();
-});
-$('photoIn').addEventListener('change',()=>{
-  const f=$('photoIn').files[0]; if(!f) return;
-  const im=new Image(); im.onload=()=>{
-    const S=640, c=document.createElement('canvas'); c.width=c.height=S; const x=c.getContext('2d');
-    const m=Math.min(im.width,im.height); x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,S,S);
-    try{localStorage.setItem(PHOTO_KEY,c.toDataURL('image/jpeg',.82))}catch(e){$('syncNote').textContent="Photo trop lourde pour être gardée sur cet appareil."}
-    URL.revokeObjectURL(im.src); $('photoBtn').dataset.confirm=''; renderPhoto(); $('photoIn').value='';
-  }; im.src=URL.createObjectURL(f);
-});
+$('photoBtn').addEventListener('click',renderPhoto);
+document.querySelector('.pola').addEventListener('click',renderPhoto);
 
 /* ---------- démarrage ---------- */
 renderPhoto();
 $('today').textContent=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
 renderAll();
-scheduleNotif();
-setInterval(()=>{ if(iso(new Date())!==$('days').lastElementChild?.dataset.d){sel=todayIso();renderAll()} else renderHero() },60000);
+setInterval(()=>{ if(iso(new Date())!==$('days').firstElementChild?.dataset.d){sel=todayIso();renderAll()} else renderHero() },60000);
 if(!sandboxed && 'serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 initRemote();
 }
