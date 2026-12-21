@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mon app</title>
-<meta name="claude:search" content="Suivi d'habitudes quotidien gamifié : chaque soir on coche deux objectifs (sport, nutrition) et l'application calcule la série de journées clean (2 objectifs atteints), suit la pesée du samedi avec tendance, paliers tous les 2 kg perdus, goals tous les 5 kg et projection vers 68 kg. Ambiance moodboard fitspo façon Tumblr : fond clair, titres manuscrits, polaroid, cœurs de progression, accents rose fluo et vert citron. Habit tracker, streak, check-in du soir.">
+<meta name="claude:search" content="Suivi d'habitudes quotidien gamifié : chaque soir on coche quatre objectifs (sport, calories, glucides, protéines) et l'application calcule la série de journées clean (4 objectifs atteints), suit la pesée du samedi avec tendance, paliers tous les 2 kg perdus, goals tous les 5 kg et projection vers 68 kg. Ambiance moodboard fitspo façon Tumblr : fond clair, titres manuscrits, polaroid, cœurs de progression, accents rose fluo et vert citron. Habit tracker, streak, check-in du soir.">
 <meta name="theme-color" content="#fbf7f4">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -114,7 +114,7 @@ main{padding:30px 0 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax
 /* heatmap */
 .heat{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;margin-top:10px}
 .heat div{aspect-ratio:1;border-radius:50%;background:var(--off)}
-.heat .s1{background:#ffb3cf}.heat .s2{background:var(--pink)}
+.heat .s1{background:#ffe0ec}.heat .s2{background:#ffb3cf}.heat .s3{background:#ff7aa9}.heat .s4{background:var(--pink)}
 .heat .fut{background:none;border:1px dashed var(--line)}.heat .pre{background:none}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:17px;color:var(--ink);margin-top:12px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
@@ -186,7 +186,7 @@ footer{text-align:center;color:var(--pinkT);font-family:Sacramento,cursive;font-
 <main class="wrap">
   <section class="card" id="checkin" aria-labelledby="ciTitle">
     <h2 id="ciTitle">Bilan du soir</h2>
-    <p class="sub" id="ciSub">Réponds honnêtement : seule une journée clean (2 objectifs atteints) fait avancer ta série.</p>
+    <p class="sub" id="ciSub">Réponds honnêtement : seule une journée clean (4 objectifs atteints) fait avancer ta série.</p>
     <div class="days" id="days" aria-label="Jour à remplir"></div>
     <div id="questions"></div>
     <button class="save" id="save" disabled>Valider ma journée</button>
@@ -221,8 +221,10 @@ footer{text-align:center;color:var(--pinkT);font-family:Sacramento,cursive;font-
     <div class="heat" id="heat"></div>
     <div class="legend">
       <span><i style="background:var(--off)"></i>Non rempli ou 0</span>
-      <span><i style="background:#ffb3cf"></i>1 objectif</span>
-      <span><i style="background:var(--pink)"></i>Journée clean (2/2)</span>
+      <span><i style="background:#ffe0ec"></i>1 objectif</span>
+      <span><i style="background:#ffb3cf"></i>2 objectifs</span>
+      <span><i style="background:#ff7aa9"></i>3 objectifs</span>
+      <span><i style="background:var(--pink)"></i>Journée clean (4/4)</span>
     </div>
   </section>
 
@@ -260,8 +262,12 @@ footer{text-align:center;color:var(--pinkT);font-family:Sacramento,cursive;font-
 const HABITS = [
   {k:'sport', t:'Activité physique', d:'Au moins 30 minutes dans la journée', c:'#b9f227',
    svg:'<path d="M13 4a2 2 0 1 0 0-.1M7 21l3-6 3 2v5M10 15l1-6 4 3 3-1M11 9 7 10l-2 4" fill="none" stroke="#0b1033" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'},
-  {k:'food', t:'Nutrition', d:'Moins de 1400 kcal, moins de 60 g de glucides, au moins 90 g de protéines', c:'#ff3d8b',
-   svg:'<path d="M12 21c-4 0-7-3-7-7 0-4 3-7 7-6 4-1 7 2 7 6 0 4-3 7-7 7ZM12 8c0-2 1-4 3-5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>'}
+  {k:'kcal', t:'Calories', d:'Moins de 1400 kcal dans la journée', c:'#ff3d8b',
+   svg:'<path d="M12 3c1 4 5 6 5 11a5 5 0 0 1-10 0c0-3 2-4 2-7 1 1 2 2 2 4 1-2 1-5 1-8Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/>'},
+  {k:'carbs', t:'Glucides', d:'Moins de 60 g de glucides', c:'#f29b38',
+   svg:'<path d="M12 21V8M12 12c-3 0-4-2-4-4 3 0 4 2 4 4Zm0 0c3 0 4-2 4-4-3 0-4 2-4 4Zm0 4c-3 0-4-2-4-4 3 0 4 2 4 4Zm0 0c3 0 4-2 4-4-3 0-4 2-4 4ZM12 8c-1-1-1-3 0-5 1 2 1 4 0 5Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>'},
+  {k:'prot', t:'Protéines', d:'Au moins 90 g de protéines', c:'#4a7bd6',
+   svg:'<path d="M12 3c-4 0-6 6-6 10a6 6 0 0 0 12 0c0-4-2-10-6-10Z" fill="none" stroke="#fff" stroke-width="2.2"/>'}
 ];
 const STEP_PALIER=2, STEP_GOAL=5; // kg perdus depuis la première pesée
 const KEY='streak33.v1';
@@ -276,9 +282,17 @@ const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const todayIso=()=>iso(new Date());
 
 /* ---------- état ---------- */
-let data={}; // { 'YYYY-MM-DD': {sport,food,at} }
+let data={}; // { 'YYYY-MM-DD': {sport,kcal,carbs,prot,at} }
+// convertit les anciens bilans : 'food' (nutrition groupée) → kcal/carbs/prot ; 'sleep' supprimé
+const KEYS=['sport','kcal','carbs','prot'];
+const legacy=e=>!!e&&('food' in e||'sleep' in e);
+function norm(e){
+  const o={at:Number(e&&e.at)||Date.now()};
+  for(const k of KEYS) o[k]= k in (e||{}) ? !!e[k] : (k!=='sport'&&e&&'food' in e ? !!e.food : false);
+  return o;
+}
 try{data=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){data={}}
-for(const k of Object.keys(data)){ if(k<START) delete data[k]; else delete data[k].sleep } // sommeil retiré
+for(const k of Object.keys(data)){ if(k<START) delete data[k]; else data[k]=norm(data[k]) }
 const persistLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}};
 let sel=todayIso(), draft={};
 let db=null, uid=null;
@@ -299,7 +313,7 @@ function parseKg(t){
   return v>=30&&v<=250?v:NaN;
 }
 
-const clean=e=>!!(e&&e.sport&&e.food);
+const clean=e=>!!e&&HABITS.every(h=>e[h.k]);
 const score=e=>e?HABITS.filter(h=>e[h.k]).length:0;
 
 function streaks(){
@@ -400,7 +414,7 @@ function renderDays(){
 
 function renderQuestions(){
   const e=data[sel];
-  draft=e?{sport:e.sport,food:e.food}:{};
+  draft=e?Object.fromEntries(HABITS.map(h=>[h.k,e[h.k]])):{};
   $('questions').innerHTML=HABITS.map(h=>`
    <div class="q"><div class="ico" style="background:${h.c}"><svg viewBox="0 0 24 24" aria-hidden="true">${h.svg}</svg></div>
     <div><h3>${h.t}</h3><small>${h.d}</small></div>
@@ -412,7 +426,7 @@ function renderQuestions(){
   const d=parse(sel);
   $('ciSub').textContent = e
     ? `Bilan du ${d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})} déjà enregistré : tu peux le corriger.`
-    : 'Réponds honnêtement : seule une journée clean (2 objectifs atteints) fait avancer ta série.';
+    : 'Réponds honnêtement : seule une journée clean (4 objectifs atteints) fait avancer ta série.';
 }
 function updateSave(){
   const ok=HABITS.every(h=>typeof draft[h.k]==='boolean');
@@ -434,7 +448,7 @@ function renderStats(){
   const last=[...Array(30)].map((_,i)=>data[iso(addDays(new Date(),-i))]).filter(Boolean);
   const n=last.length;
   const rate=f=>n?Math.round(last.filter(f).length/n*100):0;
-  const rows=[...HABITS.map(h=>({t:h.t,v:rate(e=>e[h.k]),c:h.c})),{t:'Journées clean (2/2)',v:rate(clean),c:'#2b2326'}];
+  const rows=[...HABITS.map(h=>({t:h.t,v:rate(e=>e[h.k]),c:h.c})),{t:'Journées clean (4/4)',v:rate(clean),c:'#2b2326'}];
   $('rates').innerHTML=`<div class="sub" style="margin:0">Objectifs atteints, 30 derniers jours (${plural(n,'bilan')})</div>`+
     rows.map(r=>`<div class="row"><div class="lab"><span>${r.t}</span><span>${r.v} %</span></div><div class="b"><i style="width:${r.v}%;background:${r.c}"></i></div></div>`).join('');
 }
@@ -451,7 +465,7 @@ function renderHeat(){
     if(k<START){cells.push('<div class="pre"></div>');continue}
     if(k>tk){cells.push('<div class="fut"></div>');continue}
     const sc=score(data[k]);
-    cells.push(`<div class="s${sc}" title="${parse(k).toLocaleDateString('fr-FR')} : ${data[k]?sc+'/2':'non rempli'}"></div>`);
+    cells.push(`<div class="s${sc}" title="${parse(k).toLocaleDateString('fr-FR')} : ${data[k]?sc+'/4':'non rempli'}"></div>`);
   }
   $('heat').innerHTML=cells.join('');
   $('hmSub').textContent=`Depuis le ${s0.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})} · ${plural(since+1,'jour')}`;
@@ -592,11 +606,11 @@ function confetti(){
 /* ---------- sauvegarde ---------- */
 async function saveDay(){
   const before=streaks();
-  const entry={sport:draft.sport,food:draft.food,at:Date.now()};
+  const entry={...Object.fromEntries(HABITS.map(h=>[h.k,draft[h.k]])),at:Date.now()};
   data[sel]=entry; persistLocal();
   const after=streaks();
   renderAll();
-  $('savedMsg').textContent=clean(entry)?'Journée clean : tes 2 objectifs sont atteints. Bravo !':`Enregistré : ${score(entry)}/2 objectifs atteints. Demain on remet ça.`;
+  $('savedMsg').textContent=clean(entry)?'Journée clean : tes 4 objectifs sont atteints. Bravo !':`Enregistré : ${score(entry)}/4 objectifs atteints. Demain on remet ça.`;
   pushRemote(sel,entry);
   if(clean(entry)&&after.cur>before.cur) confetti();
 }
@@ -610,13 +624,13 @@ async function pushW(k,e){
   if(!db||!uid) return;
   try{await db.doc(`data/users/${uid}/lists/weights/${k}`).set(e)}catch(err){}
 }
-async function mergeRemote(path,local,push){
+async function mergeRemote(path,local,push,fix){
   const snap=await db.collection(path).get();
   if(snap.metadata?.fromCache && !snap.docs.length) return false;
   const remote={}; for(const s of snap.docs) remote[s.id]=s.data();
   let changed=false;
-  for(const [k,e] of Object.entries(remote)){ if(k<START) continue; if(!local[k]||(e.at||0)>(local[k].at||0)){local[k]={...e};delete local[k].sleep;changed=true} }
-  for(const [k,e] of Object.entries(local)){ if(!remote[k]||(e.at||0)>(remote[k].at||0)||'sleep' in remote[k]) await push(k,e) }
+  for(const [k,e] of Object.entries(remote)){ if(k<START) continue; if(!local[k]||(e.at||0)>(local[k].at||0)){local[k]=fix?fix(e):{...e};changed=true} }
+  for(const [k,e] of Object.entries(local)){ if(!remote[k]||(e.at||0)>(remote[k].at||0)||legacy(remote[k])) await push(k,e) }
   return changed;
 }
 async function initRemote(){
@@ -626,7 +640,7 @@ async function initRemote(){
     if(!d||!u) return;
     const id=await u.id(); if(!id) return;
     db=d; uid=id;
-    const c1=await mergeRemote(`data/users/${uid}/lists/days`,data,pushRemote);
+    const c1=await mergeRemote(`data/users/${uid}/lists/days`,data,pushRemote,norm);
     const c2=await mergeRemote(`data/users/${uid}/lists/weights`,weights,pushW);
     if(c1) persistLocal(); if(c2) persistW();
     if(c1||c2) renderAll();
@@ -657,7 +671,7 @@ $('ioGo').addEventListener('click',async()=>{
     const inc=raw.days&&typeof raw.days==='object'?raw.days:raw;
     for(const [k,e] of Object.entries(raw.weights||{})){ const v=Number(e&&e.kg); if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&k>=START&&v>=30&&v<=250){weights[k]={kg:Math.round(v*100)/100,at:Number(e.at)||Date.now()};pushW(k,weights[k])} }
     persistW();
-    for(const [k,e] of Object.entries(inc)){ if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&k>=START&&e&&typeof e==='object'){data[k]={sport:!!e.sport,food:!!e.food,at:Number(e.at)||Date.now()};pushRemote(k,data[k]);n++} }
+    for(const [k,e] of Object.entries(inc)){ if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&k>=START&&e&&typeof e==='object'){data[k]=norm(e);pushRemote(k,data[k]);n++} }
     persistLocal();renderAll();$('syncNote').textContent=`${plural(n,'journée')} importée${n>1?'s':''}.`;$('io').style.display='none';$('ioBtns').style.display='none'}
   catch(e){$('syncNote').textContent="Ce texte n'est pas une sauvegarde valide."}
 });

@@ -1,12 +1,14 @@
 # Mon app
 
-Application web (installable sur mobile) de suivi de 3 habitudes quotidiennes, avec gamification.
+Application web (installable sur mobile) de suivi d'habitudes quotidiennes et du poids, avec gamification.
 
-## Les 2 objectifs du soir (bilan à 22h)
+## Les 4 objectifs du soir (bilan à 22h)
 1. **Activité physique** : au moins 30 minutes dans la journée
-2. **Nutrition** : moins de 1400 kcal, moins de 60 g de glucides, au moins 90 g de protéines
+2. **Calories** : moins de 1400 kcal
+3. **Glucides** : moins de 60 g
+4. **Protéines** : au moins 90 g
 
-Une journée compte pour la série seulement si les 2 objectifs sont atteints (journée « clean »). L'app démarre le 19 décembre 2026 : aucun historique avant.
+Une journée compte pour la série seulement si les 4 objectifs sont atteints (journée « clean »). L'app démarre le 19 décembre 2026 : aucun historique avant.
 
 ## Gamification (basée sur le poids)
 - Point de départ : la **première pesée**.
@@ -14,7 +16,7 @@ Une journée compte pour la série seulement si les 2 objectifs sont atteints (j
 - **Goals** : un goal tous les **5 kg perdus** (−5, −10 kg…).
 - **Objectif final** : 68,00 kg.
 - Un palier ou goal atteint reste acquis (calculé sur le poids le plus bas enregistré). Célébration à chaque nouveau palier, goal, et à l'objectif final.
-- La **série** de journées clean (2 objectifs atteints d'affilée) reste suivie dans les stats et sur le polaroid.
+- La **série** de journées clean (4 objectifs atteints d'affilée) reste suivie dans les stats et sur le polaroid.
 
 ## Poids
 - Pesée **le samedi**, dans la carte « Mon poids », **indépendante du bilan du soir** : bouton « Enregistrer » dédié, statistiques mises à jour immédiatement. 2 décimales (ex. 72,40). En semaine, le champ permet de rattraper ou corriger la pesée du dernier samedi.
