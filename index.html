@@ -93,7 +93,7 @@ main{padding:30px 0 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax
 .kgf input:focus{border-color:var(--pinkT);outline:none}
 .kgf span{font-size:20px;font-weight:600}
 .kgerr{color:var(--pinkT);font-weight:600;font-size:16px;min-height:0;margin:0}
-.kpis.w4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.kpis.w4{grid-template-columns:repeat(5,minmax(0,1fr))}
 #wChart{width:100%;height:250px;display:block;margin-top:18px}
 .wempty{margin-top:16px;padding:18px;border:2px dashed var(--line);border-radius:6px;text-align:center;color:var(--muted);font-size:18px}
 .proj{margin-top:10px}
@@ -153,6 +153,7 @@ footer{text-align:center;color:var(--pinkT);font-family:Sacramento,cursive;font-
   .q .yn{grid-column:2}
   .yn button{flex:1}
   .kpis.w4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpis.w4 .kpi:last-child{grid-column:1/-1}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -527,6 +528,13 @@ function saveWeight(ev){
   else if(before&&after.palier>before.palier) celebrate('−'+after.palier*STEP_PALIER,`Palier ${after.palier} !`,`${after.palier*STEP_PALIER} kg perdus. Prochain palier à ${after.nextP?fmt(after.nextP.kg):fmt(GOAL)} kg.`);
   renderBadges(); renderStats();
 }
+// moyenne de kg perdus par semaine : (première pesée − dernière) / semaines écoulées
+function avgLoss(m){
+  const F=m.first, L=m.last, wk=F&&L?(L.d-F.d)/(7*864e5):0;
+  if(!F||wk<=0) return {v:'–',l:'kg perdus / semaine en moyenne',c:'#8a5cc7'};
+  const a=(F.kg-L.kg)/wk;
+  return {v:fmt(Math.abs(a)),l:`kg ${a>=0?'perdus':'pris'} / semaine en moyenne depuis le ${shortDate(F.d)}`,c:'#8a5cc7'};
+}
 function renderWeight(){
   renderWeightForm();
   const m=weightModel(), P=progress();
@@ -538,7 +546,8 @@ function renderWeight(){
     {v:L?fmt(L.kg):'–',l:L?`actuel (${shortDate(L.d)})`:'poids actuel',c:'#d1105f'},
     {v:L&&m.first!==L?signed(L.kg-m.first.kg):'–',l:'depuis le début',c:'#2f5fc0'},
     {v:L?(L.kg>GOAL?fmt(L.kg-GOAL):'0,00'):'–',l:L&&L.kg<=GOAL?'objectif atteint ♡':`kg avant ${fmt(GOAL)}`,c:'#4f7a00'},
-    {v:m.slope!=null?signed(m.slope*7):'–',l:'tendance kg / semaine',c:'#c2412b'}];
+    {v:m.slope!=null?signed(m.slope*7):'–',l:'tendance kg / semaine',c:'#c2412b'},
+    avgLoss(m)];
   $('wKpis').innerHTML=k.map(x=>`<div class="kpi"><div class="big" style="color:${x.c};font-size:40px">${x.v}</div><span>${x.l}</span></div>`).join('');
   $('wHero').textContent=L?`Poids ${fmt(L.kg)} kg · ${L.kg>GOAL?`encore ${fmt(L.kg-GOAL)} kg avant ${fmt(GOAL)} kg`:'objectif 68 kg atteint ♡'}`:'';
   if(!weights[weighDay()]){const a=document.createElement('a');a.href='#poids';a.style.color='var(--pinkT)';

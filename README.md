@@ -21,6 +21,7 @@ Une journée compte pour la série seulement si les 4 objectifs sont atteints (j
 ## Poids
 - Pesée **le samedi**, dans la carte « Mon poids », **indépendante du bilan du soir** : bouton « Enregistrer » dédié, statistiques mises à jour immédiatement. 2 décimales (ex. 72,40). En semaine, le champ permet de rattraper ou corriger la pesée du dernier samedi.
 - Objectif : **68,00 kg**.
+- **Moyenne** : kg perdus par semaine depuis la première pesée ((première pesée − dernière) ÷ semaines écoulées).
 - **Tendance** : régression linéaire sur les 8 dernières pesées, affichée en kg par semaine.
 - **Estimations** : date estimée du prochain palier, du prochain goal et des 68 kg, d'après la tendance (si elle est à la baisse).
 - Graphique : courbe des pesées, ligne d'objectif, projection en pointillés.
