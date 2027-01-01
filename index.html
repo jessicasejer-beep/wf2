@@ -125,6 +125,11 @@ main{padding:36px 0 44px;display:grid;grid-template-columns:minmax(0,1fr) minmax
 .pcard .pb i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ff3d8b,#d1105f)}
 .pcard .meta{display:flex;justify-content:space-between;gap:8px;font-size:15px;font-weight:600;color:#4f4347}
 .pcard.na .when{font-size:22px}
+.pcard.lock{background:var(--card);border:2px dashed var(--line);color:var(--muted)}
+.pcard.lock .emo{filter:grayscale(1);opacity:.45}
+.pcard.lock .meta{color:var(--muted)}
+.pcard.cur{box-shadow:0 0 0 3px #d1105f}
+.pcard .cd.ok{background:#4f7a00}.pcard .cd.go{background:#d1105f}.pcard.lock .cd{background:var(--off);color:var(--muted)}
 .prow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:18px;flex-wrap:wrap}
 .prow b{font-size:22px;white-space:nowrap}
 .prow small{display:block;color:var(--muted);font-size:16px}
@@ -142,7 +147,7 @@ main{padding:36px 0 44px;display:grid;grid-template-columns:minmax(0,1fr) minmax
 /* heatmap */
 .heat{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;margin-top:10px}
 .heat div{aspect-ratio:1;border-radius:50%;background:var(--off)}
-.heat .s1{background:#ffe0ec}.heat .s2{background:#ffb3cf}.heat .s3{background:#ff7aa9}.heat .s4{background:var(--pink)}
+.heat .s1{background:#ffd6a5}.heat .s2{background:#ff9f5a}.heat .s3{background:#ff4f86}.heat .s4{background:#b3005c;box-shadow:0 0 0 2px #b9f227 inset}
 .heat .fut{background:none;border:1px dashed var(--line)}.heat .pre{background:none}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:17px;color:var(--ink);margin-top:12px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
@@ -257,20 +262,21 @@ footer{text-align:center;color:var(--pinkT);font-family:Sacramento,cursive;font-
     <div class="heat" id="heat"></div>
     <div class="legend">
       <span><i style="background:var(--off)"></i>Non rempli ou 0</span>
-      <span><i style="background:#ffe0ec"></i>1 objectif</span>
-      <span><i style="background:#ffb3cf"></i>2 objectifs</span>
-      <span><i style="background:#ff7aa9"></i>3 objectifs</span>
-      <span><i style="background:var(--pink)"></i>Journée clean (4/4)</span>
+      <span><i style="background:#ffd6a5"></i>1 objectif</span>
+      <span><i style="background:#ff9f5a"></i>2 objectifs</span>
+      <span><i style="background:#ff4f86"></i>3 objectifs</span>
+      <span><i style="background:#b3005c;box-shadow:0 0 0 2px #b9f227 inset"></i>Journée clean (4/4)</span>
     </div>
   </section>
 
   <section class="card full" aria-labelledby="bdTitle">
     <h2 id="bdTitle">Paliers &amp; goals</h2>
+    <div id="bdMsg"></div>
     <p class="sub" id="bdSub">Un palier tous les 2 kg perdus, un goal tous les 5 kg, jusqu'à l'objectif de 68,00 kg. Une fois atteint, il reste acquis.</p>
     <h3 class="sec">Goals</h3>
-    <div class="badges" id="goals"></div>
+    <div class="pcards" id="goals"></div>
     <h3 class="sec">Paliers</h3>
-    <div class="badges" id="paliers"></div>
+    <div class="pcards" id="paliers"></div>
   </section>
 
   <section class="card full" aria-labelledby="rmTitle">
@@ -508,17 +514,35 @@ function renderHeat(){
 }
 
 function renderBadges(){
-  const P=progress();
+  const P=progress(), EMO={palier:'💪',goal:'🏆',final:'👑'};
+  const msg=(emo,t)=>`<div class="pmsg"><span class="emo" aria-hidden="true">${emo}</span><span>${t}</span></div>`;
   if(!P){
-    $('bdSub').textContent="Un palier tous les 2 kg perdus, un goal tous les 5 kg, jusqu'à l'objectif de 68,00 kg. Ils se calculent à partir de ta première pesée.";
-    $('goals').innerHTML=[1,2].map(n=>`<div class="badge"><div class="big">−${n*STEP_GOAL}</div><small>Goal ${n} · kg</small></div>`).join('');
-    $('paliers').innerHTML=[1,2,3,4].map(n=>`<div class="badge"><div class="big">−${n*STEP_PALIER}</div><small>Palier ${n} · kg</small></div>`).join('');
+    $('bdMsg').innerHTML=msg('🎯','Ta première pesée fixera ton départ et débloquera tes paliers.');
+    $('bdSub').textContent="Un palier tous les 2 kg perdus, un goal tous les 5 kg, jusqu'à l'objectif de 68,00 kg.";
+    const lk=(k,n,st)=>`<div class="pcard lock"><div class="ptop"><span class="emo" aria-hidden="true">${EMO[k]}</span><span>${k==='goal'?'Goal':'Palier'} ${n}</span></div><div class="when">−${n*st} kg</div><span class="cd">🔒 à venir</span></div>`;
+    $('goals').innerHTML=[1,2].map(n=>lk('goal',n,STEP_GOAL)).join('');
+    $('paliers').innerHTML=[1,2,3].map(n=>lk('palier',n,STEP_PALIER)).join('');
     return;
   }
+  // date où chaque étape a été atteinte : première pesée à ce poids ou en dessous
+  const pts=Object.keys(weights).sort().map(k=>({d:parse(k),kg:weights[k].kg}));
+  const reached=t=>pts.find(p=>p.kg<=t.kg+1e-9);
+  const nb=(n,w)=>`${n} ${w}${n>1?'s':''}`;
+  $('bdMsg').innerHTML= P.done?msg('👑',`Objectif ${fmt(GOAL)} kg atteint : tous les paliers et goals sont à toi !`)
+    : (P.palier||P.goal)?msg('🏅',`${nb(P.palier,'palier')} et ${nb(P.goal,'goal')} décroché${P.palier+P.goal>1?'s':''}. Prochain : ${tName(P.nextP)} à ${fmt(P.nextP.kg)} kg, plus que ${fmt(Math.max(0,P.cur-P.nextP.kg))} kg !`)
+    : msg('🚀',`C'est parti ! Premier palier à ${fmt(P.nextP.kg)} kg, plus que ${fmt(Math.max(0,P.cur-P.nextP.kg))} kg.`);
   $('bdSub').textContent=`Un palier tous les 2 kg perdus, un goal tous les 5 kg, depuis ta première pesée (${fmt(P.start)} kg) jusqu'à ${fmt(GOAL)} kg, soit ${fmt(P.total)} kg à perdre. Une fois atteint, il reste acquis.`;
-  const card=(t,label,col)=>{const g=P.got(t);return `<div class="badge ${g?'got':''}" style="${g?`background:${col}`:''}"><div class="big">${t.kind==='final'?'68':'−'+t.lose}</div><small>${label}</small><small>${fmt(t.kg)} kg</small></div>`};
-  $('goals').innerHTML=P.goals.map(t=>card(t,`Goal ${t.n}`,'#ffd23f')).join('')+card(P.final,'Objectif final','#ff8ab6');
-  $('paliers').innerHTML=P.paliers.map(t=>card(t,`Palier ${t.n}`,'#e6fbb0')).join('');
+  const card=t=>{
+    const g=P.got(t), isNext=t===P.nextP||t===P.nextG, title=t.kind==='final'?'Objectif final':`${t.kind==='goal'?'Goal':'Palier'} ${t.n}`;
+    const big=t.kind==='final'?`${fmt(GOAL)} kg`:`−${t.lose} kg`;
+    const pct=Math.max(0,Math.min(100,Math.round((P.start-P.cur)/Math.max(0.01,P.start-t.kg)*100)));
+    if(g){const r=reached(t);return `<div class="pcard ${t.kind}"><div class="ptop"><span class="emo" aria-hidden="true">${EMO[t.kind]}</span><span>${title} · ${fmt(t.kg)} kg</span></div><div class="when">${big}</div><span class="cd ok">✅ atteint${r?' le '+shortDate(r.d):''}</span></div>`}
+    if(isNext) return `<div class="pcard ${t.kind} cur"><div class="ptop"><span class="emo" aria-hidden="true">${EMO[t.kind]}</span><span>${title} · ${fmt(t.kg)} kg</span></div><div class="when">${big}</div><span class="cd go">🔥 en cours</span>
+      <div class="pb"><i style="width:${pct}%"></i></div><div class="meta"><span>${pct} % du chemin</span><span>encore ${fmt(Math.max(0,P.cur-t.kg))} kg</span></div></div>`;
+    return `<div class="pcard lock"><div class="ptop"><span class="emo" aria-hidden="true">${EMO[t.kind]}</span><span>${title} · ${fmt(t.kg)} kg</span></div><div class="when">${big}</div><span class="cd">🔒 à venir</span></div>`;
+  };
+  $('goals').innerHTML=P.goals.map(card).join('')+card(P.final);
+  $('paliers').innerHTML=P.paliers.map(card).join('');
 }
 
 /* ---------- poids : tendance & projections ---------- */
