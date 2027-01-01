@@ -41,7 +41,7 @@ header{padding:22px 0 34px;border-bottom:1px solid var(--line)}
 .hero p{margin-inline:auto}.hearts,.count{justify-content:center}
 .pola{position:relative;background:#fff;padding:14px 14px 0;box-shadow:0 10px 30px rgba(60,30,40,.16);transform:rotate(-3deg);max-width:360px;justify-self:center;width:100%}
 .pola::before{content:"";position:absolute;top:-14px;left:50%;width:110px;height:30px;margin-left:-55px;background:rgba(255,61,139,.35);transform:rotate(2deg)}
-.pola .ph{aspect-ratio:4/5;overflow:hidden;background:#cfe3ff}
+.pola .ph{aspect-ratio:1/1;overflow:hidden;background:#cfe3ff}
 .pola .ph svg,.pola .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}
 .pola{cursor:pointer}
 .pola p{font-family:Sacramento,cursive;font-size:46px;color:#1c1417;text-align:center;margin:0;padding:8px 0 12px}
@@ -189,7 +189,9 @@ footer{text-align:center;color:var(--pinkT);font-family:Sacramento,cursive;font-
   main{padding-top:18px}
   .tabs button{width:46px;height:46px;font-size:22px}
   .hero{grid-template-columns:minmax(0,1fr);gap:28px;text-align:center}
-  .pola{max-width:280px}
+  .pola{max-width:200px}
+  header{padding:14px 0 18px}
+  .hero{margin-top:8px;gap:12px}
   .hero p{margin-inline:auto}.hearts,.count{justify-content:center}
   .card{padding:20px 18px}
   .q{grid-template-columns:48px minmax(0,1fr)}
@@ -221,7 +223,7 @@ footer{text-align:center;color:var(--pinkT);font-family:Sacramento,cursive;font-
 </header>
 
 <main class="wrap">
-  <section class="card tab" id="checkin" role="tabpanel" aria-labelledby="ciTitle">
+  <section class="card tab" id="tab-checkin" role="tabpanel" aria-labelledby="ciTitle">
     <h2 id="ciTitle">Bilan du soir</h2>
     <p class="sub" id="ciSub" hidden></p>
     <div class="days" id="days" aria-label="Jour à remplir"></div>
@@ -230,14 +232,14 @@ footer{text-align:center;color:var(--pinkT);font-family:Sacramento,cursive;font-
     <p class="saved" id="savedMsg" aria-live="polite"></p>
   </section>
 
-  <section class="card tab" id="stats" role="tabpanel" aria-labelledby="stTitle">
+  <section class="card tab" id="tab-stats" role="tabpanel" aria-labelledby="stTitle">
     <h2 id="stTitle">Mes stats</h2>
     <p class="sub">Calculées automatiquement à partir de tes bilans.</p>
     <div class="kpis" id="kpis"></div>
     <div class="rows" id="rates"></div>
   </section>
 
-  <section class="card tab" id="poids" role="tabpanel" aria-labelledby="wTitle">
+  <section class="card tab" id="tab-poids" role="tabpanel" aria-labelledby="wTitle">
     <h2 id="wTitle">Mon poids</h2>
     <p class="sub" id="wSub">Pesée chaque samedi · objectif 68,00 kg</p>
     <form class="wform" id="wForm">
@@ -258,7 +260,7 @@ footer{text-align:center;color:var(--pinkT);font-family:Sacramento,cursive;font-
     <div class="proj" id="proj"></div></div>
   </section>
 
-  <section class="card tab" id="cal" role="tabpanel" aria-labelledby="hmTitle">
+  <section class="card tab" id="tab-cal" role="tabpanel" aria-labelledby="hmTitle">
     <h2 id="hmTitle">Mon calendrier</h2>
     <p class="sub" id="hmSub"></p>
     <div class="heat" id="heat"></div>
@@ -271,7 +273,7 @@ footer{text-align:center;color:var(--pinkT);font-family:Sacramento,cursive;font-
     </div>
   </section>
 
-  <section class="card tab" id="badges" role="tabpanel" aria-labelledby="bdTitle">
+  <section class="card tab" id="tab-badges" role="tabpanel" aria-labelledby="bdTitle">
     <h2 id="bdTitle">Paliers &amp; goals</h2>
     <div id="bdMsg"></div>
     <h3 class="sec">Goals</h3>
@@ -280,7 +282,7 @@ footer{text-align:center;color:var(--pinkT);font-family:Sacramento,cursive;font-
     <div class="pcards" id="paliers"></div>
   </section>
 
-  <section class="card tab" id="save" role="tabpanel" aria-labelledby="rmTitle">
+  <section class="card tab" id="tab-save" role="tabpanel" aria-labelledby="rmTitle">
     <h2 id="rmTitle">Sauvegarde</h2>
     <p class="sub">Exporte tes bilans pour en garder une copie, ou réimporte une sauvegarde.</p>
     <div class="tools">
@@ -292,7 +294,7 @@ footer{text-align:center;color:var(--pinkT);font-family:Sacramento,cursive;font-
     <p class="note" id="syncNote">Tes données sont enregistrées sur cet appareil.</p>
   </section>
 </main>
-<nav class="tabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-tab="checkin" aria-controls="checkin" aria-label="Bilan du soir" title="Bilan du soir"><span aria-hidden="true">✅</span></button><button type="button" role="tab" data-tab="stats" aria-controls="stats" aria-label="Mes stats" title="Mes stats"><span aria-hidden="true">📊</span></button><button type="button" role="tab" data-tab="poids" aria-controls="poids" aria-label="Mon poids" title="Mon poids"><span aria-hidden="true">⚖️</span></button><button type="button" role="tab" data-tab="cal" aria-controls="cal" aria-label="Mon calendrier" title="Mon calendrier"><span aria-hidden="true">📅</span></button><button type="button" role="tab" data-tab="badges" aria-controls="badges" aria-label="Paliers & goals" title="Paliers & goals"><span aria-hidden="true">🏆</span></button><button type="button" role="tab" data-tab="save" aria-controls="save" aria-label="Sauvegarde" title="Sauvegarde"><span aria-hidden="true">💾</span></button></nav>
+<nav class="tabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-tab="checkin" aria-controls="tab-checkin" aria-label="Bilan du soir" title="Bilan du soir"><span aria-hidden="true">✅</span></button><button type="button" role="tab" data-tab="stats" aria-controls="tab-stats" aria-label="Mes stats" title="Mes stats"><span aria-hidden="true">📊</span></button><button type="button" role="tab" data-tab="poids" aria-controls="tab-poids" aria-label="Mon poids" title="Mon poids"><span aria-hidden="true">⚖️</span></button><button type="button" role="tab" data-tab="cal" aria-controls="tab-cal" aria-label="Mon calendrier" title="Mon calendrier"><span aria-hidden="true">📅</span></button><button type="button" role="tab" data-tab="badges" aria-controls="tab-badges" aria-label="Paliers & goals" title="Paliers & goals"><span aria-hidden="true">🏆</span></button><button type="button" role="tab" data-tab="save" aria-controls="tab-save" aria-label="Sauvegarde" title="Sauvegarde"><span aria-hidden="true">💾</span></button></nav>
 <footer>un soir à la fois ♡</footer>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
@@ -759,11 +761,12 @@ $('today').textContent=shortDate(new Date());
 // onglets : un encart à la fois, choisi via la barre d'icônes (mémorisé dans l'URL)
 const TABS=[...document.querySelectorAll('.tabs [data-tab]')];
 function showTab(id,scroll=true){
-  if(!document.getElementById(id)||!TABS.some(b=>b.dataset.tab===id)) id='checkin';
-  TABS.forEach(b=>{const on=b.dataset.tab===id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.dataset.tab).classList.toggle('on',on)});
+  if(!TABS.some(b=>b.dataset.tab===id)) id='checkin';
+  TABS.forEach(b=>{const on=b.dataset.tab===id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById('tab-'+b.dataset.tab).classList.toggle('on',on)});
   document.body.classList.toggle('home',id==='checkin');
   if(id==='poids') renderWeight(); // la courbe se dessine à la largeur visible
-  if(location.hash!=='#/'+id) history.replaceState(null,'','#/'+id);
+  try{localStorage.setItem('streak33.tab',id)}catch(e){}
+  try{if(location.hash!=='#/'+id) history.replaceState(null,'','#/'+id)}catch(e){} // refusé dans certains cadres isolés
   if(scroll) window.scrollTo(0,0);
 }
 TABS.forEach((b,i)=>{b.addEventListener('click',()=>showTab(b.dataset.tab));
@@ -771,7 +774,7 @@ TABS.forEach((b,i)=>{b.addEventListener('click',()=>showTab(b.dataset.tab));
 const hashTab=()=>location.hash.replace(/^#\/?/,'');
 window.addEventListener('hashchange',()=>showTab(hashTab()));
 renderAll();
-showTab(hashTab());
+showTab(hashTab()||(()=>{try{return localStorage.getItem('streak33.tab')}catch(e){return ''}})()||'checkin');
 setInterval(()=>{ if(iso(new Date())!==$('days').firstElementChild?.dataset.d){sel=todayIso();renderAll()} else renderHero() },60000);
 if(!sandboxed && 'serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 initRemote();
