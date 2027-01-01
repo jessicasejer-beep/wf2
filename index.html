@@ -157,7 +157,7 @@ body.home main.wrap{padding:0}
 .pcard.lock{background:var(--card);border:2px dashed var(--line);color:var(--muted)}
 .pcard.lock .emo{filter:grayscale(1);opacity:.45}
 .pcard.lock .meta{color:var(--muted)}
-.pcard.cur{box-shadow:0 0 0 3px #c2543f}
+.pcard.cur{box-shadow:none}.pcard.lock .pb i{background:#bdb3af}.pcard.lock .pb{background:var(--off)}
 .pcard .cd.ok{background:#2f8a66}.pcard .cd.go{background:#c2543f}.pcard.lock .cd{background:var(--off);color:var(--muted)}
 .prow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:18px;flex-wrap:wrap}
 .prow b{font-size:22px;white-space:nowrap}
@@ -537,7 +537,7 @@ function renderBadges(){
     const big=t.kind==='final'?`${fmt(GOAL)} kg`:`−${t.lose} kg`;
     const pct=Math.max(0,Math.min(100,Math.round((P.start-P.cur)/Math.max(0.01,P.start-t.kg)*100)));
     if(g){const r=reached(t);return `<div class="pcard ${t.kind}"><div class="ptop"><span class="emo" aria-hidden="true">${EMO[t.kind]}</span><span>${title} · ${fmt(t.kg)} kg</span></div><div class="when">${big}</div><span class="cd ok">✅ atteint${r?' le '+shortDate(r.d):''}</span></div>`}
-    if(isNext) return `<div class="pcard ${t.kind} cur"><div class="ptop"><span class="emo" aria-hidden="true">${EMO[t.kind]}</span><span>${title} · ${fmt(t.kg)} kg</span></div><div class="when">${big}</div><span class="cd go">🔥 en cours</span>
+    if(isNext) return `<div class="pcard lock cur"><div class="ptop"><span class="emo" aria-hidden="true">${EMO[t.kind]}</span><span>${title} · ${fmt(t.kg)} kg</span></div><div class="when">${big}</div><span class="cd go">🔥 en cours</span>
       <div class="pb"><i style="width:${pct}%"></i></div><div class="meta"><span>${pct} % du chemin</span><span>encore ${fmt(Math.max(0,P.cur-t.kg))} kg</span></div></div>`;
     return `<div class="pcard lock"><div class="ptop"><span class="emo" aria-hidden="true">${EMO[t.kind]}</span><span>${title} · ${fmt(t.kg)} kg</span></div><div class="when">${big}</div><span class="cd">🔒 à venir</span></div>`;
   };
