@@ -64,6 +64,14 @@ main{padding:36px 0 44px;display:grid;grid-template-columns:minmax(0,1fr) minmax
 .wpart{border-top:2px dashed var(--line);margin-top:26px;padding-top:4px}
 .wpart>h3.sec{margin:16px 0 12px}
 .wstart{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;background:var(--off);border-radius:8px;padding:14px 18px;margin:0 0 16px;font-size:18px}
+.whist{margin:0 0 18px}
+.whist h3.sec{margin:0 0 6px}
+.whist ol{list-style:none;margin:0;padding:0}
+.whist li{display:grid;grid-template-columns:minmax(0,1fr) auto 5.2em;gap:12px;align-items:baseline;padding:10px 2px;border-bottom:1px solid var(--line);font-size:18px}
+.whist li b{font-size:20px}
+.whist li i{font-style:normal;font-weight:700;text-align:end}
+.whist .dn{color:#4f7a00}.whist .up{color:#c2412b}.whist .eq{color:var(--muted)}
+.whmore{margin-top:8px;background:none;border:0;color:var(--ink);text-decoration:underline;font-size:17px;min-height:44px;padding:0}
 .wstart span{font-weight:700;color:var(--muted)}
 .wstart b{font-size:28px;color:var(--ink)}
 .wstart em{font-style:normal;font-weight:600}
@@ -213,6 +221,7 @@ footer{text-align:center;color:var(--pinkT);font-family:Sacramento,cursive;font-
     <h2 id="wTitle">Mon poids</h2>
     <p class="sub" id="wSub">Pesée chaque samedi · objectif 68,00 kg</p>
     <div class="wstart" id="wStart"></div>
+    <div class="whist" id="wHist" hidden><h3 class="sec">Historique</h3><ol id="wHistList"></ol><button type="button" class="whmore" id="wHistMore" hidden></button></div>
     <form class="wform" id="wForm">
       <label for="kg"><b id="wLab">Pesée du samedi</b><small>En kg avec 2 décimales, par exemple 72,40. Indépendante du bilan du soir.</small></label>
       <div class="kgf"><input id="kg" type="text" inputmode="decimal" placeholder="72,40" autocomplete="off"><span>kg</span><button class="wbtn" id="wSave" type="submit" disabled>Enregistrer</button></div>
@@ -548,6 +557,20 @@ function avgLoss(m){
   const a=(F.kg-L.kg)/wk;
   return {v:fmt(Math.abs(a)),l:`kg ${a>=0?'perdus':'pris'} / semaine en moyenne depuis le ${shortDate(F.d)}`,c:'#8a5cc7'};
 }
+// historique des pesées, la plus récente en premier, avec l'écart par rapport à la précédente
+let histAll=false;
+function renderHistory(m){
+  $('wHist').hidden=!m.pts.length;
+  const rows=m.pts.map((p,i)=>({p,diff:i?p.kg-m.pts[i-1].kg:null})).reverse();
+  const shown=histAll?rows:rows.slice(0,6);
+  $('wHistList').innerHTML=shown.map(({p,diff})=>{
+    const cls=diff==null?'eq':diff<0?'dn':diff>0?'up':'eq';
+    const txt=diff==null?'départ':diff===0?'=':signed(Math.round(diff*100)/100);
+    return `<li><span>${p.d.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short',year:p.d.getFullYear()!==new Date().getFullYear()?'numeric':undefined})}</span><b>${fmt(p.kg)} kg</b><i class="${cls}">${txt}</i></li>`}).join('');
+  const more=rows.length>6;
+  $('wHistMore').hidden=!more;
+  $('wHistMore').textContent=histAll?'afficher moins':`voir les ${rows.length} pesées`;
+}
 function renderWeight(){
   renderWeightForm();
   const m=weightModel(), P=progress();
@@ -559,6 +582,7 @@ function renderWeight(){
   if(F){const a=document.createElement('span');a.textContent='Départ';const b=document.createElement('b');b.textContent=fmt(F.kg)+' kg';
     const c=document.createElement('em');c.textContent='le '+F.d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});ws.append(a,b,c)}
   else ws.textContent='Départ : ta première pesée fixera ton poids de départ.';
+  renderHistory(m);
   const k=[
     {v:L?fmt(L.kg):'–',l:L?`actuel (${shortDate(L.d)})`:'poids actuel',c:'#d1105f'},
     {v:L&&m.first!==L?signed(L.kg-m.first.kg):'–',l:'depuis le début',c:'#2f5fc0'},
@@ -683,6 +707,7 @@ $('questions').addEventListener('click',e=>{const b=e.target.closest('button[dat
 $('save').addEventListener('click',saveDay);
 $('kg').addEventListener('input',()=>{checkKg();$('wMsg').textContent=''});
 $('wForm').addEventListener('submit',saveWeight);
+$('wHistMore').addEventListener('click',()=>{histAll=!histAll;renderHistory(weightModel())});
 new ResizeObserver(()=>renderWeight()).observe($('wChart').parentElement);
 $('mClose').addEventListener('click',()=>$('modal').classList.remove('on'));
 $('modal').addEventListener('click',e=>{if(e.target.id==='modal')$('modal').classList.remove('on')});
