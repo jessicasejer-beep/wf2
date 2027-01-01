@@ -295,10 +295,7 @@ textarea{width:100%;min-height:90px;font:14px/1.4 ui-monospace,monospace;border-
   <section class="card tab" id="tab-badges" role="tabpanel" aria-labelledby="bdTitle">
     <h2 id="bdTitle">Paliers &amp; goals</h2>
     <div id="bdMsg"></div>
-    <h3 class="sec">Goals</h3>
-    <div class="pcards" id="goals"></div>
-    <h3 class="sec">Paliers</h3>
-    <div class="pcards" id="paliers"></div>
+    <div class="pcards" id="steps"></div>
   </section>
 
   <section class="card tab" id="tab-save" role="tabpanel" aria-labelledby="rmTitle">
@@ -525,8 +522,7 @@ function renderBadges(){
   if(!P){
     $('bdMsg').innerHTML=msg('🎯','Ta première pesée fixera ton départ et débloquera tes paliers.');
     const lk=(k,n,st)=>`<div class="pcard lock"><div class="ptop"><span class="emo" aria-hidden="true">${EMO[k]}</span><span>${k==='goal'?'Goal':'Palier'} ${n}</span></div><div class="when">−${n*st} kg</div><span class="cd">🔒 à venir</span></div>`;
-    $('goals').innerHTML=[1,2].map(n=>lk('goal',n,STEP_GOAL)).join('');
-    $('paliers').innerHTML=[1,2,3].map(n=>lk('palier',n,STEP_PALIER)).join('');
+    $('steps').innerHTML=[['palier',1,STEP_PALIER],['palier',2,STEP_PALIER],['goal',1,STEP_GOAL],['palier',3,STEP_PALIER]].map(a=>lk(...a)).join('');
     return;
   }
   // date où chaque étape a été atteinte : première pesée à ce poids ou en dessous
@@ -545,8 +541,10 @@ function renderBadges(){
       <div class="pb"><i style="width:${pct}%"></i></div><div class="meta"><span>${pct} % du chemin</span><span>encore ${fmt(Math.max(0,P.cur-t.kg))} kg</span></div></div>`;
     return `<div class="pcard lock"><div class="ptop"><span class="emo" aria-hidden="true">${EMO[t.kind]}</span><span>${title} · ${fmt(t.kg)} kg</span></div><div class="when">${big}</div><span class="cd">🔒 à venir</span></div>`;
   };
-  $('goals').innerHTML=P.goals.map(card).join('')+card(P.final);
-  $('paliers').innerHTML=P.paliers.map(card).join('');
+  // une seule liste, dans l'ordre des kilos perdus (à égalité : le palier puis le goal), l'objectif final en dernier
+  const order={palier:0,goal:1,final:2};
+  const steps=[...P.paliers,...P.goals,P.final].sort((a,b)=>b.kg-a.kg||order[a.kind]-order[b.kind]);
+  $('steps').innerHTML=steps.map(card).join('');
 }
 
 /* ---------- poids : tendance & projections ---------- */
