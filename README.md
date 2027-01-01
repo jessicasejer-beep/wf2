@@ -40,4 +40,4 @@ Fichiers : `index.html` (app complète), `manifest.json` + `sw.js` + icônes (PW
 
 ## Navigation
 
-Chaque encart est un onglet, choisi par une barre d'icônes fixe en bas de l'écran : ✅ bilan du soir (avec la photo), 📊 stats, ⚖️ poids, 📅 calendrier, 🏆 paliers & goals, 💾 sauvegarde. L'onglet ouvert est gardé dans l'adresse (`#/poids`…).
+Chaque encart est un onglet, choisi par une barre d'icônes fixe en bas de l'écran : 🏠 accueil (titre et photo), ✅ bilan du soir, 📊 stats (calendrier puis stats comparées aux jours écoulés depuis le départ), ⚖️ poids, 🏆 paliers & goals, 💾 sauvegarde.
