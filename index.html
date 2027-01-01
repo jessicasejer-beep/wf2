@@ -111,7 +111,20 @@ main{padding:36px 0 44px;display:grid;grid-template-columns:minmax(0,1fr) minmax
 .kpis.w4{grid-template-columns:repeat(5,minmax(0,1fr))}
 #wChart{width:100%;height:250px;display:block;margin-top:18px}
 .wempty{margin-top:16px;padding:18px;border:2px dashed var(--line);border-radius:6px;text-align:center;color:var(--muted);font-size:18px}
-.proj{margin-top:10px}
+.proj{margin-top:6px}
+.pmsg{display:flex;gap:12px;align-items:center;background:var(--soft);border-radius:12px;padding:14px 16px;font-size:18px;font-weight:600;margin-bottom:14px}
+.pmsg .emo{font-size:30px;line-height:1;flex:none}
+.pcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.pcard{border-radius:16px;padding:16px 18px;color:#1c1417;position:relative;overflow:hidden}
+.pcard.palier{background:#eefcc9}.pcard.goal{background:#fff0b8}.pcard.final{background:#ffd9e8}
+.pcard .ptop{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
+.pcard .emo{font-size:34px;line-height:1;flex:none}
+.pcard .when{font-size:34px;font-weight:700;margin:10px 0 2px;letter-spacing:.01em}
+.pcard .cd{display:inline-block;background:#1c1417;color:#fff;border-radius:99px;padding:3px 12px;font-size:15px;font-weight:700}
+.pcard .pb{height:12px;background:rgba(28,20,23,.12);border-radius:99px;overflow:hidden;margin:14px 0 6px}
+.pcard .pb i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ff3d8b,#d1105f)}
+.pcard .meta{display:flex;justify-content:space-between;gap:8px;font-size:15px;font-weight:600;color:#4f4347}
+.pcard.na .when{font-size:22px}
 .prow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:18px;flex-wrap:wrap}
 .prow b{font-size:22px;white-space:nowrap}
 .prow small{display:block;color:var(--muted);font-size:16px}
@@ -596,19 +609,28 @@ function renderWeight(){
     if(L)$('wHero').append(' · ');$('wHero').append(a)}
 
   // projections
-  const rows=[];
   const when=t=>m.slope<0?addDays(L.d,Math.ceil((t.kg-L.kg)/m.slope)):null;
-  if(m.slope==null){
-    rows.push(`<div class="prow"><span>Estimations</span><small>${m.pts.length?'Elles apparaîtront après ta 2e pesée, samedi prochain.':'Elles apparaîtront après 2 pesées.'}</small></div>`);
-  }else if(P&&!P.done){
+  const msg=(emo,t)=>`<div class="pmsg"><span class="emo" aria-hidden="true">${emo}</span><span>${t}</span></div>`;
+  let html='';
+  if(!m.pts.length) html=msg('📅','Tes estimations arrivent après 2 pesées. Première pesée samedi !');
+  else if(m.slope==null) html=msg('⏳','Encore une pesée samedi prochain et tes estimations s’allument ✨');
+  else if(P&&P.done) html=msg('🎉',`Objectif ${fmt(GOAL)} kg atteint. Tu l’as fait, bravo !`);
+  else if(P){
+    const dF=when(P.final), days=d=>Math.max(0,Math.round((d-parse(todayIso()))/864e5));
+    const cd=d=>{const n=days(d);return n===0?"aujourd'hui":n<14?`dans ${n} jour${n>1?'s':''}`:`dans ${Math.round(n/7)} semaines`};
+    html=dF?msg('🔥',`À ce rythme (${signed(m.slope*7)} kg / semaine), tu touches les ${fmt(GOAL)} kg le ${shortDate(dF)}. Continue comme ça !`)
+           :msg('💡','La tendance remonte un peu cette fois : chaque journée clean compte, le prochain samedi sera le bon 💪');
     const targets=[P.nextP]; if(P.nextG&&P.nextG!==P.nextP) targets.push(P.nextG); if(!targets.includes(P.final)) targets.push(P.final);
-    for(const t of targets){
+    const EMO={palier:'💪',goal:'🏆',final:'👑'};
+    html+='<div class="pcards">'+targets.map(t=>{
       const d=when(t), title=t.kind==='final'?`Objectif ${fmt(GOAL)} kg`:`${tName(t)[0].toUpperCase()+tName(t).slice(1)} · ${fmt(t.kg)} kg`;
-      rows.push(d?`<div class="prow"><span>${title}<small>encore ${fmt(Math.max(0,L.kg-t.kg))} kg · à ce rythme (${signed(m.slope*7)} kg / semaine)</small></span><b>vers le ${shortDate(d)}</b></div>`
-        :`<div class="prow"><span>${title}<small>La tendance est stable ou en hausse : pas d'estimation de date pour l'instant.</small></span></div>`);
-    }
+      const pct=Math.max(0,Math.min(100,Math.round((P.start-L.kg)/Math.max(0.01,P.start-t.kg)*100)));
+      return `<div class="pcard ${t.kind} ${d?'':'na'}"><div class="ptop"><span class="emo" aria-hidden="true">${EMO[t.kind]}</span><span>${title}</span></div>
+        <div class="when">${d?shortDate(d):'bientôt'}</div>${d?`<span class="cd">${cd(d)}</span>`:''}
+        <div class="pb"><i style="width:${pct}%"></i></div>
+        <div class="meta"><span>${pct} % du chemin</span><span>encore ${fmt(Math.max(0,L.kg-t.kg))} kg</span></div></div>`}).join('')+'</div>';
   }
-  $('proj').innerHTML=rows.join('');
+  $('proj').innerHTML=html;
   const endT=P&&!P.done?(when(P.final)||null):null;
   drawWeight(m,endT&&endT-L.d<400*864e5?endT:(m.slope!=null&&P&&!P.done&&when(P.nextG||P.nextP))||addDays(L?L.d:new Date(),28),P);
 }

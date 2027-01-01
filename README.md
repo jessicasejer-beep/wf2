@@ -24,7 +24,7 @@ Une journée compte pour la série seulement si les 4 objectifs sont atteints (j
 - **Historique** : liste des pesées (la plus récente en premier) avec l'écart par rapport à la précédente, sous l'encadré « Départ ».
 - **Moyenne** : kg perdus par semaine depuis la première pesée ((première pesée − dernière) ÷ semaines écoulées).
 - **Tendance** : régression linéaire sur les 8 dernières pesées, affichée en kg par semaine.
-- **Estimations** : date estimée du prochain palier, du prochain goal et des 68 kg, d'après la tendance (si elle est à la baisse).
+- **Estimations** : cartes colorées (💪 palier, 🏆 goal, 👑 objectif final) avec la date estimée d'après la tendance, un compte à rebours, la progression depuis le départ et un message motivant adapté à la tendance.
 - Graphique : courbe des pesées, ligne d'objectif, projection en pointillés.
 
 ## Stats
