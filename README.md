@@ -37,3 +37,7 @@ Série en cours, record, total de journées clean, paliers atteints, taux de ré
 - Données stockées dans le navigateur (localStorage) ; export / import JSON pour sauvegarder. Quand la page est ouverte comme artifact Claude, les bilans sont synchronisés entre appareils via le compte.
 
 Fichiers : `index.html` (app complète), `manifest.json` + `sw.js` + icônes (PWA, hors-ligne).
+
+## Navigation
+
+Chaque encart est un onglet, choisi par une barre d'icônes fixe en bas de l'écran : ✅ bilan du soir (avec la photo), 📊 stats, ⚖️ poids, 📅 calendrier, 🏆 paliers & goals, 💾 sauvegarde. L'onglet ouvert est gardé dans l'adresse (`#/poids`…).

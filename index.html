@@ -58,7 +58,16 @@ header{padding:22px 0 34px;border-bottom:1px solid var(--line)}
 .alert{margin-top:14px;background:var(--soft);color:var(--ink);padding:10px 14px;border-radius:12px;font-weight:600;display:none;border-left:4px solid var(--pink)}
 .alert.on{display:block}
 
-main{padding:36px 0 44px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px}
+main{padding:28px 0 120px;max-width:820px;margin-inline:auto}
+.tab{display:none}.tab.on{display:block;animation:tabIn .25s ease}
+@keyframes tabIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+body:not(.home) header{display:none}
+.tabs{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;display:flex;gap:4px;padding:7px;background:var(--card);border:1px solid var(--line);border-radius:99px;box-shadow:0 10px 30px rgba(60,30,40,.22)}
+.tabs button{width:52px;height:52px;border:0;border-radius:50%;background:none;font-size:25px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:background .15s,transform .15s}
+.tabs button span{filter:grayscale(.55);opacity:.75}
+.tabs button[aria-selected=true]{background:var(--pink);transform:translateY(-4px);box-shadow:0 6px 14px rgba(209,16,95,.35)}
+.tabs button[aria-selected=true] span{filter:none;opacity:1}
+.tabs button:focus-visible{outline:3px solid var(--pinkT);outline-offset:2px}
 .card{background:var(--card);border-radius:10px;padding:28px;border:1px solid var(--line);box-shadow:0 12px 32px rgba(60,30,40,.10)}
 .card>h2{border-bottom:2px solid var(--line);padding-bottom:10px;margin-bottom:12px}
 .wpart{border-top:2px dashed var(--line);margin-top:26px;padding-top:4px}
@@ -177,11 +186,11 @@ footer{text-align:center;color:var(--pinkT);font-family:Sacramento,cursive;font-
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:11}
 
 @media(max-width:760px){
-  main{gap:24px}
+  main{padding-top:18px}
+  .tabs button{width:46px;height:46px;font-size:22px}
   .hero{grid-template-columns:minmax(0,1fr);gap:28px;text-align:center}
   .pola{max-width:280px}
   .hero p{margin-inline:auto}.hearts,.count{justify-content:center}
-  main{grid-template-columns:minmax(0,1fr)}
   .card{padding:20px 18px}
   .q{grid-template-columns:48px minmax(0,1fr)}
   .q .yn{grid-column:2}
@@ -212,7 +221,7 @@ footer{text-align:center;color:var(--pinkT);font-family:Sacramento,cursive;font-
 </header>
 
 <main class="wrap">
-  <section class="card" id="checkin" aria-labelledby="ciTitle">
+  <section class="card tab" id="checkin" role="tabpanel" aria-labelledby="ciTitle">
     <h2 id="ciTitle">Bilan du soir</h2>
     <p class="sub" id="ciSub" hidden></p>
     <div class="days" id="days" aria-label="Jour à remplir"></div>
@@ -221,14 +230,14 @@ footer{text-align:center;color:var(--pinkT);font-family:Sacramento,cursive;font-
     <p class="saved" id="savedMsg" aria-live="polite"></p>
   </section>
 
-  <section class="card" aria-labelledby="stTitle">
+  <section class="card tab" id="stats" role="tabpanel" aria-labelledby="stTitle">
     <h2 id="stTitle">Mes stats</h2>
     <p class="sub">Calculées automatiquement à partir de tes bilans.</p>
     <div class="kpis" id="kpis"></div>
     <div class="rows" id="rates"></div>
   </section>
 
-  <section class="card full" id="poids" aria-labelledby="wTitle">
+  <section class="card tab" id="poids" role="tabpanel" aria-labelledby="wTitle">
     <h2 id="wTitle">Mon poids</h2>
     <p class="sub" id="wSub">Pesée chaque samedi · objectif 68,00 kg</p>
     <form class="wform" id="wForm">
@@ -249,7 +258,7 @@ footer{text-align:center;color:var(--pinkT);font-family:Sacramento,cursive;font-
     <div class="proj" id="proj"></div></div>
   </section>
 
-  <section class="card full" aria-labelledby="hmTitle">
+  <section class="card tab" id="cal" role="tabpanel" aria-labelledby="hmTitle">
     <h2 id="hmTitle">Mon calendrier</h2>
     <p class="sub" id="hmSub"></p>
     <div class="heat" id="heat"></div>
@@ -262,7 +271,7 @@ footer{text-align:center;color:var(--pinkT);font-family:Sacramento,cursive;font-
     </div>
   </section>
 
-  <section class="card full" aria-labelledby="bdTitle">
+  <section class="card tab" id="badges" role="tabpanel" aria-labelledby="bdTitle">
     <h2 id="bdTitle">Paliers &amp; goals</h2>
     <div id="bdMsg"></div>
     <h3 class="sec">Goals</h3>
@@ -271,7 +280,7 @@ footer{text-align:center;color:var(--pinkT);font-family:Sacramento,cursive;font-
     <div class="pcards" id="paliers"></div>
   </section>
 
-  <section class="card full" aria-labelledby="rmTitle">
+  <section class="card tab" id="save" role="tabpanel" aria-labelledby="rmTitle">
     <h2 id="rmTitle">Sauvegarde</h2>
     <p class="sub">Exporte tes bilans pour en garder une copie, ou réimporte une sauvegarde.</p>
     <div class="tools">
@@ -283,6 +292,7 @@ footer{text-align:center;color:var(--pinkT);font-family:Sacramento,cursive;font-
     <p class="note" id="syncNote">Tes données sont enregistrées sur cet appareil.</p>
   </section>
 </main>
+<nav class="tabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-tab="checkin" aria-controls="checkin" aria-label="Bilan du soir" title="Bilan du soir"><span aria-hidden="true">✅</span></button><button type="button" role="tab" data-tab="stats" aria-controls="stats" aria-label="Mes stats" title="Mes stats"><span aria-hidden="true">📊</span></button><button type="button" role="tab" data-tab="poids" aria-controls="poids" aria-label="Mon poids" title="Mon poids"><span aria-hidden="true">⚖️</span></button><button type="button" role="tab" data-tab="cal" aria-controls="cal" aria-label="Mon calendrier" title="Mon calendrier"><span aria-hidden="true">📅</span></button><button type="button" role="tab" data-tab="badges" aria-controls="badges" aria-label="Paliers & goals" title="Paliers & goals"><span aria-hidden="true">🏆</span></button><button type="button" role="tab" data-tab="save" aria-controls="save" aria-label="Sauvegarde" title="Sauvegarde"><span aria-hidden="true">💾</span></button></nav>
 <footer>un soir à la fois ♡</footer>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
@@ -746,7 +756,22 @@ document.querySelector('.pola').addEventListener('click',renderPhoto);
 /* ---------- démarrage ---------- */
 renderPhoto();
 $('today').textContent=shortDate(new Date());
+// onglets : un encart à la fois, choisi via la barre d'icônes (mémorisé dans l'URL)
+const TABS=[...document.querySelectorAll('.tabs [data-tab]')];
+function showTab(id,scroll=true){
+  if(!document.getElementById(id)||!TABS.some(b=>b.dataset.tab===id)) id='checkin';
+  TABS.forEach(b=>{const on=b.dataset.tab===id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.dataset.tab).classList.toggle('on',on)});
+  document.body.classList.toggle('home',id==='checkin');
+  if(id==='poids') renderWeight(); // la courbe se dessine à la largeur visible
+  if(location.hash!=='#/'+id) history.replaceState(null,'','#/'+id);
+  if(scroll) window.scrollTo(0,0);
+}
+TABS.forEach((b,i)=>{b.addEventListener('click',()=>showTab(b.dataset.tab));
+  b.addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(!k)return;e.preventDefault();const n=TABS[(i+k+TABS.length)%TABS.length];showTab(n.dataset.tab);n.focus()})});
+const hashTab=()=>location.hash.replace(/^#\/?/,'');
+window.addEventListener('hashchange',()=>showTab(hashTab()));
 renderAll();
+showTab(hashTab());
 setInterval(()=>{ if(iso(new Date())!==$('days').firstElementChild?.dataset.d){sel=todayIso();renderAll()} else renderHero() },60000);
 if(!sandboxed && 'serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 initRemote();
