@@ -32,7 +32,7 @@ Série en cours, record, total de journées clean, paliers atteints, taux de ré
 ## Utilisation
 - Ouvrir `index.html` (ou l'héberger, par exemple avec GitHub Pages) puis « Ajouter à l'écran d'accueil » sur le téléphone.
 - On peut remplir ou corriger les 7 derniers jours.
-- Photos d'inspiration : le polaroid affiche au hasard une image du dossier `photos/` (`1.jpg` à `14.jpg`). Ce dossier n'est pas versionné (dépôt public) : ajoute tes propres images en local. Sans photos, un dessin de piste s'affiche.
+- Photos d'inspiration : le polaroid affiche au hasard une image du dossier `photos/` (`1.jpg` à `26.jpg`). Ce dossier n'est pas versionné (dépôt public) : ajoute tes propres images en local. Sans photos, un dessin de piste s'affiche.
 - Données stockées dans le navigateur (localStorage) ; export / import JSON pour sauvegarder. Quand la page est ouverte comme artifact Claude, les bilans sont synchronisés entre appareils via le compte.
 
 Fichiers : `index.html` (app complète), `manifest.json` + `sw.js` + icônes (PWA, hors-ligne).

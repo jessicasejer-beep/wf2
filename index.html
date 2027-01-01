@@ -17,7 +17,7 @@
 <style>
 :root{color-scheme:light dark;
   --blue:#4a7bd6;--pink:#ff3d8b;--lime:#b9f227;--track:#e0604a;
-  --bg:light-dark(#fbf7f4,#1d1719);--card:light-dark(#ffffff,#2a2225);
+  --bg:light-dark(#f3ebe5,#151012);--card:light-dark(#ffffff,#2a2225);
   --ink:light-dark(#1c1417,#fbf5f7);--muted:light-dark(#4f4347,#ddd0d5);--pinkT:light-dark(#d1105f,#ff7fb0);
   --line:light-dark(#dccbc4,#56474d);--off:light-dark(#f4ece8,#3a2f33);--soft:light-dark(#ffe3ee,#4a2735)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -58,8 +58,15 @@ header{padding:22px 0 34px;border-bottom:1px solid var(--line)}
 .alert{margin-top:14px;background:var(--soft);color:var(--ink);padding:10px 14px;border-radius:12px;font-weight:600;display:none;border-left:4px solid var(--pink)}
 .alert.on{display:block}
 
-main{padding:30px 0 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
-.card{background:var(--card);border-radius:6px;padding:24px;box-shadow:0 6px 24px rgba(60,30,40,.07)}
+main{padding:36px 0 44px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px}
+.card{background:var(--card);border-radius:10px;padding:28px;border:1px solid var(--line);box-shadow:0 12px 32px rgba(60,30,40,.10)}
+.card>h2{border-bottom:2px solid var(--line);padding-bottom:10px;margin-bottom:12px}
+.wpart{border-top:2px dashed var(--line);margin-top:26px;padding-top:4px}
+.wpart>h3.sec{margin:16px 0 12px}
+.wstart{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;background:var(--off);border-radius:8px;padding:14px 18px;margin:0 0 16px;font-size:18px}
+.wstart span{font-weight:700;color:var(--muted)}
+.wstart b{font-size:28px;color:var(--ink)}
+.wstart em{font-style:normal;font-weight:600}
 .full{grid-column:1/-1}
 .sub{color:var(--muted);margin:2px 0 16px;font-size:18px}
 
@@ -144,6 +151,7 @@ footer{text-align:center;color:var(--pinkT);font-family:Sacramento,cursive;font-
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:11}
 
 @media(max-width:760px){
+  main{gap:24px}
   .hero{grid-template-columns:minmax(0,1fr);gap:28px;text-align:center}
   .pola{max-width:280px}
   .hero p{margin-inline:auto}.hearts,.count{justify-content:center}
@@ -204,16 +212,21 @@ footer{text-align:center;color:var(--pinkT);font-family:Sacramento,cursive;font-
   <section class="card full" id="poids" aria-labelledby="wTitle">
     <h2 id="wTitle">Mon poids</h2>
     <p class="sub" id="wSub">Pesée chaque samedi · objectif 68,00 kg</p>
+    <div class="wstart" id="wStart"></div>
     <form class="wform" id="wForm">
       <label for="kg"><b id="wLab">Pesée du samedi</b><small>En kg avec 2 décimales, par exemple 72,40. Indépendante du bilan du soir.</small></label>
       <div class="kgf"><input id="kg" type="text" inputmode="decimal" placeholder="72,40" autocomplete="off"><span>kg</span><button class="wbtn" id="wSave" type="submit" disabled>Enregistrer</button></div>
       <p class="kgerr" id="kgErr" aria-live="polite"></p>
       <p class="wmsg" id="wMsg" aria-live="polite"></p>
     </form>
-    <div class="kpis w4" id="wKpis"></div>
+    <div class="wpart"><h3 class="sec">Chiffres clés</h3>
+    <div class="kpis w4" id="wKpis"></div></div>
+    <div class="wpart"><h3 class="sec">Courbe</h3>
     <svg id="wChart" role="img" aria-label="Courbe de poids, objectif et projection"></svg>
     <div class="wempty" id="wEmpty" hidden></div>
-    <div class="proj" id="proj"></div>
+    </div>
+    <div class="wpart"><h3 class="sec">Estimations</h3>
+    <div class="proj" id="proj"></div></div>
   </section>
 
   <section class="card full" aria-labelledby="hmTitle">
@@ -273,7 +286,7 @@ const HABITS = [
 const STEP_PALIER=2, STEP_GOAL=5; // kg perdus depuis la première pesée
 const KEY='streak33.v1';
 const START='2026-12-19'; // premier jour de l'app : rien n'existe avant
-const PHOTOS=[...Array(14)].map((_,i)=>`photos/${i+1}.jpg`);
+const PHOTOS=[...Array(26)].map((_,i)=>`photos/${i+1}.jpg`);
 
 /* ---------- dates (heure locale) ---------- */
 const pad=n=>String(n).padStart(2,'0');
@@ -541,7 +554,11 @@ function renderWeight(){
   const today=new Date(); let ns=addDays(today,(6-today.getDay()+7)%7);
   if(iso(ns)===todayIso()&&weights[todayIso()]) ns=addDays(ns,7);
   $('wSub').textContent=`Pesée chaque samedi · objectif ${fmt(GOAL)} kg · prochaine pesée : ${iso(ns)===todayIso()?"aujourd'hui":ns.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}`;
-  const L=m.last;
+  const L=m.last, F=m.first;
+  const ws=$('wStart'); ws.textContent='';
+  if(F){const a=document.createElement('span');a.textContent='Départ';const b=document.createElement('b');b.textContent=fmt(F.kg)+' kg';
+    const c=document.createElement('em');c.textContent='le '+F.d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});ws.append(a,b,c)}
+  else ws.textContent='Départ : ta première pesée fixera ton poids de départ.';
   const k=[
     {v:L?fmt(L.kg):'–',l:L?`actuel (${shortDate(L.d)})`:'poids actuel',c:'#d1105f'},
     {v:L&&m.first!==L?signed(L.kg-m.first.kg):'–',l:'depuis le début',c:'#2f5fc0'},
@@ -589,6 +606,7 @@ function drawWeight(m,projTo){
   if(m.slope!=null) g+=`<line x1="${x(m.last.d)}" y1="${y(m.at(m.last.d))}" x2="${x(dEnd)}" y2="${y(m.at(dEnd))}" stroke="currentColor" opacity=".55" stroke-width="2" stroke-dasharray="3 6"/><circle cx="${x(dEnd)}" cy="${y(m.at(dEnd))}" r="5" fill="none" stroke="currentColor" opacity=".7" stroke-width="2"/>`;
   g+=`<polyline points="${m.pts.map(p=>x(p.d)+','+y(p.kg)).join(' ')}" fill="none" stroke="#d1105f" stroke-width="3" stroke-linejoin="round"/>`;
   g+=m.pts.map(p=>`<circle cx="${x(p.d)}" cy="${y(p.kg)}" r="5" fill="#ff3d8b" stroke="#fff" stroke-width="2"><title>${shortDate(p.d)} : ${fmt(p.kg)} kg</title></circle>`).join('');
+  if(m.pts.length>1){const F=m.pts[0];g+=`<text x="${x(F.d)+8}" y="${y(F.kg)-12}" font-size="14" font-weight="700" fill="currentColor" opacity=".8">départ ${fmt(F.kg)}</text>`}
   const L=m.last, lx=x(L.d);
   g+=`<text x="${Math.min(lx,W-P.r-60)}" y="${y(L.kg)-12}" text-anchor="middle" font-size="15" font-weight="700" fill="#d1105f">${fmt(L.kg)}</text>`;
   g+=`<text x="${P.l}" y="${H-8}" font-size="14" fill="currentColor" opacity=".75">${shortDate(d0)}</text><text x="${W-P.r}" y="${H-8}" text-anchor="end" font-size="14" fill="currentColor" opacity=".75">${shortDate(dEnd)}${m.slope!=null?' (projection)':''}</text>`;
