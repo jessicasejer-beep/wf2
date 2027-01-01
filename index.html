@@ -16,10 +16,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Sacramento&family=Josefin+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
-  --blue:#7fa9ee;--pink:#ff7a66;--lime:#b9f227;--track:#e0604a;
+  --blue:#7fa9ee;--pink:#ff3d8b;--lime:#b9f227;--track:#e0604a;
   --bg:light-dark(#f3ebe5,#151012);--card:light-dark(#ffffff,#2a2225);
-  --ink:light-dark(#1c1417,#fbf5f7);--muted:light-dark(#4f4347,#ddd0d5);--pinkT:light-dark(#c9402f,#ff9d88);
-  --line:light-dark(#dccbc4,#56474d);--off:light-dark(#f4ece8,#3a2f33);--soft:light-dark(#ffe6df,#4a2735)}
+  --ink:light-dark(#1c1417,#fbf5f7);--muted:light-dark(#4f4347,#ddd0d5);--pinkT:light-dark(#d1105f,#ff7fb0);
+  --line:light-dark(#dccbc4,#56474d);--off:light-dark(#f4ece8,#3a2f33);--soft:light-dark(#ffe3ee,#4a2735)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 19px/1.55 "Josefin Sans",system-ui,sans-serif;overflow-x:clip}
@@ -40,7 +40,7 @@ header{padding:22px 0 34px;border-bottom:1px solid var(--line)}
 .hero{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;justify-items:center;text-align:center;margin:18px auto 0;max-width:680px}
 .hero p{margin-inline:auto}.hearts,.count{justify-content:center}
 .pola{position:relative;background:#fff;padding:14px 14px 0;box-shadow:0 10px 30px rgba(60,30,40,.16);transform:rotate(-3deg);max-width:360px;justify-self:center;width:100%}
-.pola::before{content:"";position:absolute;top:-14px;left:50%;width:110px;height:30px;margin-left:-55px;background:rgba(255,122,102,.35);transform:rotate(2deg)}
+.pola::before{content:"";position:absolute;top:-14px;left:50%;width:110px;height:30px;margin-left:-55px;background:rgba(255,61,139,.35);transform:rotate(2deg)}
 .pola .ph{aspect-ratio:4/5;overflow:hidden;background:#cfe3ff}
 .pola .ph svg,.pola .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}
 .pola{cursor:pointer}
@@ -82,7 +82,7 @@ body.home main{padding:0}
 .tabs{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;display:flex;gap:4px;padding:7px;background:var(--card);border:1px solid var(--line);border-radius:99px;box-shadow:0 10px 30px rgba(60,30,40,.22)}
 .tabs button{width:52px;height:52px;border:0;border-radius:50%;background:none;font-size:25px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:background .15s,transform .15s}
 .tabs button span{filter:grayscale(.55);opacity:.75}
-.tabs button[aria-selected=true]{background:var(--pink);transform:translateY(-4px);box-shadow:0 6px 14px rgba(201,64,47,.35)}
+.tabs button[aria-selected=true]{background:var(--pink);transform:translateY(-4px);box-shadow:0 6px 14px rgba(209,16,95,.35)}
 .tabs button[aria-selected=true] span{filter:none;opacity:1}
 .tabs button:focus-visible{outline:3px solid var(--pinkT);outline-offset:2px}
 .card{background:var(--card);border-radius:10px;padding:28px;border:1px solid var(--line);box-shadow:0 12px 32px rgba(60,30,40,.10)}
@@ -144,20 +144,20 @@ body.home main{padding:0}
 .pmsg .emo{font-size:30px;line-height:1;flex:none}
 .pcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
 .pcard{border-radius:16px;padding:16px 18px;color:#1c1417;position:relative;overflow:hidden}
-.pcard.palier{background:#eefcc9}.pcard.goal{background:#fff0b8}.pcard.final{background:#ffddd4}
+.pcard.palier{background:#eefcc9}.pcard.goal{background:#fff0b8}.pcard.final{background:#ffd9e8}
 .pcard .ptop{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
 .pcard .emo{font-size:34px;line-height:1;flex:none}
 .pcard .when{font-size:34px;font-weight:700;margin:10px 0 2px;letter-spacing:.01em}
 .pcard .cd{display:inline-block;background:#1c1417;color:#fff;border-radius:99px;padding:3px 12px;font-size:15px;font-weight:700}
 .pcard .pb{height:12px;background:rgba(28,20,23,.12);border-radius:99px;overflow:hidden;margin:14px 0 6px}
-.pcard .pb i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ff7a66,#c9402f)}
+.pcard .pb i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ff3d8b,#d1105f)}
 .pcard .meta{display:flex;justify-content:space-between;gap:8px;font-size:15px;font-weight:600;color:#4f4347}
 .pcard.na .when{font-size:22px}
 .pcard.lock{background:var(--card);border:2px dashed var(--line);color:var(--muted)}
 .pcard.lock .emo{filter:grayscale(1);opacity:.45}
 .pcard.lock .meta{color:var(--muted)}
-.pcard.cur{box-shadow:0 0 0 3px #c9402f}
-.pcard .cd.ok{background:#4f7a00}.pcard .cd.go{background:#c9402f}.pcard.lock .cd{background:var(--off);color:var(--muted)}
+.pcard.cur{box-shadow:0 0 0 3px #d1105f}
+.pcard .cd.ok{background:#4f7a00}.pcard .cd.go{background:#d1105f}.pcard.lock .cd{background:var(--off);color:var(--muted)}
 .prow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:18px;flex-wrap:wrap}
 .prow b{font-size:22px;white-space:nowrap}
 .prow small{display:block;color:var(--muted);font-size:16px}
@@ -174,9 +174,9 @@ body.home main{padding:0}
 
 /* heatmap */
 .heat{max-width:560px;display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;margin-top:10px}
-.heat div{aspect-ratio:1;border-radius:50%;background:#e3d8c6}
-.heat .s0.on{background:#1c1417}.heat .s1{background:#3f8e98}.heat .s2{background:#ae5238}.heat .s3{background:#8fd9b6}.heat .s3.sp{background:#d39932}.heat .s3.sp::after{content:none}
-.heat .s0.on.sp::after,.heat .s1.sp::after,.heat .s2.sp::after{background:#fff}
+.heat div{aspect-ratio:1;border-radius:50%;background:#d6d0ce}
+.heat .s1{background:#3f8e98}.heat .s2{background:#ae5238}.heat .s3{background:#8fd9b6}.heat .s3.sp{background:#d39932}.heat .s3.sp::after{content:none}
+.heat .s1.sp::after,.heat .s2.sp::after{background:#fff}
 .heat div{position:relative}.heat .sp::after,.legend .sp::after{content:'';position:absolute;inset:30%;border-radius:50%;background:#1c1417}
 .legend i.sp{position:relative;background:var(--off)}
 .heat .fut{background:none;border:1px dashed var(--line)}.heat .pre{background:none}
@@ -259,8 +259,7 @@ footer{text-align:center;color:var(--pinkT);font-family:Sacramento,cursive;font-
     <p class="sub" id="hmSub"></p>
     <div class="heat" id="heat"></div>
     <div class="legend">
-      <span><i style="background:#e3d8c6"></i>Non rempli</span>
-      <span><i style="background:#1c1417"></i>0 objectif</span>
+      <span><i style="background:#d6d0ce"></i>Non rempli ou 0</span>
       <span><i style="background:#3f8e98"></i>1 objectif</span>
       <span><i style="background:#ae5238"></i>2 objectifs</span>
       <span><i style="background:#8fd9b6"></i>Journée clean (3/3)</span>
@@ -326,7 +325,7 @@ footer{text-align:center;color:var(--pinkT);font-family:Sacramento,cursive;font-
 {
 /* ---------- config ---------- */
 const HABITS = [
-  {k:'kcal', t:'Calories', d:'Moins de 1400 kcal dans la journée', c:'#ff7a66',
+  {k:'kcal', t:'Calories', d:'Moins de 1400 kcal dans la journée', c:'#ff3d8b',
    svg:'<path d="M12 3c1 4 5 6 5 11a5 5 0 0 1-10 0c0-3 2-4 2-7 1 1 2 2 2 4 1-2 1-5 1-8Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/>'},
   {k:'carbs', t:'Glucides', d:'Moins de 60 g de glucides', c:'#f29b38',
    svg:'<path d="M12 21V8M12 12c-3 0-4-2-4-4 3 0 4 2 4 4Zm0 0c3 0 4-2 4-4-3 0-4 2-4 4Zm0 4c-3 0-4-2-4-4 3 0 4 2 4 4Zm0 0c3 0 4-2 4-4-3 0-4 2-4 4ZM12 8c-1-1-1-3 0-5 1 2 1 4 0 5Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>'},
@@ -437,7 +436,7 @@ const SCENE=`<svg viewBox="0 0 300 300" role="img" aria-label="Piste d'athlétis
  <rect y="172" width="300" height="20" fill="#86c46d"/>
  <path d="M0 192H300V300H0Z" fill="#d6573f"/>
  <g stroke="#fff" stroke-width="2.4" fill="none" opacity=".9"><path d="M0 212 300 200"/><path d="M0 240 300 220"/><path d="M0 274 300 244"/><path d="M0 300 300 270"/></g>
- <g transform="translate(150 262) rotate(-8)"><path d="M-34 0c0-12 10-18 22-18 6 6 18 8 30 10 8 1 14 6 14 12H-34Z" fill="#ff7a66"/><path d="M-34 0h66v6h-66Z" fill="#fff"/><path d="M-6-12 6-8M-2-16l10 4" stroke="#fff" stroke-width="2"/><path d="M-20-8q14 6 36 4" stroke="#b9f227" stroke-width="3" fill="none"/></g>
+ <g transform="translate(150 262) rotate(-8)"><path d="M-34 0c0-12 10-18 22-18 6 6 18 8 30 10 8 1 14 6 14 12H-34Z" fill="#ff3d8b"/><path d="M-34 0h66v6h-66Z" fill="#fff"/><path d="M-6-12 6-8M-2-16l10 4" stroke="#fff" stroke-width="2"/><path d="M-20-8q14 6 36 4" stroke="#b9f227" stroke-width="3" fill="none"/></g>
 </svg>`;
 function renderPhoto(){
   // une photo d'inspiration au hasard (jamais deux fois la même d'affilée)
@@ -627,7 +626,7 @@ function renderWeight(){
   else ws.textContent='Départ : ta première pesée fixera ton poids de départ.';
   renderHistory(m);
   const k=[
-    {v:L?fmt(L.kg):'–',l:L?`actuel (${shortDate(L.d)})`:'poids actuel',c:'#c9402f'},
+    {v:L?fmt(L.kg):'–',l:L?`actuel (${shortDate(L.d)})`:'poids actuel',c:'#d1105f'},
     {v:L&&m.first!==L?signed(L.kg-m.first.kg):'–',l:'depuis le début',c:'#2f5fc0'},
     {v:L?(L.kg>GOAL?fmt(L.kg-GOAL):'0,00'):'–',l:L&&L.kg<=GOAL?'objectif atteint ♡':`kg avant ${fmt(GOAL)}`,c:'#4f7a00'},
     {v:m.slope!=null?signed(m.slope*7):'–',l:'tendance kg / semaine',c:'#c2412b'},
@@ -676,11 +675,11 @@ function drawWeight(m,projTo){
   if(Pr) for(const t of Pr.goals) if(t.kg>lo&&t.kg<hi) g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y(t.kg)}" y2="${y(t.kg)}" stroke="#b8860b" stroke-width="1.5" stroke-dasharray="2 4"/><text x="${P.l+6}" y="${y(t.kg)-6}" font-size="13" font-weight="700" fill="#9a6f00">goal ${t.n} · ${fmt(t.kg)}</text>`;
   g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y(GOAL)}" y2="${y(GOAL)}" stroke="#4f7a00" stroke-width="2" stroke-dasharray="6 5"/><text x="${W-P.r}" y="${y(GOAL)-7}" text-anchor="end" font-size="15" font-weight="700" fill="#4f7a00">objectif ${fmt(GOAL)}</text>`;
   if(m.slope!=null) g+=`<line x1="${x(m.last.d)}" y1="${y(m.at(m.last.d))}" x2="${x(dEnd)}" y2="${y(m.at(dEnd))}" stroke="currentColor" opacity=".55" stroke-width="2" stroke-dasharray="3 6"/><circle cx="${x(dEnd)}" cy="${y(m.at(dEnd))}" r="5" fill="none" stroke="currentColor" opacity=".7" stroke-width="2"/>`;
-  g+=`<polyline points="${m.pts.map(p=>x(p.d)+','+y(p.kg)).join(' ')}" fill="none" stroke="#c9402f" stroke-width="3" stroke-linejoin="round"/>`;
-  g+=m.pts.map(p=>`<circle cx="${x(p.d)}" cy="${y(p.kg)}" r="5" fill="#ff7a66" stroke="#fff" stroke-width="2"><title>${shortDate(p.d)} : ${fmt(p.kg)} kg</title></circle>`).join('');
+  g+=`<polyline points="${m.pts.map(p=>x(p.d)+','+y(p.kg)).join(' ')}" fill="none" stroke="#d1105f" stroke-width="3" stroke-linejoin="round"/>`;
+  g+=m.pts.map(p=>`<circle cx="${x(p.d)}" cy="${y(p.kg)}" r="5" fill="#ff3d8b" stroke="#fff" stroke-width="2"><title>${shortDate(p.d)} : ${fmt(p.kg)} kg</title></circle>`).join('');
   if(m.pts.length>1){const F=m.pts[0];g+=`<text x="${x(F.d)+8}" y="${y(F.kg)-12}" font-size="14" font-weight="700" fill="currentColor" opacity=".8">départ ${fmt(F.kg)}</text>`}
   const L=m.last, lx=x(L.d);
-  g+=`<text x="${Math.min(lx,W-P.r-60)}" y="${y(L.kg)-12}" text-anchor="middle" font-size="15" font-weight="700" fill="#c9402f">${fmt(L.kg)}</text>`;
+  g+=`<text x="${Math.min(lx,W-P.r-60)}" y="${y(L.kg)-12}" text-anchor="middle" font-size="15" font-weight="700" fill="#d1105f">${fmt(L.kg)}</text>`;
   g+=`<text x="${P.l}" y="${H-8}" font-size="14" fill="currentColor" opacity=".75">${shortDate(d0)}</text><text x="${W-P.r}" y="${H-8}" text-anchor="end" font-size="14" fill="currentColor" opacity=".75">${shortDate(dEnd)}${m.slope!=null?' (projection)':''}</text>`;
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`); svg.innerHTML=g;
 }
@@ -695,7 +694,7 @@ function celebrate(big,title,text){
 function confetti(){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const cv=$('confetti'),ctx=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;
-  const cols=['#b9f227','#ff7a66','#ffbcad','#7fa9ee','#fff'];
+  const cols=['#b9f227','#ff3d8b','#ffb3cf','#7fa9ee','#fff'];
   const ps=[...Array(140)].map(()=>({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.5,vx:(Math.random()-.5)*4,vy:2+Math.random()*4,r:Math.random()*6.3,s:6+Math.random()*6,c:cols[Math.floor(Math.random()*cols.length)]}));
   let t=0;const step=()=>{ctx.clearRect(0,0,cv.width,cv.height);
     for(const p of ps){p.x+=p.vx;p.y+=p.vy;p.r+=.1;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);ctx.restore()}
