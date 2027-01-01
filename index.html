@@ -566,7 +566,7 @@ function renderHistory(m){
   $('wHistList').innerHTML=shown.map(({p,diff})=>{
     const cls=diff==null?'eq':diff<0?'dn':diff>0?'up':'eq';
     const txt=diff==null?'départ':diff===0?'=':signed(Math.round(diff*100)/100);
-    return `<li><span>${p.d.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short',year:p.d.getFullYear()!==new Date().getFullYear()?'numeric':undefined})}</span><b>${fmt(p.kg)} kg</b><i class="${cls}">${txt}</i></li>`}).join('');
+    return `<li><span>${p.d.toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit',year:'2-digit'})}</span><b>${fmt(p.kg)} kg</b><i class="${cls}">${txt}</i></li>`}).join('');
   const more=rows.length>6;
   $('wHistMore').hidden=!more;
   $('wHistMore').textContent=histAll?'afficher moins':`voir les ${rows.length} pesées`;
