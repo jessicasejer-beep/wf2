@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mon app</title>
-<meta name="claude:search" content="Suivi d'habitudes quotidien gamifié : chaque soir on coche quatre objectifs (sport, calories, glucides, protéines) et l'application calcule la série de journées clean (4 objectifs atteints), suit la pesée du samedi avec tendance, paliers tous les 2 kg perdus, goals tous les 5 kg et projection vers 68 kg. Ambiance moodboard fitspo façon Tumblr : fond clair, titres manuscrits, polaroid, cœurs de progression, accents rose fluo et vert citron. Habit tracker, streak, check-in du soir.">
+<meta name="claude:search" content="Suivi d'habitudes quotidien gamifié : chaque soir on coche trois objectifs nutrition (calories, glucides, protéines) plus l'activité physique en bonus optionnel, et l'application calcule la série de journées clean (3 objectifs nutrition atteints), suit la pesée du samedi avec tendance, paliers tous les 2 kg perdus, goals tous les 5 kg et projection vers 68 kg. Ambiance moodboard fitspo façon Tumblr : fond clair, titres manuscrits, polaroid, cœurs de progression, accents rose fluo et vert citron. Habit tracker, streak, check-in du soir.">
 <meta name="theme-color" content="#fbf7f4">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -113,6 +113,8 @@ body.home main{padding:0}
 .ico{width:48px;height:48px;border-radius:50%;display:grid;place-items:center}
 .ico svg{width:26px;height:26px}
 .q h3{margin:0;font-size:21px}
+.q h3 .opt{font-size:14px;background:var(--lime);color:#2b2326;border-radius:99px;padding:2px 9px;vertical-align:3px;margin-left:4px}
+.q.optq{background:light-dark(#f7fbe9,#25301a);border-radius:12px;padding-inline:12px;margin-top:6px}
 .q small{color:var(--muted);display:block;font-size:17px;line-height:1.35}
 .yn{display:flex;gap:6px}
 .yn button{border:2px solid var(--line);background:none;color:var(--ink);min-width:64px;min-height:48px;font-size:18px;font-weight:600;border-radius:99px}
@@ -173,7 +175,9 @@ body.home main{padding:0}
 /* heatmap */
 .heat{max-width:560px;display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;margin-top:10px}
 .heat div{aspect-ratio:1;border-radius:50%;background:var(--off)}
-.heat .s1{background:#ffd6a5}.heat .s2{background:#ff9f5a}.heat .s3{background:#7fd8c4}.heat .s4{background:#6cc417}
+.heat .s1{background:#ffd6a5}.heat .s2{background:#ff9f5a}.heat .s3{background:#6cc417}
+.heat div{position:relative}.heat .sp::after,.legend .sp::after{content:'';position:absolute;inset:30%;border-radius:50%;background:#1c1417}
+.legend i.sp{position:relative;background:var(--off)}
 .heat .fut{background:none;border:1px dashed var(--line)}.heat .pre{background:none}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:17px;color:var(--ink);margin-top:12px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
@@ -257,8 +261,8 @@ footer{text-align:center;color:var(--pinkT);font-family:Sacramento,cursive;font-
       <span><i style="background:var(--off)"></i>Non rempli ou 0</span>
       <span><i style="background:#ffd6a5"></i>1 objectif</span>
       <span><i style="background:#ff9f5a"></i>2 objectifs</span>
-      <span><i style="background:#7fd8c4"></i>3 objectifs</span>
-      <span><i style="background:#6cc417"></i>Journée clean (4/4)</span>
+      <span><i style="background:#6cc417"></i>Journée clean (3/3)</span>
+      <span><i class="sp"></i>Activité physique</span>
     </div>
     <div class="wpart"><h3 class="sec">Depuis le départ</h3><div id="stHero"></div><div class="chips" id="kpis"></div></div>
     <div class="wpart"><h3 class="sec">Objectif par objectif</h3><div class="rings" id="rates"></div></div>
@@ -319,14 +323,14 @@ footer{text-align:center;color:var(--pinkT);font-family:Sacramento,cursive;font-
 {
 /* ---------- config ---------- */
 const HABITS = [
-  {k:'sport', t:'Activité physique', d:'Au moins 30 minutes dans la journée', c:'#b9f227',
-   svg:'<path d="M13 4a2 2 0 1 0 0-.1M7 21l3-6 3 2v5M10 15l1-6 4 3 3-1M11 9 7 10l-2 4" fill="none" stroke="#0b1033" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'},
   {k:'kcal', t:'Calories', d:'Moins de 1400 kcal dans la journée', c:'#ff3d8b',
    svg:'<path d="M12 3c1 4 5 6 5 11a5 5 0 0 1-10 0c0-3 2-4 2-7 1 1 2 2 2 4 1-2 1-5 1-8Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/>'},
   {k:'carbs', t:'Glucides', d:'Moins de 60 g de glucides', c:'#f29b38',
    svg:'<path d="M12 21V8M12 12c-3 0-4-2-4-4 3 0 4 2 4 4Zm0 0c3 0 4-2 4-4-3 0-4 2-4 4Zm0 4c-3 0-4-2-4-4 3 0 4 2 4 4Zm0 0c3 0 4-2 4-4-3 0-4 2-4 4ZM12 8c-1-1-1-3 0-5 1 2 1 4 0 5Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>'},
   {k:'prot', t:'Protéines', d:'Au moins 90 g de protéines', c:'#4a7bd6',
-   svg:'<path d="M12 3c-4 0-6 6-6 10a6 6 0 0 0 12 0c0-4-2-10-6-10Z" fill="none" stroke="#fff" stroke-width="2.2"/>'}
+   svg:'<path d="M12 3c-4 0-6 6-6 10a6 6 0 0 0 12 0c0-4-2-10-6-10Z" fill="none" stroke="#fff" stroke-width="2.2"/>'},
+  {k:'sport', opt:true, t:'Activité physique', d:'Bonus : au moins 30 minutes. Optionnel, ne compte pas pour la journée clean.', c:'#b9f227',
+   svg:'<path d="M13 4a2 2 0 1 0 0-.1M7 21l3-6 3 2v5M10 15l1-6 4 3 3-1M11 9 7 10l-2 4" fill="none" stroke="#0b1033" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'}
 ];
 const STEP_PALIER=2, STEP_GOAL=5; // kg perdus depuis la première pesée
 const KEY='streak33.v1';
@@ -372,8 +376,10 @@ function parseKg(t){
   return v>=30&&v<=250?v:NaN;
 }
 
-const clean=e=>!!e&&HABITS.every(h=>e[h.k]);
-const score=e=>e?HABITS.filter(h=>e[h.k]).length:0;
+// seuls les 3 objectifs nutrition font une journée clean ; l'activité physique est un bonus suivi à part
+const NUTRI=HABITS.filter(h=>!h.opt);
+const clean=e=>!!e&&NUTRI.every(h=>e[h.k]);
+const score=e=>e?NUTRI.filter(h=>e[h.k]).length:0;
 
 function streaks(){
   // série courante : se termine aujourd'hui, ou hier si aujourd'hui n'est pas encore validé
@@ -456,8 +462,8 @@ function renderQuestions(){
   const e=data[sel];
   draft=e?Object.fromEntries(HABITS.map(h=>[h.k,e[h.k]])):{};
   $('questions').innerHTML=HABITS.map(h=>`
-   <div class="q"><div class="ico" style="background:${h.c}"><svg viewBox="0 0 24 24" aria-hidden="true">${h.svg}</svg></div>
-    <div><h3>${h.t}</h3><small>${h.d}</small></div>
+   <div class="q${h.opt?' optq':''}"><div class="ico" style="background:${h.c}"><svg viewBox="0 0 24 24" aria-hidden="true">${h.svg}</svg></div>
+    <div><h3>${h.t}${h.opt?' <span class="opt">bonus</span>':''}</h3><small>${h.d}</small></div>
     <div class="yn" role="group" aria-label="${h.t}">
       <button class="y" data-k="${h.k}" data-v="1" aria-pressed="${draft[h.k]===true}">Oui</button>
       <button class="n" data-k="${h.k}" data-v="0" aria-pressed="${draft[h.k]===false}">Non</button>
@@ -468,7 +474,7 @@ function renderQuestions(){
   $('ciSub').textContent=e?`Bilan du ${shortDate(d)} déjà enregistré : tu peux le corriger.`:'';
 }
 function updateSave(){
-  const ok=HABITS.every(h=>typeof draft[h.k]==='boolean');
+  const ok=NUTRI.every(h=>typeof draft[h.k]==='boolean');
   $('save').disabled=!ok;
   $('save').textContent=data[sel]?'Mettre à jour':'Valider ma journée';
 }
@@ -486,12 +492,12 @@ function renderStats(){
   $('stHero').className='stHero';
   $('stHero').innerHTML=N
     ?`<div class="ring" style="--p:${pc(nClean)};--c:#6cc417;--sz:112px"><b>${pc(nClean)} %</b></div>
-      <div><div class="big">${nClean}<small> / ${N} jour${N>1?'s':''} écoulé${N>1?'s':''}</small></div><p>journée${nClean>1?'s':''} clean (4/4) ${nClean>=N*.7?'🔥 énorme !':nClean>=N*.4?'💪 continue !':'✨ chaque jour compte'}</p></div>`
+      <div><div class="big">${nClean}<small> / ${N} jour${N>1?'s':''} écoulé${N>1?'s':''}</small></div><p>journée${nClean>1?'s':''} clean (3/3 nutrition) ${nClean>=N*.7?'🔥 énorme !':nClean>=N*.4?'💪 continue !':'✨ chaque jour compte'}</p></div>`
     :`<div><div class="big">Jour 1</div><p>Ton premier bilan, c'est ce soir ✨</p></div>`;
   const chips=[['🔥',cur,'série en cours'],['🏅',best,'record'],['📝',`${filled.length}/${N}`,'bilans remplis']];
   $('kpis').innerHTML=chips.map(([e,v,l])=>`<div class="chip"><span class="e" aria-hidden="true">${e}</span><b>${v}</b><span>${l}</span></div>`).join('');
   const EMO={sport:'🏃‍♀️',kcal:'🔥',carbs:'🌾',prot:'🥚'};
-  $('rates').innerHTML=HABITS.map(h=>{const n=cnt(e=>e[h.k]);return `<div class="rcard"><div class="ring" style="--p:${pc(n)};--c:${h.c}"><b>${pc(n)} %</b></div><div class="t">${EMO[h.k]} ${h.t}</div><div class="n">${n} / ${plural(N,'jour')}</div></div>`}).join('');
+  $('rates').innerHTML=HABITS.map(h=>{const n=cnt(e=>e[h.k]);return `<div class="rcard"><div class="ring" style="--p:${pc(n)};--c:${h.c}"><b>${pc(n)} %</b></div><div class="t">${EMO[h.k]} ${h.t}${h.opt?' <small>(bonus)</small>':''}</div><div class="n">${n} / ${plural(N,'jour')}</div></div>`}).join('');
 }
 
 function renderHeat(){
@@ -506,7 +512,7 @@ function renderHeat(){
     if(k<START){cells.push('<div class="pre"></div>');continue}
     if(k>tk){cells.push('<div class="fut"></div>');continue}
     const sc=score(data[k]);
-    cells.push(`<div class="s${sc}" title="${shortDate(parse(k))} : ${data[k]?sc+'/4':'non rempli'}"></div>`);
+    cells.push(`<div class="s${sc}${data[k]?.sport?' sp':''}" title="${shortDate(parse(k))} : ${data[k]?sc+'/3 nutrition'+(data[k].sport?' + activité':''):'non rempli'}"></div>`);
   }
   $('heat').innerHTML=cells.join('');
   $('hmSub').textContent=`Mon calendrier depuis le ${shortDate(s0)}`;
@@ -696,11 +702,11 @@ function confetti(){
 /* ---------- sauvegarde ---------- */
 async function saveDay(){
   const before=streaks();
-  const entry={...Object.fromEntries(HABITS.map(h=>[h.k,draft[h.k]])),at:Date.now()};
+  const entry={...Object.fromEntries(HABITS.map(h=>[h.k,typeof draft[h.k]==='boolean'?draft[h.k]:false])),at:Date.now()};
   data[sel]=entry; persistLocal();
   const after=streaks();
   renderAll();
-  $('savedMsg').textContent=clean(entry)?'Journée clean : tes 4 objectifs sont atteints. Bravo !':`Enregistré : ${score(entry)}/4 objectifs atteints. Demain on remet ça.`;
+  $('savedMsg').textContent=(clean(entry)?'Journée clean : tes 3 objectifs nutrition sont atteints. Bravo !':`Enregistré : ${score(entry)}/3 objectifs nutrition atteints. Demain on remet ça.`)+(entry.sport?' Bonus activité ✔':'');
   pushRemote(sel,entry);
   if(clean(entry)&&after.cur>before.cur) confetti();
 }
@@ -741,7 +747,9 @@ async function initRemote(){
 /* ---------- événements ---------- */
 $('days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sel=b.dataset.d;$('savedMsg').textContent='';renderDays();renderQuestions()});
 $('questions').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;
-  draft[b.dataset.k]=b.dataset.v==='1';
+  const v=b.dataset.v==='1', opt=HABITS.find(h=>h.k===b.dataset.k)?.opt;
+  if(opt&&draft[b.dataset.k]===v){draft[b.dataset.k]=null;b.setAttribute('aria-pressed',false);updateSave();return} // optionnel : re-toucher pour annuler
+  draft[b.dataset.k]=v;
   b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));updateSave()});
 $('save').addEventListener('click',saveDay);
 $('kg').addEventListener('input',()=>{checkKg();$('wMsg').textContent=''});
