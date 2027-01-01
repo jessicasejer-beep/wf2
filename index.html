@@ -70,7 +70,7 @@ main{padding:36px 0 44px;display:grid;grid-template-columns:minmax(0,1fr) minmax
 .whist li{display:grid;grid-template-columns:minmax(0,1fr) auto 5.2em;gap:12px;align-items:baseline;padding:10px 2px;border-bottom:1px solid var(--line);font-size:18px}
 .whist li b{font-size:20px}
 .whist li i{font-style:normal;font-weight:700;text-align:end}
-.whist .dn{color:#4f7a00}.whist .up{color:#c2412b}.whist .eq{color:var(--muted)}
+.whist li.dn b,.whist li.dn i{color:#4f7a00}.whist li.up b,.whist li.up i{color:#c2412b}.whist li.eq b{color:var(--ink)}.whist li.eq i{color:var(--muted)}
 .whmore{margin-top:8px;background:none;border:0;color:var(--ink);text-decoration:underline;font-size:17px;min-height:44px;padding:0}
 .wstart span{font-weight:700;color:var(--muted)}
 .wstart b{font-size:28px;color:var(--ink)}
@@ -327,7 +327,7 @@ const persistW=()=>{try{localStorage.setItem(WKEY,JSON.stringify(weights))}catch
 const isSat=k=>parse(k).getDay()===6;
 const fmt=n=>n.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const signed=n=>(n>0?'+':n<0?'−':'')+fmt(Math.abs(n));
-const shortDate=d=>d.toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
+const shortDate=d=>d.toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit',year:'2-digit'}); // JJ/MM/AA
 function parseKg(t){
   t=String(t).trim().replace(',','.').replace(/\s/g,'');
   if(!t) return null;
@@ -429,7 +429,7 @@ function renderDays(){
   for(let i=0;i<=6;i++){
     const d=addDays(new Date(),-i), k=iso(d);
     if(k<START) break;
-    const lab=i===0?"Aujourd'hui":i===1?'Hier':d.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric'});
+    const lab=i===0?"Aujourd'hui":i===1?'Hier':shortDate(d);
     out.push(`<button data-d="${k}" aria-pressed="${k===sel}" class="${data[k]?'done':''}">${lab}</button>`);
   }
   $('days').innerHTML=out.join('');
@@ -448,7 +448,7 @@ function renderQuestions(){
   updateSave();
   const d=parse(sel);
   $('ciSub').textContent = e
-    ? `Bilan du ${d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})} déjà enregistré : tu peux le corriger.`
+    ? `Bilan du ${shortDate(d)} déjà enregistré : tu peux le corriger.`
     : 'Réponds honnêtement : seule une journée clean (4 objectifs atteints) fait avancer ta série.';
 }
 function updateSave(){
@@ -488,10 +488,10 @@ function renderHeat(){
     if(k<START){cells.push('<div class="pre"></div>');continue}
     if(k>tk){cells.push('<div class="fut"></div>');continue}
     const sc=score(data[k]);
-    cells.push(`<div class="s${sc}" title="${parse(k).toLocaleDateString('fr-FR')} : ${data[k]?sc+'/4':'non rempli'}"></div>`);
+    cells.push(`<div class="s${sc}" title="${shortDate(parse(k))} : ${data[k]?sc+'/4':'non rempli'}"></div>`);
   }
   $('heat').innerHTML=cells.join('');
-  $('hmSub').textContent=`Depuis le ${s0.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})} · ${plural(since+1,'jour')}`;
+  $('hmSub').textContent=`Depuis le ${shortDate(s0)} · ${plural(since+1,'jour')}`;
 }
 
 function renderBadges(){
@@ -525,7 +525,7 @@ function weightModel(){
 const weighDay=()=>{const t=new Date();return iso(addDays(t,-((t.getDay()+1)%7)))};
 function renderWeightForm(){
   const k=weighDay(), d=parse(k), isToday=k===todayIso(), e=weights[k];
-  $('wLab').textContent=(isToday?"Pesée d'aujourd'hui":`Pesée du samedi ${d.toLocaleDateString('fr-FR',{day:'numeric',month:'long'})}`)+(e?' · enregistrée':'');
+  $('wLab').textContent=(isToday?"Pesée d'aujourd'hui":`Pesée du samedi ${shortDate(d)}`)+(e?' · enregistrée':'');
   if(document.activeElement!==$('kg')) $('kg').value=e?fmt(e.kg):'';
   $('wSave').textContent=e?'Mettre à jour':'Enregistrer';
   checkKg();
@@ -566,7 +566,7 @@ function renderHistory(m){
   $('wHistList').innerHTML=shown.map(({p,diff})=>{
     const cls=diff==null?'eq':diff<0?'dn':diff>0?'up':'eq';
     const txt=diff==null?'départ':diff===0?'=':signed(Math.round(diff*100)/100);
-    return `<li><span>${p.d.toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit',year:'2-digit'})}</span><b>${fmt(p.kg)} kg</b><i class="${cls}">${txt}</i></li>`}).join('');
+    return `<li class="${cls}"><span>${shortDate(p.d)}</span><b>${fmt(p.kg)} kg</b><i>${txt}</i></li>`}).join('');
   const more=rows.length>6;
   $('wHistMore').hidden=!more;
   $('wHistMore').textContent=histAll?'afficher moins':`voir les ${rows.length} pesées`;
@@ -576,11 +576,11 @@ function renderWeight(){
   const m=weightModel(), P=progress();
   const today=new Date(); let ns=addDays(today,(6-today.getDay()+7)%7);
   if(iso(ns)===todayIso()&&weights[todayIso()]) ns=addDays(ns,7);
-  $('wSub').textContent=`Pesée chaque samedi · objectif ${fmt(GOAL)} kg · prochaine pesée : ${iso(ns)===todayIso()?"aujourd'hui":ns.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}`;
+  $('wSub').textContent=`Pesée chaque samedi · objectif ${fmt(GOAL)} kg · prochaine pesée : ${iso(ns)===todayIso()?"aujourd'hui":shortDate(ns)}`;
   const L=m.last, F=m.first;
   const ws=$('wStart'); ws.textContent='';
   if(F){const a=document.createElement('span');a.textContent='Départ';const b=document.createElement('b');b.textContent=fmt(F.kg)+' kg';
-    const c=document.createElement('em');c.textContent='le '+F.d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});ws.append(a,b,c)}
+    const c=document.createElement('em');c.textContent='le '+shortDate(F.d);ws.append(a,b,c)}
   else ws.textContent='Départ : ta première pesée fixera ton poids de départ.';
   renderHistory(m);
   const k=[
@@ -604,7 +604,7 @@ function renderWeight(){
     const targets=[P.nextP]; if(P.nextG&&P.nextG!==P.nextP) targets.push(P.nextG); if(!targets.includes(P.final)) targets.push(P.final);
     for(const t of targets){
       const d=when(t), title=t.kind==='final'?`Objectif ${fmt(GOAL)} kg`:`${tName(t)[0].toUpperCase()+tName(t).slice(1)} · ${fmt(t.kg)} kg`;
-      rows.push(d?`<div class="prow"><span>${title}<small>encore ${fmt(Math.max(0,L.kg-t.kg))} kg · à ce rythme (${signed(m.slope*7)} kg / semaine)</small></span><b>vers le ${d.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})}</b></div>`
+      rows.push(d?`<div class="prow"><span>${title}<small>encore ${fmt(Math.max(0,L.kg-t.kg))} kg · à ce rythme (${signed(m.slope*7)} kg / semaine)</small></span><b>vers le ${shortDate(d)}</b></div>`
         :`<div class="prow"><span>${title}<small>La tendance est stable ou en hausse : pas d'estimation de date pour l'instant.</small></span></div>`);
     }
   }
@@ -733,7 +733,7 @@ document.querySelector('.pola').addEventListener('click',renderPhoto);
 
 /* ---------- démarrage ---------- */
 renderPhoto();
-$('today').textContent=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+$('today').textContent=shortDate(new Date());
 renderAll();
 setInterval(()=>{ if(iso(new Date())!==$('days').firstElementChild?.dataset.d){sel=todayIso();renderAll()} else renderHero() },60000);
 if(!sandboxed && 'serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
