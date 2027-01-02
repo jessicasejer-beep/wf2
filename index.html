@@ -332,7 +332,8 @@ const HABITS = [
 ];
 const STEP_PALIER=2, STEP_GOAL=5; // kg perdus depuis la première pesée
 const KEY='streak33.v1';
-const START='2026-12-19'; // premier jour de l'app : rien n'existe avant
+const START='2026-12-28'; // premier jour de l'app : rien n'existe avant
+const START_KG=82.95;     // poids de départ, pesé le jour du départ
 const PHOTOS=[...Array(26)].map((_,i)=>`photos/${i+1}.jpg`);
 
 /* ---------- dates (heure locale) ---------- */
@@ -361,6 +362,8 @@ const WKEY='streak33.weights.v1', GOAL=68;
 let weights={}; // { 'YYYY-MM-DD' (samedi): {kg, at} }
 try{weights=JSON.parse(localStorage.getItem(WKEY)||'{}')||{}}catch(e){weights={}}
 for(const k of Object.keys(weights)) if(k<START) delete weights[k];
+const ensureStart=()=>{ if(!weights[START]) weights[START]={kg:START_KG,at:1} };
+ensureStart();
 const persistW=()=>{try{localStorage.setItem(WKEY,JSON.stringify(weights))}catch(e){}};
 const isSat=k=>parse(k).getDay()===6;
 const fmt=n=>n.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2});

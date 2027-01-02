@@ -10,7 +10,7 @@ Les 3 objectifs nutrition, qui font la journée clean :
 
 En bonus, **optionnel** : **Activité physique** (au moins 30 minutes). Elle ne compte pas pour la journée clean mais reste suivie dans les stats (anneau dédié) et sur le calendrier : pastille moutarde pour une journée clean avec activité, point noir pour une activité un jour non clean.
 
-Une journée est « clean » si les 3 objectifs nutrition sont atteints. L'app démarre le 19 décembre 2026 : aucun historique avant. Toutes les stats sont recalculées à partir des bilans enregistrés.
+Une journée est « clean » si les 3 objectifs nutrition sont atteints. L'app démarre le 28 décembre 2026, avec un poids de départ de 82,95 kg : aucun historique avant. Toutes les stats sont recalculées à partir des bilans enregistrés.
 
 ## Gamification (basée sur le poids)
 - Point de départ : la **première pesée**.
