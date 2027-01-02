@@ -8,7 +8,7 @@ Les 3 objectifs nutrition, qui font la journée clean :
 2. **Glucides** : moins de 60 g
 3. **Protéines** : au moins 90 g
 
-En bonus, **optionnel** : **Activité physique** (au moins 30 minutes). Elle ne compte pas pour la journée clean mais reste suivie dans les stats (anneau dédié) et sur le calendrier : pastille moutarde pour une journée clean avec activité, point noir pour une activité un jour non clean.
+En bonus, **optionnel** : **Activité physique** (au moins 30 minutes). Elle ne compte pas pour la journée clean mais reste suivie dans les stats (anneau dédié) et sur le calendrier : pastille menthe pour une journée clean avec activité (jaune pour une journée clean sans activité), point noir pour une activité un jour non clean.
 
 Une journée est « clean » si les 3 objectifs nutrition sont atteints. L'app démarre le 28 décembre 2026, avec un poids de départ de 82,95 kg : aucun historique avant. Toutes les stats sont recalculées à partir des bilans enregistrés.
 
@@ -21,7 +21,7 @@ Une journée est « clean » si les 3 objectifs nutrition sont atteints. L'app d
 - La **série** de journées clean (3 objectifs nutrition atteints d'affilée) reste suivie dans les stats et sur le polaroid.
 
 ## Poids
-- Pesée **le samedi**, dans la carte « Mon poids », **indépendante du bilan du soir** : bouton « Enregistrer » dédié, statistiques mises à jour immédiatement. 2 décimales (ex. 72,40). En semaine, le champ permet de rattraper ou corriger la pesée du dernier samedi.
+- Pesée **n'importe quel jour**, dans la carte « Mon poids », **indépendante du bilan du soir** : bouton « Enregistrer » dédié, statistiques mises à jour immédiatement. 2 décimales (ex. 72,40). Un sélecteur de date permet d'enregistrer ou corriger une pesée passée (depuis le départ).
 - Objectif : **68,00 kg**.
 - **Historique** : liste des pesées (la plus récente en premier) avec l'écart par rapport à la précédente, sous l'encadré « Départ ».
 - **Moyenne** : kg perdus par semaine depuis la première pesée ((première pesée − dernière) ÷ semaines écoulées).

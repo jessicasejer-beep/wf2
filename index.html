@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mon app</title>
-<meta name="claude:search" content="Suivi d'habitudes quotidien gamifié : chaque soir on coche trois objectifs nutrition (calories, glucides, protéines) plus l'activité physique en bonus optionnel, et l'application calcule la série de journées clean (3 objectifs nutrition atteints), suit la pesée du samedi avec tendance, paliers tous les 2 kg perdus, goals tous les 5 kg et projection vers 68 kg. Ambiance moodboard fitspo façon Tumblr : fond clair, titres manuscrits, polaroid, cœurs de progression, palette corail, menthe, bleu canard clair et jaune soleil. Habit tracker, streak, check-in du soir.">
+<meta name="claude:search" content="Suivi d'habitudes quotidien gamifié : chaque soir on coche trois objectifs nutrition (calories, glucides, protéines) plus l'activité physique en bonus optionnel, et l'application calcule la série de journées clean (3 objectifs nutrition atteints), suit les pesées (n'importe quel jour) avec tendance, paliers tous les 2 kg perdus, goals tous les 5 kg et projection vers 68 kg. Ambiance moodboard fitspo façon Tumblr : fond clair, titres manuscrits, polaroid, cœurs de progression, palette corail, menthe, bleu canard clair et jaune soleil. Habit tracker, streak, check-in du soir.">
 <meta name="theme-color" content="#fff9f6">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -136,6 +136,8 @@ body.home main.wrap{padding:0}
 .kgf input{font:600 24px "Josefin Sans",sans-serif;width:150px;min-height:54px;border:2px solid var(--line);border-radius:14px;padding:0 14px;background:var(--bg);color:var(--ink)}
 .kgf input:focus{border-color:var(--pinkT);outline:none}
 .kgf span{font-size:20px;font-weight:600}
+.wdate{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.wdate input{font:600 16px "Josefin Sans",sans-serif;border:2px solid var(--line);border-radius:12px;padding:6px 10px;background:var(--bg);color:var(--ink);min-height:40px}
 .kgerr{color:var(--pinkT);font-weight:600;font-size:16px;min-height:0;margin:0}
 .kpis.w4{grid-template-columns:repeat(5,minmax(0,1fr))}
 #wChart{width:100%;height:250px;display:block;margin-top:18px}
@@ -176,7 +178,7 @@ body.home main.wrap{padding:0}
 /* heatmap */
 .heat{max-width:560px;display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;margin-top:10px}
 .heat div{aspect-ratio:1;border-radius:50%;background:#d6d0ce}
-.heat .s1{background:#6fb8c1}.heat .s2{background:#ee816d}.heat .s3{background:#8fd9b6}.heat .s3.sp{background:#f2c14e}.heat .s3.sp::after{content:none}
+.heat .s1{background:#6fb8c1}.heat .s2{background:#ee816d}.heat .s3{background:#f2c14e}.heat .s3.sp{background:#8fd9b6}.heat .s3.sp::after{content:none}
 .heat .s1.sp::after,.heat .s2.sp::after{background:#fff}
 .heat div{position:relative}.heat .sp::after,.legend .sp::after{content:'';position:absolute;inset:30%;border-radius:50%;background:#1c1417}
 .legend i.sp{position:relative;background:var(--off)}
@@ -262,8 +264,8 @@ textarea{width:100%;min-height:90px;font:14px/1.4 ui-monospace,monospace;border-
       <span><i style="background:#d6d0ce"></i>Non rempli ou 0</span>
       <span><i style="background:#6fb8c1"></i>1 objectif</span>
       <span><i style="background:#ee816d"></i>2 objectifs</span>
-      <span><i style="background:#8fd9b6"></i>Journée clean (3/3)</span>
-      <span><i style="background:#f2c14e"></i>Clean + bonus</span>
+      <span><i style="background:#f2c14e"></i>Journée clean (3/3)</span>
+      <span><i style="background:#8fd9b6"></i>Clean + bonus</span>
       <span><i class="sp"></i>Activité (jour non clean)</span>
     </div>
     <div class="wpart"><h3 class="sec">Depuis le départ</h3><div id="stHero"></div><div class="chips" id="kpis"></div></div>
@@ -272,9 +274,9 @@ textarea{width:100%;min-height:90px;font:14px/1.4 ui-monospace,monospace;border-
 
   <section class="card tab" id="tab-poids" role="tabpanel" aria-labelledby="wTitle">
     <h2 id="wTitle">Mon poids</h2>
-    <p class="sub" id="wSub">Pesée chaque samedi · objectif 68,00 kg</p>
+    <p class="sub" id="wSub">Objectif 68,00 kg</p>
     <form class="wform" id="wForm">
-      <label for="kg"><b id="wLab">Pesée du samedi</b></label>
+      <div class="wdate"><label for="kg"><b id="wLab">Pesée d'aujourd'hui</b></label><input type="date" id="wDate" aria-label="Date de la pesée"></div>
       <div class="kgf"><input id="kg" type="text" inputmode="decimal" placeholder="72,40" autocomplete="off"><span>kg</span><button class="wbtn" id="wSave" type="submit" disabled>Enregistrer</button></div>
       <p class="kgerr" id="kgErr" aria-live="polite"></p>
       <p class="wmsg" id="wMsg" aria-live="polite"></p>
@@ -359,7 +361,7 @@ const persistLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(data))}catch
 let sel=todayIso(), draft={};
 let db=null, uid=null;
 const WKEY='streak33.weights.v1', GOAL=68;
-let weights={}; // { 'YYYY-MM-DD' (samedi): {kg, at} }
+let weights={}; // { 'YYYY-MM-DD': {kg, at} } : une pesée possible n'importe quel jour
 try{weights=JSON.parse(localStorage.getItem(WKEY)||'{}')||{}}catch(e){weights={}}
 for(const k of Object.keys(weights)) if(k<START) delete weights[k];
 const ensureStart=()=>{ if(!weights[START]) weights[START]={kg:START_KG,at:1} };
@@ -492,7 +494,7 @@ function renderStats(){
   const nClean=cnt(clean);
   $('stHero').className='stHero';
   $('stHero').innerHTML=N
-    ?`<div class="ring" style="--p:${pc(nClean)};--c:#8fd9b6;--sz:112px"><b>${pc(nClean)} %</b></div>
+    ?`<div class="ring" style="--p:${pc(nClean)};--c:#f2c14e;--sz:112px"><b>${pc(nClean)} %</b></div>
       <div><div class="big">${nClean}<small> / ${N} jour${N>1?'s':''} écoulé${N>1?'s':''}</small></div><p>journée${nClean>1?'s':''} clean (3/3 nutrition) ${nClean>=N*.7?'🔥 énorme !':nClean>=N*.4?'💪 continue !':'✨ chaque jour compte'}</p></div>`
     :`<div><div class="big">Jour 1</div><p>Ton premier bilan, c'est ce soir ✨</p></div>`;
   const chips=[['🔥',cur,'série en cours'],['🏅',best,'record'],['📝',`${filled.length}/${N}`,'bilans remplis']];
@@ -563,11 +565,12 @@ function weightModel(){
   }
   return out;
 }
-// samedi de pesée : aujourd'hui si on est samedi, sinon le dernier samedi (rattrapage)
-const weighDay=()=>{const t=new Date();return iso(addDays(t,-((t.getDay()+1)%7)))};
+// jour de la pesée : aujourd'hui par défaut, ou une date passée choisie (entre le départ et aujourd'hui)
+const weighDay=()=>{const v=$('wDate').value;return v&&v>START&&v<=todayIso()?v:todayIso()};
 function renderWeightForm(){
   const k=weighDay(), d=parse(k), isToday=k===todayIso(), e=weights[k];
-  $('wLab').textContent=(isToday?"Pesée d'aujourd'hui":`Pesée du samedi ${shortDate(d)}`)+(e?' · enregistrée':'');
+  const wd=$('wDate'); wd.min=iso(addDays(parse(START),1)); wd.max=todayIso(); if(!wd.value||wd.value>wd.max) wd.value=todayIso();
+  $('wLab').textContent=(isToday?"Pesée d'aujourd'hui":`Pesée du ${shortDate(d)}`)+(e?' · enregistrée':'');
   if(document.activeElement!==$('kg')) $('kg').value=e?fmt(e.kg):'';
   $('wSave').textContent=e?'Mettre à jour':'Enregistrer';
   checkKg();
@@ -616,9 +619,7 @@ function renderHistory(m){
 function renderWeight(){
   renderWeightForm();
   const m=weightModel(), P=progress();
-  const today=new Date(); let ns=addDays(today,(6-today.getDay()+7)%7);
-  if(iso(ns)===todayIso()&&weights[todayIso()]) ns=addDays(ns,7);
-  $('wSub').textContent=`Pesée chaque samedi · objectif ${fmt(GOAL)} kg · prochaine pesée : ${iso(ns)===todayIso()?"aujourd'hui":shortDate(ns)}`;
+  $('wSub').textContent=`Objectif ${fmt(GOAL)} kg · pèse-toi quand tu veux`;
   const L=m.last, F=m.first;
   const ws=$('wStart'); ws.textContent='';
   if(F){const a=document.createElement('span');a.textContent='Départ';const b=document.createElement('b');b.textContent=fmt(F.kg)+' kg';
@@ -637,14 +638,14 @@ function renderWeight(){
   const when=t=>m.slope<0?addDays(L.d,Math.ceil((t.kg-L.kg)/m.slope)):null;
   const msg=(emo,t)=>`<div class="pmsg"><span class="emo" aria-hidden="true">${emo}</span><span>${t}</span></div>`;
   let html='';
-  if(!m.pts.length) html=msg('📅','Tes estimations arrivent après 2 pesées. Première pesée samedi !');
-  else if(m.slope==null) html=msg('⏳','Encore une pesée samedi prochain et tes estimations s’allument ✨');
+  if(!m.pts.length) html=msg('📅','Tes estimations arrivent après 2 pesées.');
+  else if(m.slope==null) html=msg('⏳','Encore une pesée et tes estimations s’allument ✨');
   else if(P&&P.done) html=msg('🎉',`Objectif ${fmt(GOAL)} kg atteint. Tu l’as fait, bravo !`);
   else if(P){
     const dF=when(P.final), days=d=>Math.max(0,Math.round((d-parse(todayIso()))/864e5));
     const cd=d=>{const n=days(d);return n===0?"aujourd'hui":n<14?`dans ${n} jour${n>1?'s':''}`:`dans ${Math.round(n/7)} semaines`};
     html=dF?msg('🔥',`À ce rythme (${signed(m.slope*7)} kg / semaine), tu touches les ${fmt(GOAL)} kg le ${shortDate(dF)}. Continue comme ça !`)
-           :msg('💡','La tendance remonte un peu cette fois : chaque journée clean compte, le prochain samedi sera le bon 💪');
+           :msg('💡','La tendance remonte un peu cette fois : chaque journée clean compte, la prochaine pesée sera la bonne 💪');
     const targets=[P.nextP]; if(P.nextG&&P.nextG!==P.nextP) targets.push(P.nextG); if(!targets.includes(P.final)) targets.push(P.final);
     const EMO={palier:'💪',goal:'🏆',final:'👑'};
     html+='<div class="pcards">'+targets.map(t=>{
@@ -756,6 +757,7 @@ $('questions').addEventListener('click',e=>{const b=e.target.closest('button[dat
 $('save').addEventListener('click',saveDay);
 $('kg').addEventListener('input',()=>{checkKg();$('wMsg').textContent=''});
 $('wForm').addEventListener('submit',saveWeight);
+$('wDate').addEventListener('change',()=>{$('kg').value='';$('wMsg').textContent='';renderWeightForm()});
 $('wHistMore').addEventListener('click',()=>{histAll=!histAll;renderHistory(weightModel())});
 new ResizeObserver(()=>renderWeight()).observe($('wChart').parentElement);
 $('mClose').addEventListener('click',()=>$('modal').classList.remove('on'));
